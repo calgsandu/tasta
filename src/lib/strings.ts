@@ -55,10 +55,6 @@ const ro = {
   "process.4.title": "Lansare",
   "process.4.body": "Domenii, SEO, analytics, tracking. Apoi 30 de zile de ajustări.",
 
-  "cta.title": "Ai un proiect?",
-  "cta.body": "Scrie-ne și răspundem în aceeași zi lucrătoare.",
-  "cta.btn": "Apasă Enter",
-
   "servicesPage.intro1": "Patru taste.",
   "servicesPage.intro2": "Apasă una.",
   "servicesPage.web.d1": "Design UI/UX",
@@ -102,7 +98,6 @@ const ro = {
   "footer.terms": "Termeni",
   "footer.rights": "Tasta, Chișinău.",
 
-
   "work.title": "Ce am construit.",
   "work.sub": "Proiecte live. Apasă ca să le deschizi.",
   "work.open": "Deschide",
@@ -124,7 +119,6 @@ const ro = {
   "sc.help": "Această listă",
   "sc.close": "Închide",
   "sc.egg": "Ai găsit tasta.",
-
 
   "projectsPage.intro1": "Patru proiecte.",
   "projectsPage.intro2": "Sub un an.",
@@ -161,7 +155,6 @@ const ro = {
   "proj.poseidon.b2": "Coș, wishlist și checkout simplu",
   "proj.poseidon.b3": "Blog și pagini de campanie",
   "proj.poseidon.b4": "Performanță: fonturi și imagini servite direct, fără intermediari",
-
 
   "notFound.title": "Tasta asta nu există.",
   "notFound.body": "Restul tastaturii, da.",
@@ -220,10 +213,6 @@ const en: Record<keyof typeof ro, string> = {
   "process.4.title": "Launch",
   "process.4.body": "Domains, SEO, analytics, tracking. Then 30 days of tweaks.",
 
-  "cta.title": "Got a project?",
-  "cta.body": "Write to us and we reply within one working day.",
-  "cta.btn": "Press Enter",
-
   "servicesPage.intro1": "Four keys.",
   "servicesPage.intro2": "Press one.",
   "servicesPage.web.d1": "UI/UX design",
@@ -267,7 +256,6 @@ const en: Record<keyof typeof ro, string> = {
   "footer.terms": "Terms",
   "footer.rights": "Tasta, Chișinău.",
 
-
   "work.title": "What we built.",
   "work.sub": "Live projects. Press to open.",
   "work.open": "Open",
@@ -289,7 +277,6 @@ const en: Record<keyof typeof ro, string> = {
   "sc.help": "This list",
   "sc.close": "Close",
   "sc.egg": "You found the key.",
-
 
   "projectsPage.intro1": "Four projects.",
   "projectsPage.intro2": "Under a year.",
@@ -326,7 +313,6 @@ const en: Record<keyof typeof ro, string> = {
   "proj.poseidon.b2": "Cart, wishlist and simple checkout",
   "proj.poseidon.b3": "Blog and campaign pages",
   "proj.poseidon.b4": "Performance: fonts and images served directly, no middlemen",
-
 
   "notFound.title": "That key doesn't exist.",
   "notFound.body": "The rest of the keyboard does.",

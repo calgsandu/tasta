@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { Project } from "@/lib/projects";
 
 /** Laptop + phone mockup on a paper stage. Projects without screenshots get a ⌘K key instead. */
-export function ProjectStage({ p, sizes = "(min-width:1280px) 760px, (min-width:768px) 56vw, 100vw" }: { p: Project; sizes?: string }) {
+export function ProjectStage({ p, sizes = "(min-width:1280px) 760px, (min-width:1024px) 62vw, 100vw" }: { p: Project; sizes?: string }) {
   if (!p.desktop || !p.mobile) {
     return (
       <div className="work-stage grid aspect-[16/10] place-items-center rounded-[28px]" style={{ background: "var(--paper-2)" }}>
@@ -31,7 +31,7 @@ export function ProjectStage({ p, sizes = "(min-width:1280px) 760px, (min-width:
         <div className="mock-phone-body">
           <span className="mock-hole" />
           <div className="mock-phone-screen relative aspect-[390/844] overflow-hidden">
-            <Image src={p.mobile} alt="" fill sizes="(min-width:768px) 190px, 24vw" className="object-cover object-top" />
+            <Image src={p.mobile} alt="" fill sizes="(min-width:1024px) 190px, 24vw" className="object-cover object-top" />
           </div>
         </div>
       </div>

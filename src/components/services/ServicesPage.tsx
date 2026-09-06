@@ -71,7 +71,7 @@ export function ServicesPage() {
         </div>
       </section>
       <div className="page-pad">
-        <div className="relative aspect-[21/9] overflow-hidden rounded-2xl">
+        <div className="relative aspect-[16/9] overflow-hidden rounded-2xl lg:aspect-[21/9]">
           <Image src="/img/skyline.jpg" alt="" fill sizes="100vw" className="object-cover" priority />
         </div>
       </div>
@@ -80,9 +80,9 @@ export function ServicesPage() {
         <section
           key={s.id}
           id={s.id}
-          className={`svc-spread page-pad grid items-center gap-10 py-[var(--section-gap)] md:grid-cols-2 md:gap-16 ${i % 2 ? "chapter-ink" : ""}`}
+          className={`svc-spread page-pad grid items-center gap-10 py-[var(--section-gap)] lg:grid-cols-2 lg:gap-16 ${i % 2 ? "chapter-ink" : ""}`}
         >
-          <div className={i % 2 ? "md:order-2" : ""}>
+          <div className={i % 2 ? "lg:order-2" : ""}>
             <span className={`key svc-reveal w-20 text-4xl md:w-28 md:text-6xl ${i % 2 ? "key--paper" : ""}`}>{s.legend}</span>
             <h2 className="svc-reveal t-display mt-8 text-[clamp(2.6rem,6vw,5.5rem)]">{t(s.title)}</h2>
             <p className="svc-reveal t-lead mt-4 max-w-md">{t(s.line)}</p>
@@ -92,11 +92,11 @@ export function ServicesPage() {
               ))}
             </ul>
           </div>
-          <div className={`relative aspect-[3/2] overflow-hidden rounded-2xl ${i % 2 ? "md:order-1" : ""}`}>
+          <div className={`relative aspect-[3/2] overflow-hidden rounded-2xl ${i % 2 ? "lg:order-1" : ""}`}>
             {s.id === "auto" || s.id === "ai" ? (
               <video className="svc-img absolute inset-0 h-full w-full scale-[1.12] object-cover" autoPlay muted loop playsInline poster={s.img} src={`/video/${s.id}.mp4`} />
             ) : (
-              <Image src={s.img} alt="" fill sizes="(min-width:768px) 50vw, 100vw" className="svc-img scale-[1.12] object-cover" />
+              <Image src={s.img} alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="svc-img scale-[1.12] object-cover" />
             )}
           </div>
         </section>

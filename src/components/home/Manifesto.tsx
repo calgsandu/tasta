@@ -38,7 +38,7 @@ export function Manifesto() {
 
   return (
     <section ref={rootRef} className="chapter-ink page-pad relative overflow-hidden py-[var(--section-gap)]">
-      <div className="grid items-center gap-12 md:grid-cols-[1.2fr_1fr]">
+      <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_1fr]">
         <h2 className="t-display text-[clamp(2.4rem,6.2vw,5.8rem)]">
           {lines.map((line, li) => (
             <span key={li} className="block">
@@ -51,7 +51,7 @@ export function Manifesto() {
           ))}
           <span className="caret" aria-hidden="true" />
         </h2>
-        <div className="relative aspect-[16/10] overflow-hidden rounded-2xl md:aspect-[4/3]">
+        <div className="relative aspect-[16/10] overflow-hidden rounded-2xl lg:aspect-[4/3]">
           <Image src="/img/key-inverse.jpg" alt="" fill sizes="(min-width:768px) 40vw, 100vw" className="m-img scale-[1.2] object-cover" />
         </div>
       </div>

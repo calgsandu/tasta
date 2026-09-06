@@ -31,12 +31,12 @@ export function Hero() {
 
   return (
     <section ref={rootRef} className="relative min-h-[100dvh] overflow-hidden">
-      <KeycapScene className="absolute inset-x-0 top-[8vh] h-[46vh] md:inset-y-0 md:left-auto md:right-0 md:h-full md:w-[58%]" />
-      <p className="hero-hint absolute right-[var(--gutter)] top-[calc(8vh+46vh)] hidden text-sm md:bottom-10 md:top-auto md:block" style={{ color: "var(--fg-dim)" }}>
+      <KeycapScene className="absolute inset-x-0 top-[8vh] h-[46vh] lg:inset-y-0 lg:left-auto lg:right-0 lg:h-full lg:w-[56%]" />
+      <p className="hero-hint absolute right-[var(--gutter)] hidden text-sm lg:bottom-10 lg:block" style={{ color: "var(--fg-dim)" }}>
         {t("hero.hint")}
       </p>
-      <div className="page-pad relative z-10 flex min-h-[100dvh] flex-col justify-end pb-14 pt-[56vh] md:justify-center md:pb-0 md:pt-24">
-        <h1 className="hero-title t-display max-w-[9ch] text-[clamp(3.4rem,10.5vw,9.5rem)] md:max-w-[7ch]">
+      <div className="page-pad relative z-10 flex min-h-[100dvh] flex-col justify-end pb-14 pt-[56vh] lg:justify-center lg:pb-0 lg:pt-24">
+        <h1 className="hero-title t-display max-w-[9ch] text-[clamp(3.4rem,10.5vw,9.5rem)] lg:max-w-[7ch]">
           {t("hero.prefix")} <br />
           <TypedWords words={words} className="text-[var(--caret)]" />
         </h1>

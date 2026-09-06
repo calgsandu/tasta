@@ -54,7 +54,7 @@ export function ProjectsPage() {
         <p className="t-lead mt-6 max-w-lg">{t("projectsPage.lead")}</p>
         <div className="mt-10 flex gap-2">
           {PROJECTS.map((p, i) => (
-            <a key={p.id} href={`#${p.id}`} className="key w-11 text-base md:w-14 md:text-xl" onClick={() => thock()} aria-label={p.name}>
+            <a key={p.id} href={`#${p.id}`} className="key w-12 text-lg md:w-14 md:text-xl lg:w-16 lg:text-2xl" onClick={() => thock()} aria-label={p.name}>
               {i + 1}
             </a>
           ))}
@@ -63,13 +63,13 @@ export function ProjectsPage() {
 
       {PROJECTS.map((p, i) => (
         <section key={p.id} id={p.id} className={`pj-item page-pad py-[var(--section-gap)] ${i % 2 ? "chapter-ink" : ""}`}>
-          <div className="grid items-start gap-10 md:grid-cols-[1.25fr_1fr] md:gap-14">
-            <div className={`pj-reveal ${i % 2 ? "md:order-2" : ""}`}>
-              <ProjectStage p={p} sizes="(min-width:1280px) 720px, (min-width:768px) 55vw, 100vw" />
+          <div className="grid items-start gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
+            <div className={`pj-reveal ${i % 2 ? "lg:order-2" : ""}`}>
+              <ProjectStage p={p} sizes="(min-width:1280px) 720px, (min-width:1024px) 55vw, 100vw" />
             </div>
-            <div className={i % 2 ? "md:order-1" : ""}>
+            <div className={i % 2 ? "lg:order-1" : ""}>
               <div className="pj-reveal flex items-center gap-3">
-                <span className="key w-11 text-base">{i + 1}</span>
+                <span className="key w-12 text-lg lg:w-14 lg:text-xl">{i + 1}</span>
                 <span className="font-medium" style={{ color: "var(--fg-dim)" }}>{t(p.kind)} · {p.year}</span>
               </div>
               <h2 className="pj-reveal t-display mt-6 text-[clamp(2.4rem,5vw,4.6rem)]">{p.name}</h2>
@@ -80,7 +80,7 @@ export function ProjectsPage() {
                 {p.services.map((sid) => {
                   const s = SERVICES.find((x) => x.id === sid)!;
                   return (
-                    <span key={sid} className={`pj-key key w-11 text-base ${i % 2 ? "key--paper" : ""}`} title={t(s.title)} aria-label={t(s.title)}>
+                    <span key={sid} className={`pj-key key w-12 text-lg lg:w-14 lg:text-xl ${i % 2 ? "key--paper" : ""}`} title={t(s.title)} aria-label={t(s.title)}>
                       {s.legend}
                     </span>
                   );
@@ -88,7 +88,7 @@ export function ProjectsPage() {
               </div>
               <ul className="pj-reveal mt-5 max-w-md">
                 {p.bullets.map((b) => (
-                  <li key={b} className="hairline py-3" style={{ color: "var(--fg-dim)" }}>{t(b)}</li>
+                  <li key={b} className="hairline py-3 text-lg" style={{ color: "var(--fg-dim)" }}>{t(b)}</li>
                 ))}
               </ul>
 
@@ -97,7 +97,7 @@ export function ProjectsPage() {
                 {p.stack.map((id) => {
                   const s = STACK[id];
                   return (
-                    <li key={id} className={`btn-key ${i % 2 ? "btn-key--paper" : "btn-key--paper"} gap-2 px-3 py-2 text-sm`} style={{ "--key-travel": "3px" } as React.CSSProperties}>
+                    <li key={id} className="btn-key btn-key--paper gap-2 px-3.5 py-2.5 text-[15px]" style={{ "--key-travel": "3px" } as React.CSSProperties}>
                       {s.path ? (
                         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d={s.path} fill="currentColor" /></svg>
                       ) : (

@@ -25,7 +25,7 @@ export function Keys() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
         let last = 0;
         ScrollTrigger.create({
           trigger: rootRef.current,
@@ -58,7 +58,7 @@ export function Keys() {
       gsap.fromTo(".keys-panel", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "expo.out", overwrite: true });
       const root = rootRef.current;
       lockUntil.current = Date.now() + 2000;
-      if (root && window.innerWidth >= 768) {
+      if (root && window.innerWidth >= 1024) {
         const step = (root.offsetHeight - window.innerHeight) / SERVICES.length;
         scrollToTarget(root.offsetTop + step * i + 1, 0, 1.9);
       } else if (root) scrollToTarget(root.offsetTop, -80, 1.6);
@@ -82,11 +82,11 @@ export function Keys() {
   const svc = SERVICES[active]!;
 
   return (
-    <section ref={rootRef} className="relative md:h-[380vh]" id="keys">
+    <section ref={rootRef} className="relative lg:h-[380vh]" id="keys">
       {/* Desktop stage */}
-      <div className="page-pad sticky top-0 hidden h-[100dvh] flex-col justify-center md:flex">
+      <div className="page-pad sticky top-0 hidden h-[100dvh] flex-col justify-center lg:flex">
         <h2 className="t-display text-[clamp(2.5rem,5vw,4.5rem)]">{t("keys.title")}</h2>
-        <div className="mt-10 grid grid-cols-[auto_1fr] items-center gap-14">
+        <div className="mt-10 flex flex-col gap-10 xl:grid xl:grid-cols-[auto_1fr] xl:items-center xl:gap-14">
           <div className="flex gap-5">
             {SERVICES.map((s, i) => (
               <button
@@ -99,7 +99,7 @@ export function Keys() {
                     setActive(i);
                   }
                 }}
-                className={`key w-[clamp(84px,10vw,150px)] text-[clamp(2rem,4vw,4.2rem)] ${i === active ? "is-pressed key--caret" : ""}`}
+                className={`key w-[clamp(84px,9vw,150px)] text-[clamp(2rem,3.6vw,4.2rem)] ${i === active ? "is-pressed key--caret" : ""}`}
                 style={{ "--key-travel": "10px" } as React.CSSProperties}
                 aria-pressed={i === active}
                 aria-label={t(s.title)}
@@ -108,7 +108,7 @@ export function Keys() {
               </button>
             ))}
           </div>
-          <div className="keys-panel grid grid-cols-[1fr_auto] items-center gap-10">
+          <div className="keys-panel grid grid-cols-[1fr_auto] items-center gap-10 xl:gap-12">
             <div>
               <h3 className="t-display text-[clamp(2rem,4vw,3.6rem)]">{t(svc.title)}</h3>
               <p className="t-lead mt-3 max-w-md">{t(svc.line)}</p>
@@ -116,7 +116,7 @@ export function Keys() {
                 {t("keys.more")} →
               </Link>
             </div>
-            <div className="relative aspect-[3/2] w-[clamp(220px,26vw,420px)] overflow-hidden rounded-2xl">
+            <div className="relative aspect-[3/2] w-[clamp(220px,30vw,440px)] overflow-hidden rounded-2xl">
               <Image src={svc.img} alt="" fill sizes="30vw" className="object-cover" />
             </div>
           </div>
@@ -124,11 +124,11 @@ export function Keys() {
       </div>
 
       {/* Mobile stack */}
-      <div className="page-pad flex flex-col gap-12 py-20 md:hidden">
-        <h2 className="t-display text-[2.6rem]">{t("keys.title")}</h2>
+      <div className="page-pad flex flex-col gap-12 py-20 lg:hidden md:grid md:grid-cols-2 md:gap-x-10 md:gap-y-14">
+        <h2 className="t-display text-[clamp(2.6rem,6vw,4rem)] md:col-span-2">{t("keys.title")}</h2>
         {SERVICES.map((s) => (
-          <Link key={s.id} href={`${localizedPath("services", lang)}#${s.id}`} className="grid grid-cols-[72px_1fr] items-start gap-5">
-            <span className="key w-[72px] text-3xl">{s.legend}</span>
+          <Link key={s.id} href={`${localizedPath("services", lang)}#${s.id}`} className="grid grid-cols-[72px_1fr] items-start gap-5 md:grid-cols-[88px_1fr]">
+            <span className="key w-[72px] text-3xl md:w-[88px] md:text-4xl">{s.legend}</span>
             <span>
               <span className="t-display block text-3xl">{t(s.title)}</span>
               <span className="mt-2 block" style={{ color: "var(--fg-dim)" }}>{t(s.line)}</span>

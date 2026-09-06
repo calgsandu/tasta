@@ -98,9 +98,9 @@ export function Shortcuts() {
   return (
     <>
       {/* HUD: desktop only */}
-      <div className="hud hidden md:flex" aria-hidden="true">
+      <div className="hud hidden lg:flex" aria-hidden="true">
         {HUD.map(({ k, label }) => (
-          <span key={k} className={`key key--paper w-7 text-[11px] ${lit === k ? "is-pressed key--caret" : ""}`} style={{ "--key-travel": "2px" } as React.CSSProperties}>
+          <span key={k} className={`key key--paper w-8 text-xs ${lit === k ? "is-pressed key--caret" : ""}`} style={{ "--key-travel": "2px" } as React.CSSProperties}>
             {label}
           </span>
         ))}

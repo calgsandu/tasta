@@ -24,7 +24,7 @@ export function Work() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
         const root = rootRef.current!;
         const track = root.querySelector<HTMLElement>(".work-track")!;
         const distance = () => track.scrollWidth - window.innerWidth;
@@ -51,8 +51,8 @@ export function Work() {
 
   return (
     <section ref={rootRef} className="relative" id="lucrari">
-      <div className="md:sticky md:top-0 md:h-[100dvh] md:overflow-hidden">
-        <div className="page-pad flex flex-wrap items-end justify-between gap-4 pt-[var(--section-gap)] md:pt-24">
+      <div className="lg:sticky lg:top-0 lg:h-[100dvh] lg:overflow-hidden">
+        <div className="page-pad flex flex-wrap items-end justify-between gap-4 pt-[var(--section-gap)] lg:pt-24">
           <div>
             <h2 className="t-display text-[clamp(2.4rem,5vw,4.6rem)]">{t("work.title")}</h2>
             <p className="t-lead mt-3">{t("work.sub")}</p>
@@ -61,11 +61,11 @@ export function Work() {
             {t("nav.projects")} →
           </Link>
         </div>
-        <div className="work-track page-pad flex flex-col gap-16 py-10 md:flex-row md:items-start md:gap-[5vw] md:pt-8">
+        <div className="work-track page-pad flex flex-col gap-16 py-10 md:grid md:grid-cols-2 md:gap-10 lg:flex lg:flex-row lg:items-start lg:gap-[5vw] lg:pt-8">
           {SHOWN.map((p) => {
             const detail = `${localizedPath("projects", lang)}#${p.id}`;
             return (
-              <article key={p.id} className="group shrink-0 md:w-[66vw] lg:w-[56vw]">
+              <article key={p.id} className="group shrink-0 lg:w-[62vw] xl:w-[54vw]">
                 <Link href={detail} data-cursor="hover" className="block" aria-label={p.name}>
                   <ProjectStage p={p} />
                 </Link>

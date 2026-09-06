@@ -2,8 +2,8 @@ type MarkProps = { size?: number; className?: string; inverted?: boolean };
 
 /** Keycap mark redrawn from the brand image: rounded square, four facets, T legend. */
 export function Mark({ size = 32, className, inverted = false }: MarkProps) {
-  const cap = inverted ? "var(--paper)" : "var(--ink)";
-  const line = inverted ? "var(--ink)" : "var(--paper)";
+  const cap = inverted ? "var(--paper)" : "var(--mark-cap, var(--ink))";
+  const line = inverted ? "var(--ink)" : "var(--mark-line, var(--paper))";
   return (
     <svg
       width={size}

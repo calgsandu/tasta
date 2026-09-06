@@ -43,12 +43,12 @@ export function FAQ() {
               onClick={() => toggle(i)}
               aria-expanded={isOpen}
               aria-controls={`faq-${i}`}
-              className="flex w-full items-center justify-between gap-6 py-5 text-left text-xl font-semibold"
+              className="flex w-full items-center justify-between gap-6 py-6 text-left text-xl font-semibold md:text-2xl"
               data-cursor="hover"
             >
               <span>{t(f.q)}</span>
               <span
-                className={`key key--paper w-8 shrink-0 text-sm transition-transform duration-500 ease-[var(--ease-out-expo)] ${isOpen ? "is-pressed rotate-45" : ""}`}
+                className={`key key--paper w-10 shrink-0 text-base transition-transform duration-500 ease-[var(--ease-out-expo)] ${isOpen ? "is-pressed rotate-45" : ""}`}
                 style={{ "--key-travel": "2px" } as React.CSSProperties}
                 aria-hidden="true"
               >

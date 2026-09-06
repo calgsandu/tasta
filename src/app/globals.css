@@ -26,7 +26,7 @@
   --ease-key: cubic-bezier(0.2, 0.9, 0.2, 1.2);
   --dur-key: 0.11s;
 
-  --gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --gutter: clamp(1.25rem, 5vw, 5rem);
   --section-gap: clamp(6rem, 13vh, 11rem);
 }
 
@@ -65,7 +65,7 @@ body {
   color: var(--fg);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
-  font-size: 1.0625rem;
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem);
   line-height: 1.5;
 }
 
@@ -389,6 +389,26 @@ button.key:active {
   border-radius: 50%;
   background: var(--ink);
   box-shadow: inset 0 0 0 1px rgba(244, 240, 231, 0.1);
+}
+
+/* ————— Header over an ink page (e.g. /contact) ————— */
+html[data-ink-page="1"] header {
+  --fg: var(--paper);
+  --fg-dim: var(--paper-dim);
+  --mark-cap: var(--paper);
+  --mark-line: var(--ink);
+  color: var(--paper);
+}
+html[data-ink-page="1"] header .key {
+  --key-bg: var(--paper);
+  --key-side: var(--paper-3);
+  --key-fg: var(--ink);
+}
+html[data-ink-page="1"] header .key[aria-current="page"],
+html[data-ink-page="1"] header .key[aria-pressed="true"] {
+  --key-bg: var(--caret);
+  --key-side: var(--caret-deep);
+  --key-fg: var(--paper);
 }
 
 /* ————— Shortcut HUD ————— */

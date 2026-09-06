@@ -38,8 +38,8 @@ export function Studio() {
   );
 
   return (
-    <section ref={rootRef} className="page-pad grid items-center gap-12 py-[var(--section-gap)] md:grid-cols-2">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-2xl">
+    <section ref={rootRef} className="page-pad grid items-center gap-12 py-[var(--section-gap)] lg:grid-cols-2">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl lg:aspect-[4/5]">
         <video
           className="absolute inset-0 h-full w-full object-cover"
           autoPlay
@@ -49,7 +49,7 @@ export function Studio() {
           poster="/img/studio.jpg"
           src="/video/studio.mp4"
         />
-        <Image src="/img/studio.jpg" alt="" fill sizes="(min-width:768px) 50vw, 100vw" className="-z-10 object-cover" />
+        <Image src="/img/studio.jpg" alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="-z-10 object-cover" />
       </div>
       <div>
         <h2 className="t-display text-[clamp(2.4rem,5vw,4.6rem)]">{t("studio.title")}</h2>

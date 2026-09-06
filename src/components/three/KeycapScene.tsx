@@ -142,10 +142,14 @@ export function KeycapScene({ className }: { className?: string }) {
     const io = new IntersectionObserver(([entry]) => (visible = entry.isIntersecting));
     io.observe(host);
 
+    const baseLen = camera.position.length();
     const resize = () => {
       const w = host.clientWidth, h = host.clientHeight;
       renderer.setSize(w, h);
       camera.aspect = w / h;
+      // Narrow hosts (tablet, half windows) would fill the frame with the key; back off.
+      const k = camera.aspect < 1.15 ? 1.45 : camera.aspect < 1.6 ? 1.2 : 1;
+      camera.position.setLength(baseLen * k);
       camera.updateProjectionMatrix();
     };
     resize();
