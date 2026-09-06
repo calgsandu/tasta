@@ -144,8 +144,8 @@ export function Keyboard() {
                     e.preventDefault();
                     press(k);
                   }}
-                  className={`key key--paper ${k === "↵" ? "key--caret" : ""} ${wide} h-10 max-w-[64px] text-sm md:h-14 md:text-lg ${lit === k ? "is-pressed" : ""}`}
-                  style={{ aspectRatio: "auto", "--key-travel": "4px", ...(k === "space" ? { maxWidth: 420 } : k === "↵" ? { maxWidth: 140 } : {}) } as React.CSSProperties}
+                  className={`key key--paper ${k === "↵" ? "key--caret" : ""} ${wide} h-10 text-sm md:h-14 md:text-lg ${lit === k ? "is-pressed" : ""}`}
+                  style={{ aspectRatio: "auto", maxWidth: k === "space" ? 420 : k === "↵" ? 140 : 64, "--key-travel": "4px" } as React.CSSProperties}
                   aria-label={k === "space" ? "space" : k}
                   disabled={status === "sent"}
                 >

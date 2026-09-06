@@ -62,32 +62,27 @@ export function Work() {
           </Link>
         </div>
         <div className="work-track page-pad flex flex-col gap-16 py-10 md:flex-row md:items-start md:gap-[5vw] md:pt-8">
-          {SHOWN.map((p) => (
-            <Link key={p.id} href={`${localizedPath("projects", lang)}#${p.id}`} data-cursor="hover" className="group block shrink-0 md:w-[66vw] lg:w-[56vw]">
-              <ProjectStage p={p} />
-              <div className="mt-7 flex items-start justify-between gap-6">
-                <div>
-                  <h3 className="t-display text-3xl md:text-4xl">{p.name}</h3>
-                  <p className="mt-2 max-w-md" style={{ color: "var(--fg-dim)" }}>{t(p.blurb)}</p>
+          {SHOWN.map((p) => {
+            const detail = `${localizedPath("projects", lang)}#${p.id}`;
+            return (
+              <article key={p.id} className="group shrink-0 md:w-[66vw] lg:w-[56vw]">
+                <Link href={detail} data-cursor="hover" className="block" aria-label={p.name}>
+                  <ProjectStage p={p} />
+                </Link>
+                <div className="mt-7 flex items-start justify-between gap-6">
+                  <Link href={detail} data-cursor="hover" className="block">
+                    <h3 className="t-display text-3xl md:text-4xl">{p.name}</h3>
+                    <p className="mt-2 max-w-md" style={{ color: "var(--fg-dim)" }}>{t(p.blurb)}</p>
+                  </Link>
+                  {p.url && (
+                    <a href={p.url} target="_blank" rel="noopener" onClick={() => thock()} className="key key--paper w-12 shrink-0 text-lg" aria-label={`${p.name} ↗`}>
+                      ↗
+                    </a>
+                  )}
                 </div>
-                {p.url && (
-                  <a
-                    href={p.url}
-                    target="_blank"
-                    rel="noopener"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      thock();
-                    }}
-                    className="key key--paper w-12 shrink-0 text-lg"
-                    aria-label={`${p.name} ↗`}
-                  >
-                    ↗
-                  </a>
-                )}
-              </div>
-            </Link>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

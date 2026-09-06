@@ -80,7 +80,7 @@ export function Header() {
                 className="font-semibold transition-colors duration-300"
                 style={{
                   color: active ? "var(--caret)" : "var(--fg)",
-                  textDecoration: active ? "underline" : "none",
+                  textDecorationLine: active ? "underline" : "none",
                   textUnderlineOffset: "0.3em",
                   textDecorationThickness: "2px",
                 }}

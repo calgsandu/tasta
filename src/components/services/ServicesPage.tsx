@@ -6,7 +6,8 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { useT } from "@/components/i18n/I18nProvider";
-import { FAQ, SERVICES } from "@/lib/services";
+import { SERVICES } from "@/lib/services";
+import { FAQ } from "@/components/services/FAQ";
 import { thock } from "@/lib/thock";
 import { go } from "@/components/experience/PageCurtain";
 
@@ -103,16 +104,8 @@ export function ServicesPage() {
 
       <section className="page-pad py-[var(--section-gap)]">
         <h2 className="t-display text-[clamp(2.4rem,5vw,4.6rem)]">{t("servicesPage.faq.title")}</h2>
-        <div className="mt-10 max-w-3xl">
-          {FAQ.map((f) => (
-            <details key={f.q} className="hairline group py-5" onToggle={() => thock()}>
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-xl font-semibold" data-cursor="hover">
-                {t(f.q)}
-                <span className="key key--paper w-8 shrink-0 text-sm transition-transform group-open:rotate-45" style={{ "--key-travel": "2px" } as React.CSSProperties}>+</span>
-              </summary>
-              <p className="mt-3 max-w-2xl" style={{ color: "var(--fg-dim)" }}>{t(f.a)}</p>
-            </details>
-          ))}
+        <div className="mt-10">
+          <FAQ />
         </div>
       </section>
     </div>
