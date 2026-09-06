@@ -47,7 +47,7 @@ export function Studio() {
           loop
           playsInline
           poster="/img/studio.jpg"
-          src="/video/typing.mp4"
+          src="/video/studio.mp4"
         />
         <Image src="/img/studio.jpg" alt="" fill sizes="(min-width:768px) 50vw, 100vw" className="-z-10 object-cover" />
       </div>

@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { scrollToTarget } from "@/components/experience/SmoothScroll";
 import Image from "next/image";
-import Link from "next/link";
+import { TransitionLink as Link } from "@/components/experience/TransitionLink";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -44,10 +45,40 @@ export function Keys() {
     { scope: rootRef }
   );
 
+  // Global hotkeys (W/A/I/⇧) dispatch tasta:key; arrows switch while the stage is on screen.
+  useEffect(() => {
+    const onKey = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      const i = SERVICES.findIndex((s) => s.id === id);
+      if (i < 0) return;
+      thock();
+      setActive(i);
+      const root = rootRef.current;
+      if (root && window.innerWidth >= 768) {
+        const step = (root.offsetHeight - window.innerHeight) / SERVICES.length;
+        scrollToTarget(root.offsetTop + step * i + 1, 0);
+      } else if (root) scrollToTarget(root.offsetTop, -80);
+    };
+    const onArrow = (e: KeyboardEvent) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      const r = rootRef.current?.getBoundingClientRect();
+      if (!r || r.top > 0 || r.bottom < window.innerHeight) return;
+      e.preventDefault();
+      const next = (active + (e.key === "ArrowRight" ? 1 : -1) + SERVICES.length) % SERVICES.length;
+      window.dispatchEvent(new CustomEvent("tasta:key", { detail: SERVICES[next]!.id }));
+    };
+    window.addEventListener("tasta:key", onKey);
+    window.addEventListener("keydown", onArrow);
+    return () => {
+      window.removeEventListener("tasta:key", onKey);
+      window.removeEventListener("keydown", onArrow);
+    };
+  }, [active]);
+
   const svc = SERVICES[active]!;
 
   return (
-    <section ref={rootRef} className="relative md:h-[380vh]">
+    <section ref={rootRef} className="relative md:h-[380vh]" id="keys">
       {/* Desktop stage */}
       <div className="page-pad sticky top-0 hidden h-[100dvh] flex-col justify-center md:flex">
         <h2 className="t-display text-[clamp(2.5rem,5vw,4.5rem)]">{t("keys.title")}</h2>
@@ -57,9 +88,12 @@ export function Keys() {
               <button
                 key={s.id}
                 type="button"
-                onClick={() => {
-                  thock();
-                  setActive(i);
+                onClick={() => window.dispatchEvent(new CustomEvent("tasta:key", { detail: s.id }))}
+                onPointerEnter={() => {
+                  if (i !== active) {
+                    thock();
+                    setActive(i);
+                  }
                 }}
                 className={`key w-[clamp(84px,10vw,150px)] text-[clamp(2rem,4vw,4.2rem)] ${i === active ? "is-pressed key--caret" : ""}`}
                 style={{ "--key-travel": "10px" } as React.CSSProperties}

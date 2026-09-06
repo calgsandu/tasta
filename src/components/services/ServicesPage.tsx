@@ -58,6 +58,11 @@ export function ServicesPage() {
           ))}
         </div>
       </section>
+      <div className="page-pad">
+        <div className="relative aspect-[21/9] overflow-hidden rounded-2xl">
+          <Image src="/img/skyline.jpg" alt="" fill sizes="100vw" className="object-cover" priority />
+        </div>
+      </div>
 
       {SERVICES.map((s, i) => (
         <section
@@ -76,8 +81,8 @@ export function ServicesPage() {
             </ul>
           </div>
           <div className={`relative aspect-[3/2] overflow-hidden rounded-2xl ${i % 2 ? "md:order-1" : ""}`}>
-            {s.id === "auto" ? (
-              <video className="svc-img absolute inset-0 h-full w-full scale-[1.12] object-cover" autoPlay muted loop playsInline poster={s.img} src="/video/domino.mp4" />
+            {s.id === "auto" || s.id === "ai" ? (
+              <video className="svc-img absolute inset-0 h-full w-full scale-[1.12] object-cover" autoPlay muted loop playsInline poster={s.img} src={`/video/${s.id}.mp4`} />
             ) : (
               <Image src={s.img} alt="" fill sizes="(min-width:768px) 50vw, 100vw" className="svc-img scale-[1.12] object-cover" />
             )}

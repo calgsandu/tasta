@@ -112,6 +112,29 @@ const ro = {
   "footer.terms": "Termeni",
   "footer.rights": "Tasta, Chișinău.",
 
+
+  "work.title": "Ce am construit.",
+  "work.sub": "Proiecte live. Apasă ca să le deschizi.",
+  "work.open": "Deschide",
+  "work.cinstit": "Magazin online cu 20+ categorii, plăți maib, livrare în toată Moldova.",
+  "work.blghub": "Platformă de esports: turnee, clasamente, înscrieri, FACEIT.",
+  "work.nadin": "Stoc, prețuri și CRM pentru piese auto, cu facturare și rapoarte.",
+  "work.poseidon": "Magazin de momeli de pescuit, catalog rapid, comandă în 3 pași.",
+
+  "kb.title": "Scrie ceva.",
+  "kb.sub": "Tastează pe tastatura ta. Enter trimite.",
+  "kb.placeholder": "Ce vrei să construim?",
+  "kb.send": "Trimite",
+
+  "sc.title": "Scurtături",
+  "sc.services": "Servicii",
+  "sc.process": "Pașii procesului",
+  "sc.contact": "Contact",
+  "sc.home": "Acasă",
+  "sc.help": "Această listă",
+  "sc.close": "Închide",
+  "sc.egg": "Ai găsit tasta.",
+
   "notFound.title": "Tasta asta nu există.",
   "notFound.body": "Restul tastaturii, da.",
   "notFound.back": "Înapoi acasă",
@@ -225,6 +248,29 @@ const en: Record<keyof typeof ro, string> = {
   "footer.privacy": "Privacy",
   "footer.terms": "Terms",
   "footer.rights": "Tasta, Chișinău.",
+
+
+  "work.title": "What we built.",
+  "work.sub": "Live projects. Press to open.",
+  "work.open": "Open",
+  "work.cinstit": "Online store with 20+ categories, maib payments, delivery across Moldova.",
+  "work.blghub": "Esports platform: tournaments, rankings, sign-ups, FACEIT.",
+  "work.nadin": "Stock, pricing and CRM for auto parts, with invoicing and reports.",
+  "work.poseidon": "Fishing bait shop, fast catalog, checkout in 3 steps.",
+
+  "kb.title": "Type something.",
+  "kb.sub": "Use your keyboard. Enter sends it.",
+  "kb.placeholder": "What should we build?",
+  "kb.send": "Send",
+
+  "sc.title": "Shortcuts",
+  "sc.services": "Services",
+  "sc.process": "Process steps",
+  "sc.contact": "Contact",
+  "sc.home": "Home",
+  "sc.help": "This list",
+  "sc.close": "Close",
+  "sc.egg": "You found the key.",
 
   "notFound.title": "That key doesn't exist.",
   "notFound.body": "The rest of the keyboard does.",

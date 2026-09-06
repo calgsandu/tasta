@@ -1,36 +1,22 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { MagneticButton } from "@/components/chrome/MagneticButton";
 import { useI18n, useT } from "@/components/i18n/I18nProvider";
 import { localizedPath } from "@/lib/routes";
-import { thock } from "@/lib/thock";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** Physical Enter on the keyboard also goes to /contact. */
+/** Physical Enter is handled globally in Shortcuts. */
 export function ContactCTA() {
   const rootRef = useRef<HTMLElement>(null);
   const t = useT();
   const { lang } = useI18n();
-  const router = useRouter();
   const href = localizedPath("contact", lang);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement).tagName;
-      if (e.key !== "Enter" || tag === "INPUT" || tag === "TEXTAREA" || tag === "A" || tag === "BUTTON") return;
-      thock();
-      router.push(href);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [router, href]);
 
   useGSAP(
     () => {

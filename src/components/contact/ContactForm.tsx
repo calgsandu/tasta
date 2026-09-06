@@ -25,8 +25,12 @@ export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [budget, setBudget] = useState<Budget>("na");
 
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+
   useEffect(() => {
     renderedAt.current = Date.now();
+    const m = new URLSearchParams(window.location.search).get("m");
+    if (m && messageRef.current && !messageRef.current.value) messageRef.current.value = m;
   }, []);
 
   useGSAP(
@@ -85,7 +89,7 @@ export function ContactForm() {
         </div>
         <div className="cf-field">
           <label htmlFor="cf-message" className="field-label">{t("contact.message")}</label>
-          <textarea id="cf-message" name="message" required rows={4} placeholder={t("contact.messagePh")} className="field-input resize-none" onKeyDown={() => thock()} />
+          <textarea ref={messageRef} id="cf-message" name="message" required rows={4} placeholder={t("contact.messagePh")} className="field-input resize-none" onKeyDown={() => thock()} />
         </div>
         <fieldset className="cf-field">
           <legend className="field-label">{t("contact.budget")}</legend>

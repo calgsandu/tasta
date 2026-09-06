@@ -26,6 +26,15 @@ Key classes: `.key` (CSS keycap: `--key-travel`, `.is-pressed`, variants `--pape
 - Screenshots from an occluded/hidden browser tab show GSAP time-based tweens stalled (rAF = 0). Scroll-scrubbed ones still work. Verify with a fronted tab.
 - Imagery: Higgsfield `nano_banana_pro` stills (paper/ink prompts) in `public/img`, ≤2000px JPEG via `sips`; Kling 3.0 loops in `public/video` compressed with ffmpeg (h264 crf 27, no audio).
 
+## Interaction layer (2026-09-06 round 2)
+
+- `experience/Shortcuts.tsx`: global keys W/A/I/⇧ (services; on home dispatches `tasta:key`), 1-4 (process `#pas-n`), Enter (contact), Esc (home / close), `?` overlay, typing `tasta` → `KeyRain`. Desktop HUD bottom-right. Ignored while an input or the on-screen keyboard (`<html data-kb-focus="1">`) has focus.
+- `experience/PageCurtain.tsx` + `TransitionLink`: ink curtain navigation via `go(href)`; same-page hashes scroll through Lenis (`scrollToTarget` in SmoothScroll). No template.tsx.
+- `home/Work.tsx`: live projects as browser+phone mockups (`public/img/work/*`, screenshots cropped to the top 640px so cookie banners are out of frame; nadin uses `/catalog`). Desktop = sticky horizontal strip driven by ScrollTrigger.
+- `home/Keyboard.tsx`: on-screen keyboard mirrors physical keys while ≥55% visible; Enter → `/contact?m=` (ContactForm prefills the textarea).
+- Ads key legend is ⇧ (real laptop key), hotkey Shift.
+- Imagery direction round 2: paper-craft dioramas (cream card + black card + one blue element). Keycap appears only as the logo/hero. Videos: `auto.mp4`, `ai.mp4`, `studio.mp4`.
+
 ## Routing / infra (ported from Codelix, visuals zero)
 
 `src/lib/routes.ts` = typed localized paths + metadata copy + sitemap data. `metadata.ts`, `structured-data.ts` (Organization + 4 Services + FAQ), `sitemap.ts`, `robots.ts`, `/llms.txt`. `/api/contact`: Resend lead + confirmation, zod, honeypot `website`, 1.5s time gate, in-memory rate limit, best-effort CRM HMAC dual-write (`CRM_INGESTION_URL/SECRET`). Env in `.env.example`. Umami via `NEXT_PUBLIC_UMAMI_WEBSITE_ID`.

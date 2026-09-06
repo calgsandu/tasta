@@ -5,18 +5,19 @@ export type ServiceId = "web" | "auto" | "ai" | "ads";
 export const SERVICES: {
   id: ServiceId;
   legend: string;
+  hotkey: string;
   title: StringKey;
   line: StringKey;
   img: string;
   deliverables: StringKey[];
 }[] = [
-  { id: "web", legend: "W", title: "keys.web.title", line: "keys.web.line", img: "/img/svc-web.jpg",
+  { id: "web", legend: "W", hotkey: "w", title: "keys.web.title", line: "keys.web.line", img: "/img/svc-web.jpg",
     deliverables: ["servicesPage.web.d1", "servicesPage.web.d2", "servicesPage.web.d3", "servicesPage.web.d4"] },
-  { id: "auto", legend: "A", title: "keys.auto.title", line: "keys.auto.line", img: "/img/svc-auto.jpg",
+  { id: "auto", legend: "A", hotkey: "a", title: "keys.auto.title", line: "keys.auto.line", img: "/img/svc-auto.jpg",
     deliverables: ["servicesPage.auto.d1", "servicesPage.auto.d2", "servicesPage.auto.d3", "servicesPage.auto.d4"] },
-  { id: "ai", legend: "I", title: "keys.ai.title", line: "keys.ai.line", img: "/img/svc-ai.jpg",
+  { id: "ai", legend: "I", hotkey: "i", title: "keys.ai.title", line: "keys.ai.line", img: "/img/svc-ai.jpg",
     deliverables: ["servicesPage.ai.d1", "servicesPage.ai.d2", "servicesPage.ai.d3", "servicesPage.ai.d4"] },
-  { id: "ads", legend: "★", title: "keys.ads.title", line: "keys.ads.line", img: "/img/svc-ads.jpg",
+  { id: "ads", legend: "⇧", hotkey: "Shift", title: "keys.ads.title", line: "keys.ads.line", img: "/img/svc-ads.jpg",
     deliverables: ["servicesPage.ads.d1", "servicesPage.ads.d2", "servicesPage.ads.d3", "servicesPage.ads.d4"] },
 ];
 

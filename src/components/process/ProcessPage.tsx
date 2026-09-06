@@ -56,7 +56,7 @@ export function ProcessPage() {
         <div className="pr-line absolute left-[calc(var(--gutter)+31px)] top-0 hidden h-full w-px md:block" style={{ background: "var(--caret)" }} />
         <ol className="flex flex-col gap-16 md:gap-24">
           {PROCESS.map((p) => (
-            <li key={p.n} className="pr-step grid gap-6 md:grid-cols-[auto_1fr] md:gap-14">
+            <li key={p.n} id={`pas-${p.n}`} className="pr-step grid gap-6 md:grid-cols-[auto_1fr] md:gap-14">
               <span className="flex gap-2">
                 <span className="key key--paper w-14 text-xl md:w-16 md:text-2xl">⌘</span>
                 <span className="key w-14 text-xl md:w-16 md:text-2xl">{p.n}</span>

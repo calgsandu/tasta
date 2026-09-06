@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import Link from "next/link";
+import { TransitionLink as Link } from "@/components/experience/TransitionLink";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { thock } from "@/lib/thock";

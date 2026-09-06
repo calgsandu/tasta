@@ -4,7 +4,9 @@ import type { ReactNode } from "react";
 import { Footer } from "@/components/chrome/Footer";
 import { Header } from "@/components/chrome/Header";
 import { Cursor } from "@/components/experience/Cursor";
+import { PageCurtain } from "@/components/experience/PageCurtain";
 import { Preloader } from "@/components/experience/Preloader";
+import { Shortcuts } from "@/components/experience/Shortcuts";
 import { SmoothScroll } from "@/components/experience/SmoothScroll";
 import { I18nProvider } from "@/components/i18n/I18nProvider";
 import type { Lang } from "@/lib/strings";
@@ -41,6 +43,8 @@ export function SiteDocument({ children, lang }: { children: ReactNode; lang: La
           <Header />
           <main>{children}</main>
           <Footer />
+          <PageCurtain />
+          <Shortcuts />
         </I18nProvider>
       </body>
     </html>
