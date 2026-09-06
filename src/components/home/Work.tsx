@@ -25,13 +25,24 @@ export function Work() {
     () => {
       const mm = gsap.matchMedia();
       mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
-        const track = rootRef.current!.querySelector<HTMLElement>(".work-track")!;
+        const root = rootRef.current!;
+        const track = root.querySelector<HTMLElement>(".work-track")!;
         const distance = () => track.scrollWidth - window.innerWidth;
+        // Section height = one viewport + exactly the horizontal distance, so no dead scroll after the last card.
+        const setHeight = () => {
+          root.style.height = `${window.innerHeight + distance()}px`;
+        };
+        setHeight();
+        ScrollTrigger.addEventListener("refreshInit", setHeight);
         gsap.to(track, {
           x: () => -distance(),
           ease: "none",
-          scrollTrigger: { trigger: rootRef.current, start: "top top", end: () => `+=${distance()}`, scrub: 0.6, invalidateOnRefresh: true },
+          scrollTrigger: { trigger: root, start: "top top", end: () => `+=${distance()}`, scrub: 0.6, invalidateOnRefresh: true },
         });
+        return () => {
+          ScrollTrigger.removeEventListener("refreshInit", setHeight);
+          root.style.height = "";
+        };
       });
       return () => mm.revert();
     },
@@ -39,7 +50,7 @@ export function Work() {
   );
 
   return (
-    <section ref={rootRef} className="relative md:h-[calc(100vh+300vw)]" id="lucrari">
+    <section ref={rootRef} className="relative" id="lucrari">
       <div className="md:sticky md:top-0 md:h-[100dvh] md:overflow-hidden">
         <div className="page-pad flex flex-wrap items-end justify-between gap-4 pt-[var(--section-gap)] md:pt-24">
           <div>

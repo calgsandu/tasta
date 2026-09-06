@@ -32,8 +32,8 @@ Key classes: `.key` (CSS keycap: `--key-travel`, `.is-pressed`, variants `--pape
 - `experience/PageCurtain.tsx` + `TransitionLink`: ink curtain navigation via `go(href)`; same-page hashes scroll through Lenis (`scrollToTarget` in SmoothScroll). No template.tsx.
 - `home/Work.tsx`: live projects as browser+phone mockups (`public/img/work/*`, screenshots cropped to the top 640px so cookie banners are out of frame; nadin uses `/catalog`). Desktop = sticky horizontal strip driven by ScrollTrigger.
 - `home/Keyboard.tsx`: on-screen keyboard mirrors physical keys while ≥55% visible; you type an EMAIL, Enter posts it to `/api/contact` (email-only lead; no form, no budget). `/contact` = one input + Enter (`contact-client.ts` shared).
-- `/proiecte` (`/en/projects`) replaced `/proces`: 5 projects from `lib/projects.ts` (cinstit, blghub, nadin, poseidon, internal CRM without screenshots → ⌘K stage). Hotkeys 1-5 jump to them. Home keeps the 4-step teaser without a page.
-- Real numbers: 1 year, 5+ projects. Don't inflate.
+- `/proiecte` (`/en/projects`) replaced `/proces`: 4 projects from `lib/projects.ts` (cinstit, blghub, nadin, poseidon); stack logos via `simple-icons` in `lib/stack.ts`. Hotkeys 1-4 jump to them. Work strip height is computed from the track width (no dead scroll). Home keeps the 4-step teaser without a page.
+- Real numbers: under 1 year, 4 live projects. Don't inflate.
 - Ads key legend is ⇧ (real laptop key), hotkey Shift.
 - Imagery direction round 2: paper-craft dioramas (cream card + black card + one blue element). Keycap appears only as the logo/hero. Videos: `auto.mp4`, `ai.mp4`, `studio.mp4`.
 

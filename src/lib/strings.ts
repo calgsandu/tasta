@@ -41,8 +41,8 @@ const ro = {
 
   "studio.title": "Un studio mic din Chișinău.",
   "studio.body": "Fără etaje de manageri. Vorbești direct cu cei care construiesc.",
-  "studio.stat.1": "an",
-  "studio.stat.2": "proiecte lansate",
+  "studio.stat.1": "an de activitate",
+  "studio.stat.2": "proiecte live",
   "studio.stat.3": "zi lucrătoare până la răspuns",
 
   "process.title": "Patru scurtături.",
@@ -126,15 +126,14 @@ const ro = {
   "sc.egg": "Ai găsit tasta.",
 
 
-  "projectsPage.intro1": "Cinci proiecte.",
-  "projectsPage.intro2": "Un an.",
+  "projectsPage.intro1": "Patru proiecte.",
+  "projectsPage.intro2": "Sub un an.",
   "projectsPage.lead": "Nu avem zeci de logo-uri. Avem produse care merg, la clienți care ne sună înapoi.",
   "projectsPage.did": "Ce am făcut",
   "projectsPage.stack": "Stack",
   "projectsPage.year": "An",
   "projectsPage.open": "Deschide site-ul",
-  "projectsPage.internal": "Produs intern, fără link public.",
-
+  
   "proj.cinstit.kind": "Magazin online",
   "proj.cinstit.summary": "Marketplace cu 20+ categorii, de la electronice la pet shop, cu plăți maib și livrare în toată Moldova.",
   "proj.cinstit.b1": "Catalog cu variante de produs, stoc și prețuri sincronizate din baza de date",
@@ -163,12 +162,6 @@ const ro = {
   "proj.poseidon.b3": "Blog și pagini de campanie",
   "proj.poseidon.b4": "Performanță: fonturi și imagini servite direct, fără intermediari",
 
-  "proj.crm.kind": "CRM intern",
-  "proj.crm.summary": "Sistemul nostru de operare: lead-uri, follow-up-uri, etape de vânzare, totul dintr-o paletă de comenzi.",
-  "proj.crm.b1": "Paletă ⌘K pentru orice acțiune, fără mouse",
-  "proj.crm.b2": "Lead-uri primite automat din formularele site-urilor",
-  "proj.crm.b3": "Follow-up-uri și filtre pe etape",
-  "proj.crm.b4": "Construit pentru noi, folosit zilnic",
 
   "notFound.title": "Tasta asta nu există.",
   "notFound.body": "Restul tastaturii, da.",
@@ -213,8 +206,8 @@ const en: Record<keyof typeof ro, string> = {
 
   "studio.title": "A small studio from Chișinău.",
   "studio.body": "No layers of managers. You talk to the people who build.",
-  "studio.stat.1": "year",
-  "studio.stat.2": "projects shipped",
+  "studio.stat.1": "year in business",
+  "studio.stat.2": "live projects",
   "studio.stat.3": "working day to reply",
 
   "process.title": "Four shortcuts.",
@@ -298,15 +291,14 @@ const en: Record<keyof typeof ro, string> = {
   "sc.egg": "You found the key.",
 
 
-  "projectsPage.intro1": "Five projects.",
-  "projectsPage.intro2": "One year.",
+  "projectsPage.intro1": "Four projects.",
+  "projectsPage.intro2": "Under a year.",
   "projectsPage.lead": "We don't have dozens of logos. We have products that work, for clients who call back.",
   "projectsPage.did": "What we did",
   "projectsPage.stack": "Stack",
   "projectsPage.year": "Year",
   "projectsPage.open": "Open the site",
-  "projectsPage.internal": "Internal product, no public link.",
-
+  
   "proj.cinstit.kind": "Online store",
   "proj.cinstit.summary": "Marketplace with 20+ categories, from electronics to pet supplies, with maib payments and delivery across Moldova.",
   "proj.cinstit.b1": "Catalog with product variants, stock and prices synced from the database",
@@ -335,12 +327,6 @@ const en: Record<keyof typeof ro, string> = {
   "proj.poseidon.b3": "Blog and campaign pages",
   "proj.poseidon.b4": "Performance: fonts and images served directly, no middlemen",
 
-  "proj.crm.kind": "Internal CRM",
-  "proj.crm.summary": "Our operating system: leads, follow-ups, sales stages, all from a command palette.",
-  "proj.crm.b1": "⌘K palette for every action, no mouse",
-  "proj.crm.b2": "Leads ingested automatically from website forms",
-  "proj.crm.b3": "Follow-ups and stage filters",
-  "proj.crm.b4": "Built for us, used daily",
 
   "notFound.title": "That key doesn't exist.",
   "notFound.body": "The rest of the keyboard does.",

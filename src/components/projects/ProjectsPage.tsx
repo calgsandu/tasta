@@ -8,6 +8,7 @@ import { useT } from "@/components/i18n/I18nProvider";
 import { ProjectStage } from "@/components/projects/ProjectStage";
 import { PROJECTS } from "@/lib/projects";
 import { SERVICES } from "@/lib/services";
+import { STACK } from "@/lib/stack";
 import { thock } from "@/lib/thock";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -92,16 +93,26 @@ export function ProjectsPage() {
               </ul>
 
               <p className="pj-reveal mt-8 font-semibold">{t("projectsPage.stack")}</p>
-              <p className="pj-reveal mt-2 max-w-md" style={{ color: "var(--fg-dim)" }}>{p.stack.join(", ")}</p>
+              <ul className="pj-reveal mt-3 flex flex-wrap gap-2">
+                {p.stack.map((id) => {
+                  const s = STACK[id];
+                  return (
+                    <li key={id} className={`btn-key ${i % 2 ? "btn-key--paper" : "btn-key--paper"} gap-2 px-3 py-2 text-sm`} style={{ "--key-travel": "3px" } as React.CSSProperties}>
+                      {s.path ? (
+                        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d={s.path} fill="currentColor" /></svg>
+                      ) : (
+                        <span className="inline-block h-4 w-4 rounded-sm" style={{ background: "currentColor" }} aria-hidden="true" />
+                      )}
+                      {s.name}
+                    </li>
+                  );
+                })}
+              </ul>
 
               <div className="pj-reveal mt-9">
-                {p.url ? (
-                  <a href={p.url} target="_blank" rel="noopener" onClick={() => thock()} className={`btn-key ${i % 2 ? "btn-key--paper" : ""}`} data-cursor="hover">
-                    {t("projectsPage.open")} <span aria-hidden="true">↗</span>
-                  </a>
-                ) : (
-                  <p className="text-sm" style={{ color: "var(--fg-dim)" }}>{t("projectsPage.internal")}</p>
-                )}
+                <a href={p.url} target="_blank" rel="noopener" onClick={() => thock()} className={`btn-key ${i % 2 ? "btn-key--paper" : ""}`} data-cursor="hover">
+                  {t("projectsPage.open")} <span aria-hidden="true">↗</span>
+                </a>
               </div>
             </div>
           </div>

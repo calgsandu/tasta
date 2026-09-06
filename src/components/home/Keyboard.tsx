@@ -68,6 +68,8 @@ export function Keyboard() {
         const on = entry.intersectionRatio > 0.55;
         setFocused(on);
         document.documentElement.dataset.kbFocus = on ? "1" : "";
+        // A focused link (e.g. the logo after a click) would swallow Enter and navigate.
+        if (on) (document.activeElement as HTMLElement | null)?.blur();
       },
       { threshold: [0, 0.55, 1] }
     );
@@ -84,8 +86,10 @@ export function Keyboard() {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const tag = (e.target as HTMLElement).tagName;
       if (tag === "INPUT" || tag === "TEXTAREA") return;
-      if (e.key === "Enter") press("↵");
-      else if (e.key === "Backspace") press("⌫");
+      if (e.key === "Enter") {
+        e.preventDefault();
+        press("↵");
+      } else if (e.key === "Backspace") press("⌫");
       else if (e.key === " ") e.preventDefault();
       else if (e.key.length === 1 && /[a-z0-9@._+-]/i.test(e.key)) press(e.key.toLowerCase());
     };

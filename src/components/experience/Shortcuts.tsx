@@ -77,7 +77,7 @@ export function Shortcuts() {
         else go(`${localizedPath("services", lang)}#${svc.id}`);
         return;
       }
-      if (/^[1-5]$/.test(key)) {
+      if (/^[1-4]$/.test(key)) {
         const id = PROJECTS[Number(key) - 1]?.id;
         if (!id) return;
         const onProjects = pathname === localizedPath("projects", lang);
@@ -86,6 +86,7 @@ export function Shortcuts() {
         return;
       }
       if (e.key === "Enter") {
+        e.preventDefault();
         flash("enter");
         go(localizedPath("contact", lang));
       }
@@ -120,7 +121,7 @@ export function Shortcuts() {
           <ul className="mt-8 flex flex-col gap-4">
             {[
               { keys: ["W", "A", "I", "⇧"], label: t("sc.services") },
-              { keys: ["1", "2", "3", "4", "5"], label: t("sc.projects") },
+              { keys: ["1", "2", "3", "4"], label: t("sc.projects") },
               { keys: ["↵"], label: t("sc.contact") },
               { keys: ["Esc"], label: t("sc.home") },
               { keys: ["?"], label: t("sc.help") },

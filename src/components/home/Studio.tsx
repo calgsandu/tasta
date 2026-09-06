@@ -10,9 +10,9 @@ import { useT } from "@/components/i18n/I18nProvider";
 gsap.registerPlugin(ScrollTrigger);
 
 const STATS = [
-  { n: 1, suffix: "", key: "studio.stat.1" },
-  { n: 5, suffix: "+", key: "studio.stat.2" },
-  { n: 1, suffix: "", key: "studio.stat.3" },
+  { n: 1, prefix: "<", suffix: "", key: "studio.stat.1" },
+  { n: 4, prefix: "", suffix: "", key: "studio.stat.2" },
+  { n: 1, prefix: "", suffix: "", key: "studio.stat.3" },
 ] as const;
 
 export function Studio() {
@@ -58,6 +58,7 @@ export function Studio() {
           {STATS.map((s) => (
             <div key={s.key}>
               <dt className="t-display text-[clamp(2.4rem,5vw,4.4rem)]">
+                {s.prefix}
                 <span className="stat-n" data-n={s.n}>0</span>
                 {s.suffix}
               </dt>
