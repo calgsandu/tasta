@@ -80,26 +80,32 @@ export const ROUTE_CATALOG = {
     changeFrequency: "monthly",
   },
   privacy: {
-    paths: { ro: "/politica-confidentialitate", en: null },
+    paths: { ro: "/politica-confidentialitate", en: "/en/privacy" },
     copy: {
       ro: {
         title: "Politica de confidențialitate — Tasta",
         description: "Ce date colectează Tasta, de ce, și cum îți exerciți drepturile.",
       },
-      en: null,
+      en: {
+        title: "Privacy policy — Tasta",
+        description: "What data Tasta collects, why, and how to exercise your rights.",
+      },
     },
     lastModified: "2026-09-06",
     priority: 0.3,
     changeFrequency: "yearly",
   },
   terms: {
-    paths: { ro: "/termeni", en: null },
+    paths: { ro: "/termeni", en: "/en/terms" },
     copy: {
       ro: {
         title: "Termeni și condiții — Tasta",
         description: "Regulile de utilizare ale site-ului Tasta, explicate clar.",
       },
-      en: null,
+      en: {
+        title: "Terms of use — Tasta",
+        description: "The rules for using the Tasta website, in plain language.",
+      },
     },
     lastModified: "2026-09-06",
     priority: 0.3,

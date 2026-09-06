@@ -194,6 +194,11 @@ const ro = {
   "projPage.cta": "Vrei ceva asemănător?",
   "projPage.ctaLine": "Lasă-ne emailul și îți spunem în câteva zile cum arată la tine.",
 
+  "notFound.code": "404",
+  "notFound.hint": "Sau apasă o tastă:",
+  "error.title": "S-a stricat ceva.",
+  "error.body": "Nu e vina ta. Reîncarcă pagina sau scrie-ne dacă se repetă.",
+  "error.retry": "Încearcă din nou",
   "notFound.title": "Tasta asta nu există.",
   "notFound.body": "Restul tastaturii, da.",
   "notFound.back": "Înapoi acasă",
@@ -390,6 +395,11 @@ const en: Record<keyof typeof ro, string> = {
   "projPage.cta": "Want something similar?",
   "projPage.ctaLine": "Leave your email and we'll tell you within days what it looks like for you.",
 
+  "notFound.code": "404",
+  "notFound.hint": "Or press a key:",
+  "error.title": "Something broke.",
+  "error.body": "Not your fault. Reload the page, or write to us if it keeps happening.",
+  "error.retry": "Try again",
   "notFound.title": "That key doesn't exist.",
   "notFound.body": "The rest of the keyboard does.",
   "notFound.back": "Back home",

@@ -46,6 +46,9 @@ Key classes: `.key` (CSS keycap: `--key-travel`, `.is-pressed`, variants `--pape
 - Conversion events go through `lib/analytics.ts` (Umami, no-op when unconfigured): `lead_started`, `lead_submitted`, `lead_sent`, `lead_invalid`, `lead_error`.
 - `lib/testimonials.ts` is deliberately empty. Real client quotes only; the section hides itself while the array is empty.
 - three.js loads only at `lg` and above (`next/dynamic`, `ssr: false`); narrower screens get `hero-key.jpg`. Measured on the production build: 326 KB of JS transferred on mobile vs 448 KB on desktop. GSAP + ScrollTrigger + Lenis are the next lever if that ever needs to drop further.
+- 404s: `components/chrome/NotFound.tsx` takes `lang` as a prop (never the i18n context) because `global-not-found.tsx` renders with no provider. Per-locale `not-found.tsx` sits at each root group and at every dynamic segment; `[...slug]/page.tsx` catch-alls in both groups make unmatched paths resolve to the right language. With two root layouts the not-found body streams in and hydrates rather than arriving in the first HTML; status is a correct 404 and the page is noindex, so this only affects the first paint.
+- `error.tsx` in both root groups renders `components/chrome/ErrorScreen.tsx`.
+- English legal pages live at `/en/privacy` and `/en/terms`; `privacy`/`terms` now have `en` paths in the route catalog, so hreflang and the footer follow the locale.
 - Launch checklist that needs the user's accounts: [docs/lansare.md](docs/lansare.md).
 
 ## Routing / infra (ported from Codelix, visuals zero)

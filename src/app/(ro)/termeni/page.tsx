@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { LegalPage } from "@/components/legal/LegalPage";
 import { createPageMetadata } from "@/lib/metadata";
 import { SITE } from "@/lib/site";
@@ -41,7 +42,7 @@ export default function TermsPage() {
         Lăsarea adresei de e-mail nu creează nicio obligație contractuală
         pentru niciuna dintre părți. Înseamnă doar că te contactăm noi. Adresa
         este tratată conform{" "}
-        <a href="/politica-confidentialitate">politicii de confidențialitate</a>.
+        <Link href="/politica-confidentialitate">politicii de confidențialitate</Link>.
       </p>
 
       <h2>Modificări</h2>

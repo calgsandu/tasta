@@ -31,8 +31,8 @@ export function Footer() {
       <div className="hairline mt-12 flex flex-wrap items-center justify-between gap-3 pt-5 text-sm" style={{ color: "var(--fg-dim)" }}>
         <span>© {new Date().getFullYear()} {t("footer.rights")}</span>
         <span className="flex gap-4">
-          <Link href={localizedPath("privacy", "ro")}>{t("footer.privacy")}</Link>
-          <Link href={localizedPath("terms", "ro")}>{t("footer.terms")}</Link>
+          <Link href={localizedPath("privacy", lang)}>{t("footer.privacy")}</Link>
+          <Link href={localizedPath("terms", lang)}>{t("footer.terms")}</Link>
         </span>
       </div>
     </footer>
