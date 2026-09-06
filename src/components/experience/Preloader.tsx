@@ -81,7 +81,7 @@ export function Preloader() {
         <div className="pre-key key w-14 text-xl md:w-[4.5rem] md:text-2xl" style={{ "--key-travel": "6px" } as React.CSSProperties}>
           <span className="pre-legend">T</span>
         </div>
-        <p className="t-display text-[1.75rem] md:text-[2.75rem]">
+        <p className="t-display min-w-[11ch] text-[1.75rem] md:text-[2.75rem]">
           <span className="pre-out" />
           <span className="caret" aria-hidden="true" />
         </p>
