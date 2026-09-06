@@ -2,6 +2,7 @@
 
 import { TransitionLink as Link } from "@/components/experience/TransitionLink";
 import { useI18n, useT } from "@/components/i18n/I18nProvider";
+import { ProjectScreens } from "@/components/projects/ProjectScreens";
 import { ProjectStage } from "@/components/projects/ProjectStage";
 import { PROJECTS, type Project } from "@/lib/projects";
 import { detailPath, localizedPath } from "@/lib/routes";
@@ -85,6 +86,8 @@ export function ProjectDetail({ project }: { project: Project }) {
           </ul>
         </div>
       </section>
+
+      <ProjectScreens project={project} />
 
       <section className="chapter-ink page-pad flex flex-wrap items-end justify-between gap-8 py-[var(--section-gap)]">
         <div>
