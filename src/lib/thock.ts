@@ -1,9 +1,9 @@
-// Mechanical keyboard click. Sampled clicks in /sfx (lazy-loaded), WebAudio synth as fallback.
+// Mechanical keyboard click: public/sfx/key-1.mp3 (user-supplied single key type), lazy-loaded; WebAudio synth as fallback.
 // Off unless <html data-sound="on">.
 let ctx: AudioContext | null = null;
 let buffers: AudioBuffer[] = [];
 let loading = false;
-const SAMPLES = 4;
+const SAMPLES = 1;
 
 export function soundEnabled(): boolean {
   return typeof document !== "undefined" && document.documentElement.dataset.sound === "on";
