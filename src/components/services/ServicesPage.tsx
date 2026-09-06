@@ -8,6 +8,7 @@ import { useGSAP } from "@gsap/react";
 import { useT } from "@/components/i18n/I18nProvider";
 import { FAQ, SERVICES } from "@/lib/services";
 import { thock } from "@/lib/thock";
+import { go } from "@/components/experience/PageCurtain";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -52,7 +53,17 @@ export function ServicesPage() {
         </h1>
         <div className="mt-10 flex gap-3">
           {SERVICES.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="key w-14 text-xl md:w-20 md:text-3xl" onClick={() => thock()} aria-label={t(s.title)}>
+            <a
+              key={s.id}
+              href={`#${s.id}`}
+              className="key w-14 text-xl md:w-20 md:text-3xl"
+              onClick={(e) => {
+                e.preventDefault();
+                thock();
+                go(`#${s.id}`);
+              }}
+              aria-label={t(s.title)}
+            >
               {s.legend}
             </a>
           ))}

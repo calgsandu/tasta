@@ -9,9 +9,11 @@ gsap.registerPlugin(ScrollTrigger);
 
 let lenis: Lenis | null = null;
 
-/** Smooth-scroll to a selector or y; falls back to native. */
-export function scrollToTarget(target: string | number, offset = -72) {
-  if (lenis) lenis.scrollTo(target, { offset, duration: 1.4 });
+const easeOutExpo = (t: number) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
+
+/** Smooth-scroll to a selector or y through Lenis; falls back to native. */
+export function scrollToTarget(target: string | number, offset = -72, duration = 1.8) {
+  if (lenis) lenis.scrollTo(target, { offset, duration, easing: easeOutExpo });
   else if (typeof target === "number") window.scrollTo({ top: target, behavior: "smooth" });
   else document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
 }

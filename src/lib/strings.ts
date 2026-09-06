@@ -4,6 +4,7 @@ export const LANGS: Lang[] = ["ro", "en"];
 export const DEFAULT_LANG: Lang = "ro";
 
 const ro = {
+  "pre.word": "se încarcă",
   "nav.services": "Servicii",
   "nav.process": "Proces",
   "nav.contact": "Contact",
@@ -141,6 +142,7 @@ const ro = {
 } as const;
 
 const en: Record<keyof typeof ro, string> = {
+  "pre.word": "loading",
   "nav.services": "Services",
   "nav.process": "Process",
   "nav.contact": "Contact",

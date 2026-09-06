@@ -26,14 +26,26 @@ export function PageCurtain() {
   const pathname = usePathname();
   const router = useRouter();
   const pending = useRef<string | null>(null);
+  const pendingHash = useRef<string | null>(null);
 
-  // Reveal after the route actually changed.
+  // Reveal after the route actually changed; then glide to a pending hash.
   useEffect(() => {
     const el = ref.current;
     if (!el || !pending.current) return;
     pending.current = null;
+    const hash = pendingHash.current;
+    pendingHash.current = null;
     window.scrollTo(0, 0);
-    gsap.to(el, { yPercent: -100, duration: 0.7, ease: "expo.inOut", delay: 0.05, onComplete: () => gsap.set(el, { yPercent: 100 }) });
+    gsap.to(el, {
+      yPercent: -100,
+      duration: 0.7,
+      ease: "expo.inOut",
+      delay: 0.05,
+      onComplete: () => {
+        gsap.set(el, { yPercent: 100 });
+        if (hash) scrollToTarget(`#${hash}`, -72, 1.6);
+      },
+    });
   }, [pathname]);
 
   useEffect(() => {
@@ -42,13 +54,16 @@ export function PageCurtain() {
     gsap.set(el, { yPercent: 100 });
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     navigate = (href) => {
+      const [path, hash] = href.split("#");
       if (reduce || pending.current) {
         router.push(href);
         return;
       }
       pending.current = href;
+      pendingHash.current = hash ?? null;
       thock();
-      gsap.fromTo(el, { yPercent: 100 }, { yPercent: 0, duration: 0.55, ease: "expo.inOut", onComplete: () => router.push(href) });
+      // Push without the hash so the browser doesn't jump; the reveal scrolls there smoothly.
+      gsap.fromTo(el, { yPercent: 100 }, { yPercent: 0, duration: 0.55, ease: "expo.inOut", onComplete: () => router.push(path || "/") });
     };
     return () => {
       navigate = null;

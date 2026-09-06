@@ -18,6 +18,7 @@ gsap.registerPlugin(ScrollTrigger);
 export function Keys() {
   const rootRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
+  const lockUntil = useRef(0);
   const t = useT();
   const { lang } = useI18n();
 
@@ -31,11 +32,12 @@ export function Keys() {
           start: "top top",
           end: "bottom bottom",
           onUpdate: (self) => {
+            if (Date.now() < lockUntil.current) return;
             const i = Math.min(SERVICES.length - 1, Math.floor(self.progress * SERVICES.length));
             if (i !== last) {
               last = i;
               setActive(i);
-              gsap.fromTo(".keys-panel", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" });
+              gsap.fromTo(".keys-panel", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "expo.out", overwrite: true });
             }
           },
         });
@@ -53,11 +55,13 @@ export function Keys() {
       if (i < 0) return;
       thock();
       setActive(i);
+      gsap.fromTo(".keys-panel", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "expo.out", overwrite: true });
       const root = rootRef.current;
+      lockUntil.current = Date.now() + 2000;
       if (root && window.innerWidth >= 768) {
         const step = (root.offsetHeight - window.innerHeight) / SERVICES.length;
-        scrollToTarget(root.offsetTop + step * i + 1, 0);
-      } else if (root) scrollToTarget(root.offsetTop, -80);
+        scrollToTarget(root.offsetTop + step * i + 1, 0, 1.9);
+      } else if (root) scrollToTarget(root.offsetTop, -80, 1.6);
     };
     const onArrow = (e: KeyboardEvent) => {
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
