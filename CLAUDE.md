@@ -37,6 +37,17 @@ Key classes: `.key` (CSS keycap: `--key-travel`, `.is-pressed`, variants `--pape
 - Ads key legend is ⇧ (real laptop key), hotkey Shift.
 - Imagery direction round 2: paper-craft dioramas (cream card + black card + one blue element). Keycap appears only as the logo/hero. Videos: `auto.mp4`, `ai.mp4`, `studio.mp4`.
 
+## SEO surface (2026-09-06 round 4)
+
+- Detail pages: `/{proiecte,servicii}/[slug]` and `/en/{projects,services}/[slug]`, statically generated from `lib/projects.ts` / `lib/services.ts`, each with its own metadata, hreflang pair and JSON-LD (CreativeWork / Service). `detailPath(key, slug, locale)` in `lib/routes.ts` builds every link; `sitemap.ts` appends them (18 URLs).
+- OG images are generated per page by `lib/og.tsx` (`next/og` + `src/app/_og/bricolage-800.ttf`), including one per project and per service. No static opengraph-image files.
+- Contact is one real `<input type="email">` inside `home/Keyboard.tsx` (autofill + screen readers); the on-screen keys mirror it and a hidden mirror span sizes the field so the fake caret sits after the text. `/contact` renders the same component with `tall`.
+- `/api/contact` without Resend keys: logs the lead and returns ok in development, 500 in production.
+- Conversion events go through `lib/analytics.ts` (Umami, no-op when unconfigured): `lead_started`, `lead_submitted`, `lead_sent`, `lead_invalid`, `lead_error`.
+- `lib/testimonials.ts` is deliberately empty. Real client quotes only; the section hides itself while the array is empty.
+- three.js loads only at `lg` and above (`next/dynamic`, `ssr: false`); narrower screens get `hero-key.jpg`. Measured on the production build: 326 KB of JS transferred on mobile vs 448 KB on desktop. GSAP + ScrollTrigger + Lenis are the next lever if that ever needs to drop further.
+- Launch checklist that needs the user's accounts: [docs/lansare.md](docs/lansare.md).
+
 ## Routing / infra (ported from Codelix, visuals zero)
 
 `src/lib/routes.ts` = typed localized paths + metadata copy + sitemap data. `metadata.ts`, `structured-data.ts` (Organization + 4 Services + FAQ), `sitemap.ts`, `robots.ts`, `/llms.txt`. `/api/contact`: email-only lead (zod `{email, website?, ts?}`), Resend lead + confirmation, honeypot, 1.5s time gate, in-memory rate limit, best-effort CRM HMAC dual-write (fills name/message/budget for the CRM contract) (`CRM_INGESTION_URL/SECRET`). Env in `.env.example`. Umami via `NEXT_PUBLIC_UMAMI_WEBSITE_ID`.

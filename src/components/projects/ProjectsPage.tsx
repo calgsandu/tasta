@@ -11,12 +11,16 @@ import { SERVICES } from "@/lib/services";
 import { STACK } from "@/lib/stack";
 import { thock } from "@/lib/thock";
 import { go } from "@/components/experience/PageCurtain";
+import { TransitionLink } from "@/components/experience/TransitionLink";
+import { useI18n } from "@/components/i18n/I18nProvider";
+import { detailPath } from "@/lib/routes";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function ProjectsPage() {
   const rootRef = useRef<HTMLDivElement>(null);
   const t = useT();
+  const { lang } = useI18n();
 
   useGSAP(
     () => {
@@ -83,7 +87,9 @@ export function ProjectsPage() {
                 <span className="key w-12 text-lg lg:w-14 lg:text-xl">{i + 1}</span>
                 <span className="font-medium" style={{ color: "var(--fg-dim)" }}>{t(p.kind)} · {p.year}</span>
               </div>
-              <h2 className="pj-reveal t-display mt-6 text-[clamp(2.4rem,5vw,4.6rem)]">{p.name}</h2>
+              <h2 className="pj-reveal t-display mt-6 text-[clamp(2.4rem,5vw,4.6rem)]">
+                <TransitionLink href={detailPath("projects", p.id, lang)} data-cursor="hover">{p.name}</TransitionLink>
+              </h2>
               <p className="pj-reveal t-lead mt-4 max-w-md">{t(p.summary)}</p>
 
               <p className="pj-reveal mt-8 font-semibold">{t("projectsPage.did")}</p>
@@ -121,9 +127,14 @@ export function ProjectsPage() {
               </ul>
 
               <div className="pj-reveal mt-9">
-                <a href={p.url} target="_blank" rel="noopener" onClick={() => thock()} className={`btn-key ${i % 2 ? "btn-key--paper" : ""}`} data-cursor="hover">
-                  {t("projectsPage.open")} <span aria-hidden="true">↗</span>
-                </a>
+                <div className="flex flex-wrap items-center gap-4">
+                  <TransitionLink href={detailPath("projects", p.id, lang)} className={`btn-key ${i % 2 ? "btn-key--paper" : ""}`} data-cursor="hover">
+                    {t("keys.more")} <span aria-hidden="true">→</span>
+                  </TransitionLink>
+                  <a href={p.url} target="_blank" rel="noopener" onClick={() => thock()} className="btn-text" data-cursor="hover">
+                    {t("projectsPage.open")} ↗
+                  </a>
+                </div>
               </div>
             </div>
           </div>

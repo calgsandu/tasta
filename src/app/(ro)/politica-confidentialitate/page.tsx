@@ -6,7 +6,7 @@ export const metadata = createPageMetadata("privacy", "ro");
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Politica de confidențialitate" updated="Actualizat: iunie 2026">
+    <LegalPage title="Politica de confidențialitate" updated="Actualizat: 6 septembrie 2026">
       <p>
         Pe scurt: colectăm puține date, doar ca să-ți putem răspunde, și nu le
         vindem nimănui. Mai jos, versiunea completă.
@@ -22,13 +22,12 @@ export default function PrivacyPage() {
       <h2>Ce date colectăm</h2>
       <ul>
         <li>
-          <strong>Formularul de contact:</strong> numele, adresa de e-mail,
-          mesajul și bugetul estimat pe care le completezi tu. Le folosim doar ca
-          să-ți răspundem la solicitare.
+          <strong>Adresa ta de e-mail,</strong> atât. O lași tu, ca să te putem
+          contacta. Nu cerem nume, mesaj, buget sau altceva.
         </li>
         <li>
-          <strong>Date tehnice anti-spam:</strong> adresa IP la trimiterea
-          formularului, folosită exclusiv pentru limitarea abuzurilor. Nu o
+          <strong>Date tehnice anti-spam:</strong> adresa IP în momentul
+          trimiterii, folosită exclusiv pentru limitarea abuzurilor. Nu o
           asociem cu un profil și nu o refolosim.
         </li>
         <li>
@@ -41,22 +40,25 @@ export default function PrivacyPage() {
       <h2>Ce NU facem</h2>
       <ul>
         <li>Nu folosim cookie-uri de urmărire sau publicitate.</li>
+        <li>Nu cerem date de care nu avem nevoie ca să-ți răspundem.</li>
         <li>Nu vindem și nu închiriem datele tale.</li>
         <li>Nu trimitem newslettere nesolicitate.</li>
       </ul>
 
       <h2>Cine mai procesează datele</h2>
       <p>
-        E-mailurile din formular sunt livrate prin Resend (procesator de
-        e-mail), iar site-ul este găzduit pe Vercel. Ambele procesează datele
-        strict ca să funcționeze serviciul, conform propriilor politici de
-        confidențialitate.
+        E-mailurile sunt livrate prin Resend (procesator de e-mail), iar
+        site-ul este găzduit pe Vercel. Adresa ta ajunge și în sistemul nostru
+        intern de evidență a solicitărilor, găzduit tot de noi. Toate
+        procesează datele strict ca să funcționeze serviciul, conform
+        propriilor politici de confidențialitate.
       </p>
 
       <h2>Cât păstrăm datele</h2>
       <p>
-        Mesajele primite prin formular rămân în căsuța noastră de e-mail cât
-        timp e relevantă conversația. Poți cere oricând ștergerea lor.
+        Adresa ta rămâne în căsuța noastră de e-mail și în evidența
+        solicitărilor cât timp e relevantă conversația, cel mult doi ani de la
+        ultimul contact. Poți cere oricând ștergerea, mai devreme.
       </p>
 
       <h2>Drepturile tale</h2>

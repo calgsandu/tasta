@@ -11,10 +11,14 @@ Tasta builds websites and Next.js products, business automation, AI integrations
 - Romanian home: https://tasta.dev
 - Romanian services: https://tasta.dev/servicii
 - Romanian projects: https://tasta.dev/proiecte
+- Romanian project pages: https://tasta.dev/proiecte/cinstit, /proiecte/blghub, /proiecte/nadin, /proiecte/poseidon
+- Romanian service pages: https://tasta.dev/servicii/web, /servicii/auto, /servicii/ai, /servicii/ads
 - Romanian contact: https://tasta.dev/contact
 - English home: https://tasta.dev/en
 - English services: https://tasta.dev/en/services
 - English projects: https://tasta.dev/en/projects
+- English project pages: https://tasta.dev/en/projects/cinstit, /blghub, /nadin, /poseidon
+- English service pages: https://tasta.dev/en/services/web, /auto, /ai, /ads
 - English contact: https://tasta.dev/en/contact
 
 ## Contact

@@ -34,3 +34,31 @@ export function createPageMetadata(key: RouteKey, locale: Locale): Metadata {
     twitter: { card: "summary_large_image", title: copy.title, description: copy.description },
   };
 }
+
+/** Metadata for a detail page that is not in the route catalog. */
+export function createDetailMetadata(opts: {
+  title: string;
+  description: string;
+  path: string;
+  altPath: string;
+  locale: Locale;
+}): Metadata {
+  const url = absolute(opts.path);
+  const other = absolute(opts.altPath);
+  const languages = opts.locale === "ro" ? { ro: url, en: other, "x-default": url } : { ro: other, en: url, "x-default": other };
+  return {
+    metadataBase: new URL(SITE.url),
+    title: opts.title,
+    description: opts.description,
+    alternates: { canonical: url, languages },
+    openGraph: {
+      title: opts.title,
+      description: opts.description,
+      url,
+      siteName: SITE.name,
+      locale: opts.locale === "ro" ? "ro_RO" : "en_US",
+      type: "website",
+    },
+    twitter: { card: "summary_large_image", title: opts.title, description: opts.description },
+  };
+}

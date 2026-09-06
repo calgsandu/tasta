@@ -1,17 +1,30 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { TransitionLink as Link } from "@/components/experience/TransitionLink";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
-import { KeycapScene } from "@/components/three/KeycapScene";
+import dynamic from "next/dynamic";
+import Image from "next/image";
 import { TypedWords } from "@/components/experience/TypedWords";
 import { MagneticButton } from "@/components/chrome/MagneticButton";
 import { useI18n, useT } from "@/components/i18n/I18nProvider";
 import { localizedPath } from "@/lib/routes";
 
+// three.js is ~half the bundle and buys nothing without a pointer: desktop only.
+const KeycapScene = dynamic(() => import("@/components/three/KeycapScene").then((m) => m.KeycapScene), { ssr: false });
+
 export function Hero() {
   const rootRef = useRef<HTMLElement>(null);
+  const [wide, setWide] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const apply = () => setWide(mq.matches);
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, []);
   const t = useT();
   const { lang } = useI18n();
   const words = [t("hero.word.1"), t("hero.word.2"), t("hero.word.3"), t("hero.word.4")];
@@ -31,7 +44,13 @@ export function Hero() {
 
   return (
     <section ref={rootRef} className="relative min-h-[100dvh] overflow-hidden">
-      <KeycapScene className="absolute inset-x-0 top-[8vh] h-[46vh] lg:inset-y-0 lg:left-auto lg:right-0 lg:h-full lg:w-[56%]" />
+      {wide ? (
+        <KeycapScene className="absolute inset-y-0 right-0 h-full w-[56%]" />
+      ) : (
+        <div className="absolute inset-x-0 top-[8vh] h-[46vh]">
+          <Image src="/img/hero-key.jpg" alt="" fill sizes="100vw" priority className="object-contain" />
+        </div>
+      )}
       <p className="hero-hint absolute right-[var(--gutter)] hidden text-sm lg:bottom-10 lg:block" style={{ color: "var(--fg-dim)" }}>
         {t("hero.hint")}
       </p>

@@ -154,3 +154,8 @@ export function localizedAlternate(pathname: string, locale: Locale): string {
   const match = routeFromPath(pathname);
   return match ? localizedPath(match.key, locale) : localizedPath("home", locale);
 }
+
+/** Detail pages live under the listing route, e.g. /proiecte/cinstit. */
+export function detailPath(key: "projects" | "services", slug: string, locale: Locale): string {
+  return `${localizedPath(key, locale)}/${slug}`;
+}

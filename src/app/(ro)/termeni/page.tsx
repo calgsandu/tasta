@@ -6,7 +6,7 @@ export const metadata = createPageMetadata("terms", "ro");
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Termeni și condiții" updated="Actualizat: iunie 2026">
+    <LegalPage title="Termeni și condiții" updated="Actualizat: 6 septembrie 2026">
       <p>
         Folosind acest site, ești de acord cu regulile de mai jos. Le-am scris
         scurt și pe înțeles, pentru că și nouă ne displace limbajul de lemn.
@@ -16,7 +16,7 @@ export default function TermsPage() {
       <p>
         Site-ul {SITE.domain} prezintă serviciile studioului Tasta. Conținutul
         are caracter informativ: o discuție reală despre proiectul tău începe
-        prin formularul de contact sau pe e-mail, iar condițiile concrete de
+        după ce ne lași adresa de e-mail sau ne scrii direct, iar condițiile de
         colaborare se stabilesc printr-un contract separat, semnat de ambele
         părți.
       </p>
@@ -36,11 +36,11 @@ export default function TermsPage() {
         site-urilor externe către care facem trimitere.
       </p>
 
-      <h2>Formularul de contact</h2>
+      <h2>Când ne lași adresa</h2>
       <p>
-        Trimiterea unui mesaj prin formular nu creează nicio obligație
-        contractuală pentru niciuna dintre părți. Datele completate sunt
-        tratate conform{" "}
+        Lăsarea adresei de e-mail nu creează nicio obligație contractuală
+        pentru niciuna dintre părți. Înseamnă doar că te contactăm noi. Adresa
+        este tratată conform{" "}
         <a href="/politica-confidentialitate">politicii de confidențialitate</a>.
       </p>
 

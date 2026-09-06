@@ -10,12 +10,16 @@ import { SERVICES } from "@/lib/services";
 import { FAQ } from "@/components/services/FAQ";
 import { thock } from "@/lib/thock";
 import { go } from "@/components/experience/PageCurtain";
+import { TransitionLink } from "@/components/experience/TransitionLink";
+import { useI18n } from "@/components/i18n/I18nProvider";
+import { detailPath } from "@/lib/routes";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function ServicesPage() {
   const rootRef = useRef<HTMLDivElement>(null);
   const t = useT();
+  const { lang } = useI18n();
 
   useGSAP(
     () => {
@@ -86,11 +90,17 @@ export function ServicesPage() {
             <span className={`key svc-reveal w-20 text-4xl md:w-28 md:text-6xl ${i % 2 ? "key--paper" : ""}`}>{s.legend}</span>
             <h2 className="svc-reveal t-display mt-8 text-[clamp(2.6rem,6vw,5.5rem)]">{t(s.title)}</h2>
             <p className="svc-reveal t-lead mt-4 max-w-md">{t(s.line)}</p>
+            <p className="svc-reveal t-display mt-5 text-[clamp(1.4rem,2.6vw,2rem)]" style={{ color: "var(--caret)" }}>
+              {t(s.price)}
+            </p>
             <ul className="svc-reveal mt-8 grid max-w-md grid-cols-2 gap-x-6 gap-y-3 text-base font-medium">
               {s.deliverables.map((d) => (
                 <li key={d} className="hairline pt-3">{t(d)}</li>
               ))}
             </ul>
+            <TransitionLink href={detailPath("services", s.id, lang)} className={`svc-reveal btn-key mt-8 ${i % 2 ? "btn-key--paper" : ""}`} data-cursor="hover">
+              {t("keys.more")} <span aria-hidden="true">→</span>
+            </TransitionLink>
           </div>
           <div className={`relative aspect-[3/2] overflow-hidden rounded-2xl ${i % 2 ? "lg:order-1" : ""}`}>
             {s.id === "auto" || s.id === "ai" ? (

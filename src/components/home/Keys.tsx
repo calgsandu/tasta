@@ -8,7 +8,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { useI18n, useT } from "@/components/i18n/I18nProvider";
-import { localizedPath } from "@/lib/routes";
+import { detailPath } from "@/lib/routes";
 import { SERVICES } from "@/lib/services";
 import { thock } from "@/lib/thock";
 
@@ -112,7 +112,7 @@ export function Keys() {
             <div>
               <h3 className="t-display text-[clamp(2rem,4vw,3.6rem)]">{t(svc.title)}</h3>
               <p className="t-lead mt-3 max-w-md">{t(svc.line)}</p>
-              <Link href={`${localizedPath("services", lang)}#${svc.id}`} className="btn-text mt-5" data-cursor="hover">
+              <Link href={detailPath("services", svc.id, lang)} className="btn-text mt-5" data-cursor="hover">
                 {t("keys.more")} →
               </Link>
             </div>
@@ -127,7 +127,7 @@ export function Keys() {
       <div className="page-pad flex flex-col gap-12 py-20 lg:hidden md:grid md:grid-cols-2 md:gap-x-10 md:gap-y-14">
         <h2 className="t-display text-[clamp(2.6rem,6vw,4rem)] md:col-span-2">{t("keys.title")}</h2>
         {SERVICES.map((s) => (
-          <Link key={s.id} href={`${localizedPath("services", lang)}#${s.id}`} className="grid grid-cols-[72px_1fr] items-start gap-5 md:grid-cols-[88px_1fr]">
+          <Link key={s.id} href={detailPath("services", s.id, lang)} className="grid grid-cols-[72px_1fr] items-start gap-5 md:grid-cols-[88px_1fr]">
             <span className="key w-[72px] text-3xl md:w-[88px] md:text-4xl">{s.legend}</span>
             <span>
               <span className="t-display block text-3xl">{t(s.title)}</span>

@@ -235,6 +235,41 @@ button.key:active {
   text-decoration-color: var(--caret);
 }
 
+/* ————— Keyboard field (real input, sized by a mirror so the caret follows) ————— */
+.kb-field {
+  display: inline-grid;
+  max-width: 100%;
+  vertical-align: baseline;
+}
+.kb-field > * {
+  grid-area: 1 / 1;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  overflow-wrap: anywhere;
+}
+.kb-mirror {
+  visibility: hidden;
+  white-space: pre-wrap;
+  min-width: 1ch;
+}
+.kb-input {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--fg);
+  caret-color: var(--caret);
+}
+.kb-input:focus {
+  outline: none;
+}
+.kb-input::placeholder {
+  color: var(--fg-dim);
+  opacity: 1;
+}
+
 /* ————— Form ————— */
 .field-label {
   display: block;

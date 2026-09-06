@@ -83,7 +83,8 @@ export async function POST(req: NextRequest) {
   const fromEmail = env("CONTACT_FROM_EMAIL");
   const toEmail = env("CONTACT_TO_EMAIL") ?? SITE.email;
 
-  if (!apiKey || !fromEmail) {
+  const configured = Boolean(apiKey && fromEmail);
+  if (!configured && process.env.NODE_ENV === "production") {
     console.error("[contact] missing RESEND_API_KEY or CONTACT_FROM_EMAIL");
     return NextResponse.json({ ok: false, error: "server_misconfigured" }, { status: 500 });
   }
@@ -107,10 +108,18 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true });
   }
 
-  const resend = new Resend(apiKey);
+  // Without Resend keys (local dev) the lead is logged instead of sent, so the flow stays testable.
+  if (!configured) {
+    console.info("[contact] dev lead (no Resend key configured):", data.email);
+    await deliverContactToCrm(data);
+    return NextResponse.json({ ok: true, dev: true });
+  }
+
+  const resend = new Resend(apiKey!);
+  const sender = fromEmail!;
   const lead = buildLeadEmail(data, ip);
   const leadResult = await resend.emails.send({
-    from: fromEmail,
+    from: sender,
     to: [toEmail],
     replyTo: data.email,
     subject: lead.subject,
@@ -126,7 +135,7 @@ export async function POST(req: NextRequest) {
 
   const confirmation = buildConfirmationEmail(data);
   const confirmationResult = await resend.emails.send({
-    from: fromEmail,
+    from: sender,
     to: [data.email],
     replyTo: toEmail,
     subject: confirmation.subject,

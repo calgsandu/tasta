@@ -8,7 +8,7 @@ import { TransitionLink as Link } from "@/components/experience/TransitionLink";
 import { useI18n, useT } from "@/components/i18n/I18nProvider";
 import { ProjectStage } from "@/components/projects/ProjectStage";
 import { PROJECTS } from "@/lib/projects";
-import { localizedPath } from "@/lib/routes";
+import { detailPath, localizedPath } from "@/lib/routes";
 import { thock } from "@/lib/thock";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -63,7 +63,7 @@ export function Work() {
         </div>
         <div className="work-track page-pad flex flex-col gap-16 py-10 md:grid md:grid-cols-2 md:gap-10 lg:flex lg:flex-row lg:items-start lg:gap-[5vw] lg:pt-8">
           {SHOWN.map((p) => {
-            const detail = `${localizedPath("projects", lang)}#${p.id}`;
+            const detail = detailPath("projects", p.id, lang);
             return (
               <article key={p.id} className="group shrink-0 lg:w-[62vw] xl:w-[54vw]">
                 <Link href={detail} data-cursor="hover" className="block" aria-label={p.name}>
