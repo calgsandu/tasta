@@ -31,12 +31,14 @@ Key classes: `.key` (CSS keycap: `--key-travel`, `.is-pressed`, variants `--pape
 - `experience/Shortcuts.tsx`: global keys W/A/I/⇧ (services; on home dispatches `tasta:key`), 1-4 (process `#pas-n`), Enter (contact), Esc (home / close), `?` overlay, typing `tasta` → `KeyRain`. Desktop HUD bottom-right. Ignored while an input or the on-screen keyboard (`<html data-kb-focus="1">`) has focus.
 - `experience/PageCurtain.tsx` + `TransitionLink`: ink curtain navigation via `go(href)`; same-page hashes scroll through Lenis (`scrollToTarget` in SmoothScroll). No template.tsx.
 - `home/Work.tsx`: live projects as browser+phone mockups (`public/img/work/*`, screenshots cropped to the top 640px so cookie banners are out of frame; nadin uses `/catalog`). Desktop = sticky horizontal strip driven by ScrollTrigger.
-- `home/Keyboard.tsx`: on-screen keyboard mirrors physical keys while ≥55% visible; Enter → `/contact?m=` (ContactForm prefills the textarea).
+- `home/Keyboard.tsx`: on-screen keyboard mirrors physical keys while ≥55% visible; you type an EMAIL, Enter posts it to `/api/contact` (email-only lead; no form, no budget). `/contact` = one input + Enter (`contact-client.ts` shared).
+- `/proiecte` (`/en/projects`) replaced `/proces`: 5 projects from `lib/projects.ts` (cinstit, blghub, nadin, poseidon, internal CRM without screenshots → ⌘K stage). Hotkeys 1-5 jump to them. Home keeps the 4-step teaser without a page.
+- Real numbers: 1 year, 5+ projects. Don't inflate.
 - Ads key legend is ⇧ (real laptop key), hotkey Shift.
 - Imagery direction round 2: paper-craft dioramas (cream card + black card + one blue element). Keycap appears only as the logo/hero. Videos: `auto.mp4`, `ai.mp4`, `studio.mp4`.
 
 ## Routing / infra (ported from Codelix, visuals zero)
 
-`src/lib/routes.ts` = typed localized paths + metadata copy + sitemap data. `metadata.ts`, `structured-data.ts` (Organization + 4 Services + FAQ), `sitemap.ts`, `robots.ts`, `/llms.txt`. `/api/contact`: Resend lead + confirmation, zod, honeypot `website`, 1.5s time gate, in-memory rate limit, best-effort CRM HMAC dual-write (`CRM_INGESTION_URL/SECRET`). Env in `.env.example`. Umami via `NEXT_PUBLIC_UMAMI_WEBSITE_ID`.
+`src/lib/routes.ts` = typed localized paths + metadata copy + sitemap data. `metadata.ts`, `structured-data.ts` (Organization + 4 Services + FAQ), `sitemap.ts`, `robots.ts`, `/llms.txt`. `/api/contact`: email-only lead (zod `{email, website?, ts?}`), Resend lead + confirmation, honeypot, 1.5s time gate, in-memory rate limit, best-effort CRM HMAC dual-write (fills name/message/budget for the CRM contract) (`CRM_INGESTION_URL/SECRET`). Env in `.env.example`. Umami via `NEXT_PUBLIC_UMAMI_WEBSITE_ID`.
 
 Dev: `pnpm dev --port 3444` (launch.json `tasta-dev`).

@@ -10,8 +10,8 @@ import { useT } from "@/components/i18n/I18nProvider";
 gsap.registerPlugin(ScrollTrigger);
 
 const STATS = [
-  { n: 5, suffix: "", key: "studio.stat.1" },
-  { n: 40, suffix: "+", key: "studio.stat.2" },
+  { n: 1, suffix: "", key: "studio.stat.1" },
+  { n: 5, suffix: "+", key: "studio.stat.2" },
   { n: 1, suffix: "", key: "studio.stat.3" },
 ] as const;
 

@@ -10,17 +10,18 @@ export async function deliverContactToCrm(input: ContactInput) {
   const url = env("CRM_INGESTION_URL");
   const secret = env("CRM_INGESTION_SECRET");
   if (!url || !secret) return { delivered: false as const, reason: "not_configured" as const };
+  // ponytail: the CRM ingest contract still expects name/message/budget; email-only leads fill them in.
   const body = JSON.stringify({
-    name: input.name,
+    name: input.email,
     email: input.email,
-    message: input.message,
-    budget: input.budget,
+    message: "Lead din tasta.dev: cere să fie contactat.",
+    budget: "na",
     source: SITE.domain,
   });
   const timestamp = String(Date.now());
   const signature = createHmac("sha256", secret).update(`${timestamp}.${body}`).digest("hex");
   const idempotencyKey = createHash("sha256")
-    .update(`${input.email}|${input.message}|${input.ts ?? ""}`)
+    .update(`${input.email}|${input.ts ?? ""}`)
     .digest("hex");
   try {
     const response = await fetch(url, {

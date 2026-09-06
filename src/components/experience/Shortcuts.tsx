@@ -6,6 +6,7 @@ import { go } from "@/components/experience/PageCurtain";
 import { rainKeys } from "@/components/experience/KeyRain";
 import { useI18n, useT } from "@/components/i18n/I18nProvider";
 import { localizedPath } from "@/lib/routes";
+import { PROJECTS } from "@/lib/projects";
 import { SERVICES } from "@/lib/services";
 import { thock } from "@/lib/thock";
 
@@ -76,10 +77,12 @@ export function Shortcuts() {
         else go(`${localizedPath("services", lang)}#${svc.id}`);
         return;
       }
-      if (/^[1-4]$/.test(key)) {
-        const onProcess = pathname === localizedPath("process", lang);
+      if (/^[1-5]$/.test(key)) {
+        const id = PROJECTS[Number(key) - 1]?.id;
+        if (!id) return;
+        const onProjects = pathname === localizedPath("projects", lang);
         thock();
-        go(`${onProcess ? "" : localizedPath("process", lang)}#pas-${key}`);
+        go(`${onProjects ? "" : localizedPath("projects", lang)}#${id}`);
         return;
       }
       if (e.key === "Enter") {
@@ -117,7 +120,7 @@ export function Shortcuts() {
           <ul className="mt-8 flex flex-col gap-4">
             {[
               { keys: ["W", "A", "I", "⇧"], label: t("sc.services") },
-              { keys: ["1", "2", "3", "4"], label: t("sc.process") },
+              { keys: ["1", "2", "3", "4", "5"], label: t("sc.projects") },
               { keys: ["↵"], label: t("sc.contact") },
               { keys: ["Esc"], label: t("sc.home") },
               { keys: ["?"], label: t("sc.help") },

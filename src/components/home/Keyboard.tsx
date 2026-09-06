@@ -1,44 +1,62 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { go } from "@/components/experience/PageCurtain";
-import { useI18n, useT } from "@/components/i18n/I18nProvider";
-import { localizedPath } from "@/lib/routes";
+import { useT } from "@/components/i18n/I18nProvider";
+import { sendEmailLead, type SendResult } from "@/lib/contact-client";
 import { thock } from "@/lib/thock";
 
 const ROWS = [
+  ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"],
   ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
-  ["a", "s", "d", "f", "g", "h", "j", "k", "l"],
-  ["⇧", "z", "x", "c", "v", "b", "n", "m", "⌫"],
-  ["space", "↵"],
+  ["a", "s", "d", "f", "g", "h", "j", "k", "l", "@"],
+  ["z", "x", "c", "v", "b", "n", "m", ".", "-", "⌫"],
+  ["_", "space", "↵"],
 ];
 
-/** On-screen keyboard mirroring the physical one. Typed text goes to /contact via ?m=. */
+type Status = "idle" | "sending" | SendResult;
+
+/** On-screen keyboard mirroring the physical one. Type your email, Enter sends the lead. */
 export function Keyboard() {
   const rootRef = useRef<HTMLElement>(null);
   const t = useT();
-  const { lang } = useI18n();
   const [text, setText] = useState("");
   const [lit, setLit] = useState<string | null>(null);
   const [focused, setFocused] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
   const textRef = useRef("");
+  const statusRef = useRef<Status>("idle");
+  const renderedAt = useRef(0);
   const update = (f: (v: string) => string) => {
     textRef.current = f(textRef.current);
     setText(textRef.current);
+    if (statusRef.current === "invalid" || statusRef.current === "error") {
+      statusRef.current = "idle";
+      setStatus("idle");
+    }
   };
 
+  useEffect(() => {
+    renderedAt.current = Date.now();
+  }, []);
+
   const press = (k: string) => {
+    if (statusRef.current === "sent") return;
     thock();
     setLit(k);
     window.setTimeout(() => setLit((v) => (v === k ? null : v)), 130);
     if (k === "↵") {
-      const m = textRef.current.trim();
-      go(`${localizedPath("contact", lang)}${m ? `?m=${encodeURIComponent(m)}` : ""}`);
+      if (statusRef.current === "sending") return;
+      statusRef.current = "sending";
+      setStatus("sending");
+      void sendEmailLead(textRef.current, renderedAt.current).then((r) => {
+        statusRef.current = r;
+        setStatus(r);
+      });
       return;
     }
     if (k === "⌫") update((v) => v.slice(0, -1));
-    else if (k === "space") update((v) => (v.length < 140 ? v + " " : v));
-    else if (k.length === 1) update((v) => (v.length < 140 ? v + k : v));
+    else if (k === "space") return;
+    else if (k.length === 1) update((v) => (v.length < 80 ? v + k : v));
   };
 
   // Capture physical keys only while the section owns the screen.
@@ -68,16 +86,20 @@ export function Keyboard() {
       if (tag === "INPUT" || tag === "TEXTAREA") return;
       if (e.key === "Enter") press("↵");
       else if (e.key === "Backspace") press("⌫");
-      else if (e.key === " ") {
-        e.preventDefault();
-        press("space");
-      } else if (e.key === "Shift") press("⇧");
-      else if (e.key.length === 1 && /[\p{L}\p{N}.,!?'-]/u.test(e.key)) press(e.key);
+      else if (e.key === " ") e.preventDefault();
+      else if (e.key.length === 1 && /[a-z0-9@._+-]/i.test(e.key)) press(e.key.toLowerCase());
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [focused, lang]);
+  }, [focused]);
+
+  const line =
+    status === "sent" ? t("contact.sent")
+    : status === "sending" ? t("contact.sending")
+    : status === "invalid" ? t("contact.invalid")
+    : status === "error" ? t("contact.error")
+    : null;
 
   return (
     <section ref={rootRef} className="chapter-ink page-pad py-[var(--section-gap)]" id="tastatura">
@@ -86,16 +108,29 @@ export function Keyboard() {
           <h2 className="t-display text-[clamp(2.4rem,5vw,4.6rem)]">{t("kb.title")}</h2>
           <p className="t-lead mt-3">{t("kb.sub")}</p>
         </div>
-        <p className="t-display min-h-[2.4em] text-[clamp(1.6rem,3.2vw,2.8rem)]" aria-live="polite">
-          {text || <span style={{ color: "var(--fg-dim)" }}>{t("kb.placeholder")}</span>}
-          {focused && <span className="caret" aria-hidden="true" />}
-        </p>
+        <div>
+          <p className="t-display min-h-[1.3em] break-all text-[clamp(1.6rem,3.2vw,2.8rem)]" aria-live="polite">
+            {status === "sent" ? (
+              <span style={{ color: "var(--caret)" }}>{line}</span>
+            ) : (
+              <>
+                {text || <span style={{ color: "var(--fg-dim)" }}>{t("kb.placeholder")}</span>}
+                {focused && <span className="caret" aria-hidden="true" />}
+              </>
+            )}
+          </p>
+          {line && status !== "sent" && (
+            <p className="mt-2 text-sm" style={{ color: status === "sending" ? "var(--fg-dim)" : "var(--caret)" }} role={status === "sending" ? undefined : "alert"}>
+              {line}
+            </p>
+          )}
+        </div>
       </div>
       <div className="mt-10 flex flex-col items-center gap-1.5 md:gap-2.5" role="group" aria-label="Keyboard">
         {ROWS.map((row, ri) => (
           <div key={ri} className="flex w-full justify-center gap-1.5 md:gap-2.5">
             {row.map((k) => {
-              const wide = k === "space" ? "flex-[6] max-w-[420px]" : k === "↵" ? "flex-[2] max-w-[140px]" : k === "⇧" || k === "⌫" ? "flex-[1.4]" : "flex-1";
+              const wide = k === "space" ? "flex-[6]" : k === "↵" ? "flex-[2]" : "flex-1";
               return (
                 <button
                   key={k}
@@ -108,6 +143,7 @@ export function Keyboard() {
                   className={`key key--paper ${k === "↵" ? "key--caret" : ""} ${wide} h-10 max-w-[64px] text-sm md:h-14 md:text-lg ${lit === k ? "is-pressed" : ""}`}
                   style={{ aspectRatio: "auto", "--key-travel": "4px", ...(k === "space" ? { maxWidth: 420 } : k === "↵" ? { maxWidth: 140 } : {}) } as React.CSSProperties}
                   aria-label={k === "space" ? "space" : k}
+                  disabled={status === "sent"}
                 >
                   {k === "space" ? "" : k}
                 </button>

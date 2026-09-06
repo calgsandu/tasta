@@ -1,20 +1,25 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { useT } from "@/components/i18n/I18nProvider";
+import { TransitionLink as Link } from "@/components/experience/TransitionLink";
+import { useI18n, useT } from "@/components/i18n/I18nProvider";
+import { ProjectStage } from "@/components/projects/ProjectStage";
 import { PROJECTS } from "@/lib/projects";
+import { localizedPath } from "@/lib/routes";
 import { thock } from "@/lib/thock";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** Live projects staged as laptop + phone mockups. Desktop: sticky horizontal strip; mobile: stack. No hover tilt. */
+const SHOWN = PROJECTS.filter((p) => p.desktop);
+
+/** Live projects as laptop + phone mockups. Desktop: sticky horizontal strip; mobile: stack. */
 export function Work() {
   const rootRef = useRef<HTMLElement>(null);
   const t = useT();
+  const { lang } = useI18n();
 
   useGSAP(
     () => {
@@ -36,54 +41,41 @@ export function Work() {
   return (
     <section ref={rootRef} className="relative md:h-[calc(100vh+300vw)]" id="lucrari">
       <div className="md:sticky md:top-0 md:h-[100dvh] md:overflow-hidden">
-        <div className="page-pad pt-[var(--section-gap)] md:pt-24">
-          <h2 className="t-display text-[clamp(2.4rem,5vw,4.6rem)]">{t("work.title")}</h2>
-          <p className="t-lead mt-3">{t("work.sub")}</p>
+        <div className="page-pad flex flex-wrap items-end justify-between gap-4 pt-[var(--section-gap)] md:pt-24">
+          <div>
+            <h2 className="t-display text-[clamp(2.4rem,5vw,4.6rem)]">{t("work.title")}</h2>
+            <p className="t-lead mt-3">{t("work.sub")}</p>
+          </div>
+          <Link href={localizedPath("projects", lang)} className="btn-text" data-cursor="hover">
+            {t("nav.projects")} →
+          </Link>
         </div>
         <div className="work-track page-pad flex flex-col gap-16 py-10 md:flex-row md:items-start md:gap-[5vw] md:pt-8">
-          {PROJECTS.map((p) => (
-            <a
-              key={p.id}
-              href={p.url}
-              target="_blank"
-              rel="noopener"
-              onClick={() => thock()}
-              data-cursor="hover"
-              className="group block shrink-0 md:w-[66vw] lg:w-[56vw]"
-              style={{ perspective: "1600px" }}
-            >
-              <div className="work-stage relative overflow-visible rounded-[28px] px-[5%] pb-[4%] pt-[6%]" style={{ background: "var(--paper-2)" }}>
-                {/* Laptop */}
-                <div className="mock-laptop w-[84%]">
-                  <div className="mock-screen">
-                    <div className="mock-bar">
-                      <span /><span /><span />
-                      <span className="mock-url">{p.url.replace("https://", "")}</span>
-                    </div>
-                    <div className="relative aspect-[1440/900] overflow-hidden">
-                      <Image src={p.desktop} alt={p.name} fill sizes="(min-width:1280px) 760px, (min-width:768px) 56vw, 100vw" className="object-cover object-top" />
-                    </div>
-                  </div>
-                  <div className="mock-base" />
-                </div>
-                {/* Phone */}
-                <div className="mock-phone absolute bottom-[4%] right-[4.5%] w-[20%]">
-                  <div className="mock-phone-body">
-                    <span className="mock-hole" />
-                    <div className="mock-phone-screen relative aspect-[390/844] overflow-hidden">
-                      <Image src={p.mobile} alt="" fill sizes="(min-width:768px) 190px, 24vw" className="object-cover object-top" />
-                    </div>
-                  </div>
-                </div>
-              </div>
+          {SHOWN.map((p) => (
+            <Link key={p.id} href={`${localizedPath("projects", lang)}#${p.id}`} data-cursor="hover" className="group block shrink-0 md:w-[66vw] lg:w-[56vw]">
+              <ProjectStage p={p} />
               <div className="mt-7 flex items-start justify-between gap-6">
                 <div>
                   <h3 className="t-display text-3xl md:text-4xl">{p.name}</h3>
                   <p className="mt-2 max-w-md" style={{ color: "var(--fg-dim)" }}>{t(p.blurb)}</p>
                 </div>
-                <span className="key key--paper w-12 shrink-0 text-lg transition-transform group-hover:-translate-y-0.5 group-active:translate-y-1" aria-hidden="true">↗</span>
+                {p.url && (
+                  <a
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      thock();
+                    }}
+                    className="key key--paper w-12 shrink-0 text-lg"
+                    aria-label={`${p.name} ↗`}
+                  >
+                    ↗
+                  </a>
+                )}
               </div>
-            </a>
+            </Link>
           ))}
         </div>
       </div>

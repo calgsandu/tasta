@@ -27,7 +27,7 @@ export function go(href: string) {
 const LABEL: Record<RouteKey, StringKey> = {
   home: "sc.home",
   services: "nav.services",
-  process: "nav.process",
+  projects: "nav.projects",
   contact: "nav.contact",
   privacy: "footer.privacy",
   terms: "footer.terms",

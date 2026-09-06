@@ -32,13 +32,6 @@ function rateLimited(key: string): boolean {
   return false;
 }
 
-const BUDGET_LABELS: Record<ContactInput["budget"], string> = {
-  s: "sub 500 €",
-  m: "500 - 1.000 €",
-  l: "peste 1.000 €",
-  na: "nedecis",
-};
-
 function env(name: string): string | undefined {
   const v = process.env[name]?.trim();
   return v ? v.replace(/^["']|["']$/g, "").trim() : undefined;
@@ -61,34 +54,27 @@ function emailShell(inner: string): string {
 }
 
 function buildLeadEmail(input: ContactInput, ip: string) {
-  const safeName = escapeHtml(input.name);
   const safeEmail = escapeHtml(input.email);
-  const safeMessage = escapeHtml(input.message).replace(/\n/g, "<br />");
-  const budget = BUDGET_LABELS[input.budget];
-  const subject = `[Tasta] Lead nou — ${input.name} (${budget})`;
+  const subject = `[Tasta] Lead nou — ${input.email}`;
   const html = emailShell(`
-        <tr><td style="padding:26px 28px 18px;">
-          <h1 style="margin:0;font-size:22px;font-weight:700;color:#161412;">${safeName}</h1>
-          <div style="margin-top:4px;font-size:14px;color:#6f6a62;">${safeEmail} · buget: ${budget}</div>
-        </td></tr>
-        <tr><td style="padding:0 28px 26px;">
-          <div style="padding:18px 20px;background:#f4f0e7;border-radius:12px;font-size:15px;color:#161412;">${safeMessage}</div>
+        <tr><td style="padding:26px 28px 26px;">
+          <h1 style="margin:0;font-size:22px;font-weight:700;color:#161412;"><a href="mailto:${safeEmail}" style="color:#161412;">${safeEmail}</a></h1>
+          <p style="margin:12px 0 0;font-size:15px;color:#6f6a62;">Cere să fie contactat. Răspunde în aceeași zi.</p>
           <div style="margin-top:14px;font-size:12px;color:#6f6a62;">IP: ${escapeHtml(ip)}</div>
         </td></tr>`);
-  const text = [`Lead nou — ${input.name}`, `Email: ${input.email}`, `Buget: ${budget}`, "", input.message, "", `IP: ${ip}`].join("\n");
+  const text = [`Lead nou — ${input.email}`, "Cere să fie contactat.", "", `IP: ${ip}`].join("\n");
   return { subject, html, text };
 }
 
 function buildConfirmationEmail(input: ContactInput) {
-  const safeName = escapeHtml(input.name);
-  const subject = "Mesaj primit · Tasta";
+  const subject = "Te contactăm · Tasta";
   const html = emailShell(`
         <tr><td style="padding:26px 28px 26px;">
-          <h1 style="margin:0;font-size:22px;font-weight:700;color:#161412;">Salut, ${safeName}.</h1>
-          <p style="margin:14px 0 0;font-size:15px;color:#6f6a62;">Mesajul tău a ajuns la noi. Răspundem în aceeași zi lucrătoare.</p>
+          <h1 style="margin:0;font-size:22px;font-weight:700;color:#161412;">Salut.</h1>
+          <p style="margin:14px 0 0;font-size:15px;color:#6f6a62;">Am primit emailul tău (${escapeHtml(input.email)}). Te contactăm în aceeași zi lucrătoare.</p>
           <p style="margin:14px 0 0;font-size:13px;color:#6f6a62;">Mesaj automat. Dacă vrei să adaugi ceva, scrie-ne la <a href="mailto:${SITE.email}" style="color:#1f3bff;">${SITE.email}</a>.</p>
         </td></tr>`);
-  const text = [`Salut, ${input.name}.`, "", "Mesajul tău a ajuns la noi. Răspundem în aceeași zi lucrătoare.", `Dacă vrei să adaugi ceva, scrie-ne la ${SITE.email}.`].join("\n");
+  const text = ["Salut.", "", `Am primit emailul tău (${input.email}). Te contactăm în aceeași zi lucrătoare.`, `Dacă vrei să adaugi ceva, scrie-ne la ${SITE.email}.`].join("\n");
   return { subject, html, text };
 }
 

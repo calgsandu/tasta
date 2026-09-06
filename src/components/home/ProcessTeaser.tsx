@@ -1,12 +1,10 @@
 "use client";
 
 import { useRef } from "react";
-import { TransitionLink as Link } from "@/components/experience/TransitionLink";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { useI18n, useT } from "@/components/i18n/I18nProvider";
-import { localizedPath } from "@/lib/routes";
+import { useT } from "@/components/i18n/I18nProvider";
 import { PROCESS } from "@/lib/services";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -15,7 +13,6 @@ gsap.registerPlugin(ScrollTrigger);
 export function ProcessTeaser() {
   const rootRef = useRef<HTMLElement>(null);
   const t = useT();
-  const { lang } = useI18n();
 
   useGSAP(
     () => {
@@ -54,9 +51,6 @@ export function ProcessTeaser() {
           </li>
         ))}
       </ol>
-      <Link href={localizedPath("process", lang)} className="btn-text mt-10" data-cursor="hover">
-        {t("process.cta")} →
-      </Link>
     </section>
   );
 }

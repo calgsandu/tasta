@@ -47,16 +47,16 @@ export const ROUTE_CATALOG = {
     priority: 0.9,
     changeFrequency: "monthly",
   },
-  process: {
-    paths: { ro: "/proces", en: "/en/process" },
+  projects: {
+    paths: { ro: "/proiecte", en: "/en/projects" },
     copy: {
       ro: {
-        title: "Cum lucrăm — Tasta",
-        description: "Patru pași, ca patru scurtături: brief, direcție, construcție, lansare.",
+        title: "Proiecte — Tasta",
+        description: "Magazine online, platforme, aplicații de stoc și CRM construite de Tasta pentru afaceri din Moldova.",
       },
       en: {
-        title: "How we work — Tasta",
-        description: "Four steps, like four shortcuts: brief, direction, build, launch.",
+        title: "Projects — Tasta",
+        description: "Online stores, platforms, stock apps and CRMs built by Tasta for businesses in Moldova.",
       },
     },
     lastModified: "2026-09-06",
@@ -68,11 +68,11 @@ export const ROUTE_CATALOG = {
     copy: {
       ro: {
         title: "Contact — Tasta",
-        description: "Apasă Enter. Răspundem în aceeași zi lucrătoare.",
+        description: "Lasă-ne emailul și te contactăm noi în aceeași zi lucrătoare.",
       },
       en: {
         title: "Contact — Tasta",
-        description: "Press Enter. We reply within one working day.",
+        description: "Leave your email and we get back to you within one working day.",
       },
     },
     lastModified: "2026-09-06",
