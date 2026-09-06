@@ -1,0 +1,40 @@
+"use client";
+
+import Link from "next/link";
+import { Mark } from "@/components/brand/Logo";
+import { useI18n, useT } from "@/components/i18n/I18nProvider";
+import { localizedPath } from "@/lib/routes";
+import { SITE } from "@/lib/site";
+
+export function Footer() {
+  const t = useT();
+  const { lang } = useI18n();
+  return (
+    <footer className="chapter-ink page-pad pb-10 pt-20">
+      <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
+        <div>
+          <Mark size={44} inverted />
+          <p className="t-display mt-6 text-[clamp(3.5rem,11vw,9rem)]">tasta</p>
+          <p className="t-lead mt-2">{t("footer.tagline")}</p>
+        </div>
+        <div className="flex flex-col gap-3 text-base md:items-end">
+          <a href={`mailto:${SITE.email}`} className="btn-text" data-cursor="hover">
+            {SITE.email}
+          </a>
+          <div className="flex gap-5">
+            <Link href={localizedPath("services", lang)} className="btn-text">{t("nav.services")}</Link>
+            <Link href={localizedPath("process", lang)} className="btn-text">{t("nav.process")}</Link>
+            <Link href={localizedPath("contact", lang)} className="btn-text">{t("nav.contact")}</Link>
+          </div>
+        </div>
+      </div>
+      <div className="hairline mt-12 flex flex-wrap items-center justify-between gap-3 pt-5 text-sm" style={{ color: "var(--fg-dim)" }}>
+        <span>© {new Date().getFullYear()} {t("footer.rights")}</span>
+        <span className="flex gap-4">
+          <Link href={localizedPath("privacy", "ro")}>{t("footer.privacy")}</Link>
+          <Link href={localizedPath("terms", "ro")}>{t("footer.terms")}</Link>
+        </span>
+      </div>
+    </footer>
+  );
+}

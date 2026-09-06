@@ -1,0 +1,156 @@
+export type Locale = "ro" | "en";
+
+type LocalizedCopy = { title: string; description: string };
+
+type RouteDefinition = {
+  paths: { ro: string; en: string | null };
+  copy: { ro: LocalizedCopy; en: LocalizedCopy | null };
+  lastModified: string;
+  priority: number;
+  changeFrequency: "weekly" | "monthly" | "yearly";
+};
+
+export const ROUTE_CATALOG = {
+  home: {
+    paths: { ro: "/", en: "/en" },
+    copy: {
+      ro: {
+        title: "Tasta — site-uri, automatizări, AI și reclame din Chișinău",
+        description:
+          "Studio digital din Chișinău. Construim site-uri, automatizări, produse AI și campanii de reclamă pentru afaceri din Moldova și România.",
+      },
+      en: {
+        title: "Tasta — websites, automation, AI and ads from Chișinău",
+        description:
+          "Digital studio from Chișinău. We build websites, automation, AI products and ad campaigns for businesses in Moldova and Romania.",
+      },
+    },
+    lastModified: "2026-09-06",
+    priority: 1,
+    changeFrequency: "weekly",
+  },
+  services: {
+    paths: { ro: "/servicii", en: "/en/services" },
+    copy: {
+      ro: {
+        title: "Servicii: web, automatizări, AI, reclame — Tasta",
+        description:
+          "Patru taste: site-uri Next.js, automatizări de procese, integrări AI și campanii Meta/Google Ads pentru companii din Moldova și România.",
+      },
+      en: {
+        title: "Services: web, automation, AI, ads — Tasta",
+        description:
+          "Four keys: Next.js websites, process automation, AI integrations and Meta/Google Ads campaigns for companies in Moldova and Romania.",
+      },
+    },
+    lastModified: "2026-09-06",
+    priority: 0.9,
+    changeFrequency: "monthly",
+  },
+  process: {
+    paths: { ro: "/proces", en: "/en/process" },
+    copy: {
+      ro: {
+        title: "Cum lucrăm — Tasta",
+        description: "Patru pași, ca patru scurtături: brief, direcție, construcție, lansare.",
+      },
+      en: {
+        title: "How we work — Tasta",
+        description: "Four steps, like four shortcuts: brief, direction, build, launch.",
+      },
+    },
+    lastModified: "2026-09-06",
+    priority: 0.7,
+    changeFrequency: "monthly",
+  },
+  contact: {
+    paths: { ro: "/contact", en: "/en/contact" },
+    copy: {
+      ro: {
+        title: "Contact — Tasta",
+        description: "Apasă Enter. Răspundem în aceeași zi lucrătoare.",
+      },
+      en: {
+        title: "Contact — Tasta",
+        description: "Press Enter. We reply within one working day.",
+      },
+    },
+    lastModified: "2026-09-06",
+    priority: 0.9,
+    changeFrequency: "monthly",
+  },
+  privacy: {
+    paths: { ro: "/politica-confidentialitate", en: null },
+    copy: {
+      ro: {
+        title: "Politica de confidențialitate — Tasta",
+        description: "Ce date colectează Tasta, de ce, și cum îți exerciți drepturile.",
+      },
+      en: null,
+    },
+    lastModified: "2026-09-06",
+    priority: 0.3,
+    changeFrequency: "yearly",
+  },
+  terms: {
+    paths: { ro: "/termeni", en: null },
+    copy: {
+      ro: {
+        title: "Termeni și condiții — Tasta",
+        description: "Regulile de utilizare ale site-ului Tasta, explicate clar.",
+      },
+      en: null,
+    },
+    lastModified: "2026-09-06",
+    priority: 0.3,
+    changeFrequency: "yearly",
+  },
+} as const satisfies Record<string, RouteDefinition>;
+
+export type RouteKey = keyof typeof ROUTE_CATALOG;
+
+export type IndexableRoute = {
+  key: RouteKey;
+  locale: Locale;
+  path: string;
+  lastModified: string;
+  priority: number;
+  changeFrequency: "weekly" | "monthly" | "yearly";
+};
+
+export const INDEXABLE_ROUTES: IndexableRoute[] = (
+  Object.entries(ROUTE_CATALOG) as [RouteKey, (typeof ROUTE_CATALOG)[RouteKey]][]
+).flatMap(([key, route]) =>
+  (["ro", "en"] as const).flatMap((locale) => {
+    const path = route.paths[locale];
+    return path
+      ? [{ key, locale, path, lastModified: route.lastModified, priority: route.priority, changeFrequency: route.changeFrequency }]
+      : [];
+  })
+);
+
+export function localizedPath(key: RouteKey, locale: Locale): string {
+  return ROUTE_CATALOG[key].paths[locale] ?? ROUTE_CATALOG.home.paths[locale]!;
+}
+
+export function routeFromPath(pathname: string): { key: RouteKey; locale: Locale } | null {
+  const normalized = pathname !== "/" ? pathname.replace(/\/$/, "") : pathname;
+  for (const route of INDEXABLE_ROUTES) {
+    if (route.path === normalized) return { key: route.key, locale: route.locale };
+  }
+  return null;
+}
+
+export function languageAlternates(key: RouteKey): Partial<Record<Locale | "x-default", string>> {
+  const route = ROUTE_CATALOG[key];
+  return {
+    ro: route.paths.ro,
+    ...(route.paths.en ? { en: route.paths.en } : {}),
+    "x-default": route.paths.ro,
+  };
+}
+
+export function localizedAlternate(pathname: string, locale: Locale): string {
+  const match = routeFromPath(pathname);
+  return match ? localizedPath(match.key, locale) : localizedPath("home", locale);
+}

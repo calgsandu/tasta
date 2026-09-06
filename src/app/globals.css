@@ -1,26 +1,343 @@
 @import "tailwindcss";
 
+/* ————— Tasta tokens: paper + ink + one caret ————— */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f4f0e7;
+  --paper-2: #eae5da;
+  --paper-3: #ddd7ca;
+  --ink: #161412;
+  --ink-2: #232019;
+  --ink-3: #2f2b25;
+  --ink-dim: #6f6a62;
+  --paper-dim: #a39d93;
+  --caret: #1f3bff;
+  --caret-deep: #1730c9;
+
+  --bg: var(--paper);
+  --bg-2: var(--paper-2);
+  --fg: var(--ink);
+  --fg-dim: var(--ink-dim);
+  --line: rgba(22, 20, 18, 0.14);
+
+  --font-display: var(--font-bricolage);
+  --font-body: var(--font-inter);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-key: cubic-bezier(0.2, 0.9, 0.2, 1.2);
+  --dur-key: 0.11s;
+
+  --gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --section-gap: clamp(6rem, 13vh, 11rem);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-dim: var(--ink-dim);
+  --color-paper-dim: var(--paper-dim);
+  --color-caret: var(--caret);
+  --font-display: var(--font-bricolage);
+  --font-body: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Dark chapter: flip roles, keep the same accent. */
+.chapter-ink {
+  --bg: var(--ink);
+  --bg-2: var(--ink-2);
+  --fg: var(--paper);
+  --fg-dim: var(--paper-dim);
+  --line: rgba(244, 240, 231, 0.14);
+  background: var(--bg);
+  color: var(--fg);
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+::selection {
+  background: var(--caret);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--caret);
+  outline-offset: 3px;
+}
+
+@layer components {
+/* ————— Type ————— */
+.t-display {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  font-variation-settings: "opsz" 96, "wdth" 100;
+}
+.t-display-light {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.t-lead {
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  line-height: 1.4;
+  color: var(--fg-dim);
+  text-wrap: pretty;
+}
+
+.page-pad {
+  padding-inline: var(--gutter);
+}
+.hairline {
+  border-top: 1px solid var(--line);
+}
+
+/* ————— Caret ————— */
+.caret {
+  display: inline-block;
+  width: 0.08em;
+  min-width: 3px;
+  height: 0.9em;
+  margin-left: 0.06em;
+  vertical-align: -0.08em;
+  background: var(--caret);
+  animation: blink 1s steps(2, start) infinite;
+}
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* ————— Keycap ————— */
+.key {
+  --key-bg: var(--ink);
+  --key-side: var(--ink-2);
+  --key-fg: var(--paper);
+  --key-travel: 6px;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 16%;
+  background: var(--key-bg);
+  color: var(--key-fg);
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  box-shadow:
+    0 var(--key-travel) 0 var(--key-side),
+    0 calc(var(--key-travel) + 12px) 28px -10px rgba(22, 20, 18, 0.45);
+  transition:
+    transform var(--dur-key) var(--ease-key),
+    box-shadow var(--dur-key) var(--ease-key);
+  user-select: none;
+  will-change: transform;
+}
+.key::before {
+  content: "";
+  position: absolute;
+  inset: 11%;
+  border-radius: 13%;
+  border: 1.5px solid color-mix(in srgb, var(--key-fg) 45%, transparent);
+  pointer-events: none;
+}
+.key.is-pressed,
+.key:active,
+button.key:active {
+  transform: translateY(var(--key-travel));
+  box-shadow:
+    0 0 0 var(--key-side),
+    0 6px 10px -6px rgba(22, 20, 18, 0.45);
+}
+.key--paper {
+  --key-bg: var(--paper);
+  --key-side: var(--paper-3);
+  --key-fg: var(--ink);
+}
+.key--caret {
+  --key-bg: var(--caret);
+  --key-side: var(--caret-deep);
+  --key-fg: var(--paper);
+}
+.key--wide {
+  aspect-ratio: auto;
+}
+
+/* ————— Buttons ————— */
+.btn-key {
+  --key-bg: var(--ink);
+  --key-side: var(--ink-2);
+  --key-fg: var(--paper);
+  --key-travel: 4px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.9em 1.5em;
+  border-radius: 14px;
+  background: var(--key-bg);
+  color: var(--key-fg);
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  box-shadow:
+    0 var(--key-travel) 0 var(--key-side),
+    0 14px 24px -12px rgba(22, 20, 18, 0.5);
+  transition:
+    transform var(--dur-key) var(--ease-key),
+    box-shadow var(--dur-key) var(--ease-key);
+  user-select: none;
+}
+.btn-key:active {
+  transform: translateY(var(--key-travel));
+  box-shadow: 0 0 0 var(--key-side);
+}
+.btn-key--enter {
+  --key-bg: var(--caret);
+  --key-side: var(--caret-deep);
+}
+.btn-key--paper {
+  --key-bg: var(--paper);
+  --key-side: var(--paper-3);
+  --key-fg: var(--ink);
+}
+.btn-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-weight: 600;
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: color-mix(in srgb, var(--fg) 35%, transparent);
+  transition: text-decoration-color 0.3s;
+}
+.btn-text:hover {
+  text-decoration-color: var(--caret);
+}
+
+/* ————— Form ————— */
+.field-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+.field-input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid var(--line);
+  padding: 0.7rem 0;
+  font-size: 1.25rem;
+  color: var(--fg);
+  transition: border-color 0.3s;
+  border-radius: 0;
+}
+.field-input:focus {
+  outline: none;
+  border-bottom-color: var(--caret);
+}
+.field-input::placeholder {
+  color: var(--fg-dim);
+  opacity: 0.7;
+}
+
+/* ————— Cursor (keycap) ————— */
+.cursor-key {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--ink);
+  pointer-events: none;
+  mix-blend-mode: difference;
+  transition:
+    width 0.25s var(--ease-out-expo),
+    height 0.25s var(--ease-out-expo),
+    border-radius 0.25s;
+}
+.cursor-key.is-hover {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+}
+.cursor-key.is-down {
+  transform: scale(0.8);
+}
+@media (hover: hover) and (pointer: fine) {
+  .has-cursor,
+  .has-cursor a,
+  .has-cursor button {
+    cursor: none;
+  }
+}
+
+/* ————— Marquee ————— */
+.marquee {
+  display: flex;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee > * {
+  flex-shrink: 0;
+  animation: marquee 28s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-25%);
+  }
+}
+
+/* ————— Legal prose ————— */
+.legal-prose h2 {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  margin: 2.5rem 0 0.75rem;
+  letter-spacing: -0.02em;
+}
+.legal-prose p,
+.legal-prose li {
+  color: var(--fg-dim);
+  margin-bottom: 0.75rem;
+  max-width: 65ch;
+}
+.legal-prose ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.legal-prose a {
+  color: var(--caret);
+  text-decoration: underline;
+}
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret,
+  .marquee > * {
+    animation: none;
+  }
 }

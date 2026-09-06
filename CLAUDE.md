@@ -1,1 +1,33 @@
 @AGENTS.md
+
+# Tasta — project notes for Claude
+
+Rebrand of Codelix (2026-09-06). Digital studio site, "keycap on paper" direction: everything is a key, every interaction is a keypress. RO default, EN secondary. Domain `tasta.dev` (`tasta.md` → 308 via `next.config.ts` host redirect). Spec: [docs/superpowers/specs/2026-09-06-tasta-rebrand-design.md](docs/superpowers/specs/2026-09-06-tasta-rebrand-design.md).
+
+## Stack
+
+Next.js 16 App Router, React 19, TypeScript strict, Tailwind v4 (`@tailwindcss/postcss`), GSAP + ScrollTrigger (`@gsap/react`), Lenis, three.js (vanilla, component owns renderer), Resend + zod, pnpm 10.
+
+## Design system ([src/app/globals.css](src/app/globals.css))
+
+Tokens: `--paper #F4F0E7`, `--ink #161412`, `--caret #1F3BFF` (the ONLY accent: caret, pressed/active, Enter, focus, selection — never decorative). `.chapter-ink` flips `--bg/--fg` for dark chapters. Fonts: Bricolage Grotesque (`--font-bricolage`, display) + Inter Tight (`--font-inter`, body). No mono, no eyebrows, no uppercase micro-labels.
+
+Key classes: `.key` (CSS keycap: `--key-travel`, `.is-pressed`, variants `--paper/--caret/--wide`), `.btn-key` (+`--enter`, `--paper`), `.btn-text`, `.caret`, `.t-display`, `.t-lead`, `.page-pad`, `.hairline`, `.field-*`, `.cursor-key`, `.legal-prose`.
+
+**Custom classes live in `@layer components`** so Tailwind utilities (e.g. `md:hidden`) still win. Don't add unlayered component CSS.
+
+## Gotchas
+
+- No `template.tsx`: with two root layouts (`(ro)` / `(en)/en`) Next remounts the wrapper and a GSAP opacity tween leaves it at 0. Page transitions = none; preloader covers first paint.
+- Preloader is DOM-only (no React state), skips when `document.hidden`, and force-completes after 3s — throttled tabs starve rAF.
+- Sound: `src/lib/thock.ts` synthesizes the keypress with WebAudio (no file). Off unless `<html data-sound="on">`; `SoundToggle` uses `useSyncExternalStore`.
+- `KeycapScene`: `renderer.setSize(w, h)` must update canvas style, otherwise the canvas overflows its host. Renders only while intersecting. Any keydown outside inputs presses the key.
+- `Keys` uses CSS `position: sticky` + a ScrollTrigger index, not GSAP pin — no transform on route wrappers needed.
+- Screenshots from an occluded/hidden browser tab show GSAP time-based tweens stalled (rAF = 0). Scroll-scrubbed ones still work. Verify with a fronted tab.
+- Imagery: Higgsfield `nano_banana_pro` stills (paper/ink prompts) in `public/img`, ≤2000px JPEG via `sips`; Kling 3.0 loops in `public/video` compressed with ffmpeg (h264 crf 27, no audio).
+
+## Routing / infra (ported from Codelix, visuals zero)
+
+`src/lib/routes.ts` = typed localized paths + metadata copy + sitemap data. `metadata.ts`, `structured-data.ts` (Organization + 4 Services + FAQ), `sitemap.ts`, `robots.ts`, `/llms.txt`. `/api/contact`: Resend lead + confirmation, zod, honeypot `website`, 1.5s time gate, in-memory rate limit, best-effort CRM HMAC dual-write (`CRM_INGESTION_URL/SECRET`). Env in `.env.example`. Umami via `NEXT_PUBLIC_UMAMI_WEBSITE_ID`.
+
+Dev: `pnpm dev --port 3444` (launch.json `tasta-dev`).
