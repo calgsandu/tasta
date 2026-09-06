@@ -20,7 +20,7 @@ Key classes: `.key` (CSS keycap: `--key-travel`, `.is-pressed`, variants `--pape
 
 - No `template.tsx`: with two root layouts (`(ro)` / `(en)/en`) Next remounts the wrapper and a GSAP opacity tween leaves it at 0. Page transitions = none; preloader covers first paint.
 - Preloader is DOM-only (no React state), skips when `document.hidden`, and force-completes after 3s — throttled tabs starve rAF.
-- Sound: `src/lib/thock.ts` synthesizes the keypress with WebAudio (no file). Off unless `<html data-sound="on">`; `SoundToggle` uses `useSyncExternalStore`.
+- Sound: `src/lib/thock.ts` plays `public/sfx/key-1.mp3` (WebAudio synth as fallback). **On by default**; `<html data-sound="off">` silences it and the choice persists in `localStorage`. Nothing plays before the first pointer/key gesture — creating an AudioContext earlier only earns a browser warning, so the preloader is silent on a cold load. `SoundToggle` uses `useSyncExternalStore` (server snapshot = on).
 - `KeycapScene`: `renderer.setSize(w, h)` must update canvas style, otherwise the canvas overflows its host. Renders only while intersecting. Any keydown outside inputs presses the key.
 - `Keys` uses CSS `position: sticky` + a ScrollTrigger index, not GSAP pin — no transform on route wrappers needed.
 - Screenshots from an occluded/hidden browser tab show GSAP time-based tweens stalled (rAF = 0). Scroll-scrubbed ones still work. Verify with a fronted tab.

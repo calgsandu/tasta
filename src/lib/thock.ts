@@ -1,15 +1,28 @@
 // Mechanical keyboard click: public/sfx/key-1.mp3 (user-supplied single key type), lazy-loaded; WebAudio synth as fallback.
-// Off unless <html data-sound="on">.
+// On by default; <html data-sound="off"> silences it.
 let ctx: AudioContext | null = null;
 let buffers: AudioBuffer[] = [];
 let loading = false;
 const SAMPLES = 1;
 
-export function soundEnabled(): boolean {
-  return typeof document !== "undefined" && document.documentElement.dataset.sound === "on";
+// Browsers refuse to start audio before a gesture, and creating a context earlier
+// only logs a warning. Nothing plays until the visitor touches the page.
+let gestured = false;
+if (typeof window !== "undefined") {
+  const arm = () => {
+    gestured = true;
+    void loadSamples();
+  };
+  window.addEventListener("pointerdown", arm, { once: true, passive: true });
+  window.addEventListener("keydown", arm, { once: true });
 }
 
-function getCtx() {
+export function soundEnabled(): boolean {
+  return typeof document !== "undefined" && document.documentElement.dataset.sound !== "off";
+}
+
+function getCtx(): AudioContext | null {
+  if (!gestured) return null;
   ctx ??= new AudioContext();
   if (ctx.state === "suspended") void ctx.resume();
   return ctx;
@@ -17,8 +30,9 @@ function getCtx() {
 
 async function loadSamples() {
   if (loading || buffers.length) return;
-  loading = true;
   const ac = getCtx();
+  if (!ac) return;
+  loading = true;
   const loaded = await Promise.all(
     Array.from({ length: SAMPLES }, (_, i) =>
       fetch(`/sfx/key-${i + 1}.mp3`)
@@ -73,6 +87,7 @@ export function thock(force = false) {
   if (!force && !soundEnabled()) return;
   try {
     const ac = getCtx();
+    if (!ac) return;
     if (!buffers.length) {
       void loadSamples();
       synth(ac);
@@ -95,16 +110,17 @@ export function subscribeSound(cb: () => void) {
   return () => listeners.delete(cb);
 }
 export function getSoundSnapshot(): boolean {
-  if (typeof document === "undefined") return false;
+  if (typeof document === "undefined") return true;
   if (!document.documentElement.dataset.sound) {
     let stored: string | null = null;
     try {
       stored = localStorage.getItem("tasta-sound");
     } catch {}
-    document.documentElement.dataset.sound = stored === "on" ? "on" : "off";
+    // On unless this visitor turned it off before.
+    document.documentElement.dataset.sound = stored === "off" ? "off" : "on";
   }
-  const on = document.documentElement.dataset.sound === "on";
+  const on = document.documentElement.dataset.sound !== "off";
   if (on) void loadSamples();
   return on;
 }
-export const getServerSoundSnapshot = () => false;
+export const getServerSoundSnapshot = () => true;
