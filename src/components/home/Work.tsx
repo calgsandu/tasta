@@ -11,7 +11,7 @@ import { thock } from "@/lib/thock";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** Live projects staged as laptop + phone mockups. Desktop: sticky horizontal strip; mobile: stack. */
+/** Live projects staged as laptop + phone mockups. Desktop: sticky horizontal strip; mobile: stack. No hover tilt. */
 export function Work() {
   const rootRef = useRef<HTMLElement>(null);
   const t = useT();
@@ -28,30 +28,6 @@ export function Work() {
           scrollTrigger: { trigger: rootRef.current, start: "top top", end: () => `+=${distance()}`, scrub: 0.6, invalidateOnRefresh: true },
         });
       });
-      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-        rootRef.current!.querySelectorAll<HTMLElement>(".work-stage").forEach((stage) => {
-          const rx = gsap.quickTo(stage, "rotationX", { duration: 0.6, ease: "power3" });
-          const ry = gsap.quickTo(stage, "rotationY", { duration: 0.6, ease: "power3" });
-          const phone = stage.querySelector<HTMLElement>(".mock-phone");
-          const px = phone ? gsap.quickTo(phone, "x", { duration: 0.8, ease: "power3" }) : null;
-          const py = phone ? gsap.quickTo(phone, "y", { duration: 0.8, ease: "power3" }) : null;
-          stage.addEventListener("pointermove", (e) => {
-            const r = stage.getBoundingClientRect();
-            const nx = (e.clientX - r.left) / r.width - 0.5;
-            const ny = (e.clientY - r.top) / r.height - 0.5;
-            ry(nx * 8);
-            rx(-ny * 6);
-            px?.(nx * -14);
-            py?.(ny * -10);
-          });
-          stage.addEventListener("pointerleave", () => {
-            rx(0);
-            ry(0);
-            px?.(0);
-            py?.(0);
-          });
-        });
-      }
       return () => mm.revert();
     },
     { scope: rootRef }
@@ -91,10 +67,10 @@ export function Work() {
                   <div className="mock-base" />
                 </div>
                 {/* Phone */}
-                <div className="mock-phone absolute bottom-[4%] right-[4%] w-[21%]">
+                <div className="mock-phone absolute bottom-[4%] right-[4.5%] w-[20%]">
                   <div className="mock-phone-body">
-                    <span className="mock-island" />
-                    <div className="relative aspect-[390/844] overflow-hidden rounded-[9%]">
+                    <span className="mock-hole" />
+                    <div className="mock-phone-screen relative aspect-[390/844] overflow-hidden">
                       <Image src={p.mobile} alt="" fill sizes="(min-width:768px) 190px, 24vw" className="object-cover object-top" />
                     </div>
                   </div>
