@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { useT } from "@/components/i18n/I18nProvider";
-import { thock } from "@/lib/thock";
+import { typeWord } from "@/lib/key-typing";
 
 /** A small key types the loading word letter by letter, hits Enter, curtain lifts. Once per session. */
 export function Preloader() {
@@ -29,7 +29,6 @@ export function Preloader() {
     const row = root.querySelector<HTMLElement>(".pre-row")!;
     document.documentElement.style.overflow = "hidden";
 
-    const chars = Array.from(word);
     const tl = gsap.timeline({
       onComplete: () => {
         document.documentElement.style.overflow = "";
@@ -40,29 +39,8 @@ export function Preloader() {
       },
     });
     tl.fromTo(row, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" });
-    chars.forEach((ch, i) => {
-      tl.call(
-        () => {
-          legend.textContent = ch === " " ? "␣" : ch.toUpperCase();
-          key.classList.add("is-pressed");
-          out.textContent = chars.slice(0, i + 1).join("");
-          thock();
-        },
-        [],
-        i === 0 ? "+=0.1" : "+=0.08"
-      );
-      tl.call(() => key.classList.remove("is-pressed"), [], "+=0.06");
-    });
-    tl.call(
-      () => {
-        legend.textContent = "↵";
-        key.classList.add("is-pressed", "key--caret");
-        thock();
-      },
-      [],
-      "+=0.22"
-    );
-    tl.to(row, { opacity: 0, y: -10, duration: 0.3, ease: "power2.in" }, "+=0.28");
+    typeWord(tl, { key, legend, out }, word);
+    tl.to(row, { opacity: 0, y: -10, duration: 0.3, ease: "power2.in" }, "+=0.2");
     tl.to(root, { yPercent: -100, duration: 0.75, ease: "expo.inOut" }, "-=0.1");
 
     // Throttled tabs starve rAF; never leave the curtain up for more than 4s.

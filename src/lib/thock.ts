@@ -1,8 +1,34 @@
-// Synthesized keypress "thock": no audio file, no download. Off unless <html data-sound="on">.
+// Mechanical keyboard click. Sampled clicks in /sfx (lazy-loaded), WebAudio synth as fallback.
+// Off unless <html data-sound="on">.
 let ctx: AudioContext | null = null;
+let buffers: AudioBuffer[] = [];
+let loading = false;
+const SAMPLES = 4;
 
 export function soundEnabled(): boolean {
   return typeof document !== "undefined" && document.documentElement.dataset.sound === "on";
+}
+
+function getCtx() {
+  ctx ??= new AudioContext();
+  if (ctx.state === "suspended") void ctx.resume();
+  return ctx;
+}
+
+async function loadSamples() {
+  if (loading || buffers.length) return;
+  loading = true;
+  const ac = getCtx();
+  const loaded = await Promise.all(
+    Array.from({ length: SAMPLES }, (_, i) =>
+      fetch(`/sfx/key-${i + 1}.mp3`)
+        .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
+        .then((b) => ac.decodeAudioData(b))
+        .catch(() => null)
+    )
+  );
+  buffers = loaded.filter((b): b is AudioBuffer => b !== null);
+  loading = false;
 }
 
 export function setSound(on: boolean) {
@@ -11,42 +37,54 @@ export function setSound(on: boolean) {
     localStorage.setItem("tasta-sound", on ? "on" : "off");
   } catch {}
   listeners.forEach((cb) => cb());
-  if (on) thock(true);
+  if (on) {
+    void loadSamples().then(() => thock(true));
+  }
+}
+
+function synth(ac: AudioContext) {
+  const t = ac.currentTime;
+  const osc = ac.createOscillator();
+  const g = ac.createGain();
+  osc.type = "triangle";
+  osc.frequency.setValueAtTime(2600, t);
+  osc.frequency.exponentialRampToValueAtTime(900, t + 0.02);
+  g.gain.setValueAtTime(0.18, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+  osc.connect(g).connect(ac.destination);
+  osc.start(t);
+  osc.stop(t + 0.06);
+  const len = Math.floor(ac.sampleRate * 0.03);
+  const buf = ac.createBuffer(1, len, ac.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 3;
+  const src = ac.createBufferSource();
+  src.buffer = buf;
+  const hp = ac.createBiquadFilter();
+  hp.type = "highpass";
+  hp.frequency.value = 1800;
+  const ng = ac.createGain();
+  ng.gain.value = 0.35;
+  src.connect(hp).connect(ng).connect(ac.destination);
+  src.start(t);
 }
 
 export function thock(force = false) {
   if (!force && !soundEnabled()) return;
   try {
-    ctx ??= new AudioContext();
-    if (ctx.state === "suspended") void ctx.resume();
-    const t = ctx.currentTime;
-
-    // Low thump.
-    const osc = ctx.createOscillator();
-    const oscGain = ctx.createGain();
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(190, t);
-    osc.frequency.exponentialRampToValueAtTime(70, t + 0.07);
-    oscGain.gain.setValueAtTime(0.35, t);
-    oscGain.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
-    osc.connect(oscGain).connect(ctx.destination);
-    osc.start(t);
-    osc.stop(t + 0.1);
-
-    // Short filtered noise click.
-    const len = Math.floor(ctx.sampleRate * 0.04);
-    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-    const data = buf.getChannelData(0);
-    for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 2;
-    const src = ctx.createBufferSource();
-    src.buffer = buf;
-    const lp = ctx.createBiquadFilter();
-    lp.type = "lowpass";
-    lp.frequency.value = 1800;
-    const nGain = ctx.createGain();
-    nGain.gain.value = 0.25;
-    src.connect(lp).connect(nGain).connect(ctx.destination);
-    src.start(t);
+    const ac = getCtx();
+    if (!buffers.length) {
+      void loadSamples();
+      synth(ac);
+      return;
+    }
+    const src = ac.createBufferSource();
+    src.buffer = buffers[Math.floor(Math.random() * buffers.length)]!;
+    src.playbackRate.value = 0.94 + Math.random() * 0.12;
+    const g = ac.createGain();
+    g.gain.value = 0.9;
+    src.connect(g).connect(ac.destination);
+    src.start();
   } catch {}
 }
 
@@ -65,6 +103,8 @@ export function getSoundSnapshot(): boolean {
     } catch {}
     document.documentElement.dataset.sound = stored === "on" ? "on" : "off";
   }
-  return document.documentElement.dataset.sound === "on";
+  const on = document.documentElement.dataset.sound === "on";
+  if (on) void loadSamples();
+  return on;
 }
 export const getServerSoundSnapshot = () => false;
