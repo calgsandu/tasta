@@ -10,6 +10,7 @@ import { PROJECTS } from "@/lib/projects";
 import { SERVICES } from "@/lib/services";
 import { STACK } from "@/lib/stack";
 import { thock } from "@/lib/thock";
+import { go } from "@/components/experience/PageCurtain";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -54,7 +55,17 @@ export function ProjectsPage() {
         <p className="t-lead mt-6 max-w-lg">{t("projectsPage.lead")}</p>
         <div className="mt-10 flex gap-2">
           {PROJECTS.map((p, i) => (
-            <a key={p.id} href={`#${p.id}`} className="key w-12 text-lg md:w-14 md:text-xl lg:w-16 lg:text-2xl" onClick={() => thock()} aria-label={p.name}>
+            <a
+              key={p.id}
+              href={`#${p.id}`}
+              className="key w-12 text-lg md:w-14 md:text-xl lg:w-16 lg:text-2xl"
+              onClick={(e) => {
+                e.preventDefault();
+                thock();
+                go(`#${p.id}`);
+              }}
+              aria-label={p.name}
+            >
               {i + 1}
             </a>
           ))}
