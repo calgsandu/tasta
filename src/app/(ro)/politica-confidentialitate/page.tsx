@@ -23,7 +23,7 @@ export default function PrivacyPage() {
       <ul>
         <li>
           <strong>Adresa ta de e-mail,</strong> atât. O lași tu, ca să te putem
-          contacta. Nu cerem nume, mesaj, buget sau altceva.
+          contacta. Nu cerem nume, mesaj sau altceva.
         </li>
         <li>
           <strong>Date tehnice anti-spam:</strong> adresa IP în momentul

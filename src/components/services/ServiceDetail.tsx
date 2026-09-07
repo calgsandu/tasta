@@ -51,10 +51,6 @@ export function ServiceDetail({ id }: { id: ServiceId }) {
           <p className="mt-3 max-w-md text-lg" style={{ color: "var(--fg-dim)" }}>
             {t(service.who)}
           </p>
-          <h2 className="t-display mt-10 text-[clamp(1.8rem,3.4vw,2.6rem)]">{t("svcPage.price")}</h2>
-          <p className="t-display mt-2 text-[clamp(1.6rem,3vw,2.4rem)]" style={{ color: "var(--caret)" }}>
-            {t(service.price)}
-          </p>
         </div>
       </section>
 

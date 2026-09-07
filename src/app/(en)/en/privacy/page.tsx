@@ -23,7 +23,7 @@ export default function PrivacyPage() {
       <ul>
         <li>
           <strong>Your e-mail address,</strong> and nothing else. You leave it so
-          we can contact you. We don’t ask for a name, a message or a budget.
+          we can contact you. We don’t ask for a name, a message or anything else.
         </li>
         <li>
           <strong>Anti-spam technical data:</strong> your IP address at the moment

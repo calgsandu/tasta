@@ -34,6 +34,7 @@ Key classes: `.key` (CSS keycap: `--key-travel`, `.is-pressed`, variants `--pape
 - `home/Keyboard.tsx`: on-screen keyboard mirrors physical keys while ≥55% visible; you type an EMAIL, Enter posts it to `/api/contact` (email-only lead; no form, no budget). `/contact` = one input + Enter (`contact-client.ts` shared).
 - `/proiecte` (`/en/projects`) replaced `/proces`: 4 projects from `lib/projects.ts` (cinstit, blghub, nadin, poseidon); stack logos via `simple-icons` in `lib/stack.ts`. Hotkeys 1-4 jump to them. Work strip height is computed from the track width (no dead scroll). Home keeps the 4-step teaser without a page.
 - Real numbers: under 1 year, 4 live projects. Don't inflate.
+- **No pricing anywhere.** The owner is still deciding; every price, budget and cost line was removed on 2026-09-07 (service `price` field, the price FAQ, the contact copy). Don't reintroduce figures without being asked.
 - Ads key legend is ⇧ (real laptop key), hotkey Shift.
 - Imagery direction round 2: paper-craft dioramas (cream card + black card + one blue element). Keycap appears only as the logo/hero. Videos: `auto.mp4`, `ai.mp4`, `studio.mp4`.
 

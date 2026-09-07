@@ -90,9 +90,6 @@ export function ServicesPage() {
             <span className={`key svc-reveal w-20 text-4xl md:w-28 md:text-6xl ${i % 2 ? "key--paper" : ""}`}>{s.legend}</span>
             <h2 className="svc-reveal t-display mt-8 text-[clamp(2.6rem,6vw,5.5rem)]">{t(s.title)}</h2>
             <p className="svc-reveal t-lead mt-4 max-w-md">{t(s.line)}</p>
-            <p className="svc-reveal t-display mt-5 text-[clamp(1.4rem,2.6vw,2rem)]" style={{ color: "var(--caret)" }}>
-              {t(s.price)}
-            </p>
             <ul className="svc-reveal mt-8 grid max-w-md grid-cols-2 gap-x-6 gap-y-3 text-base font-medium">
               {s.deliverables.map((d) => (
                 <li key={d} className="hairline pt-3">{t(d)}</li>
