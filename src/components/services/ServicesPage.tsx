@@ -109,12 +109,7 @@ export function ServicesPage() {
         </section>
       ))}
 
-      <section className="page-pad py-[var(--section-gap)]">
-        <h2 className="t-display text-[clamp(2.4rem,5vw,4.6rem)]">{t("servicesPage.faq.title")}</h2>
-        <div className="mt-10">
-          <FAQ />
-        </div>
-      </section>
+      <FAQ />
     </div>
   );
 }

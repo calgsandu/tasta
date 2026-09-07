@@ -77,7 +77,8 @@ export function Shortcuts() {
         else go(`${localizedPath("services", lang)}#${svc.id}`);
         return;
       }
-      if (/^[1-4]$/.test(key)) {
+      // The FAQ claims the digits while it is on screen.
+      if (/^[1-4]$/.test(key) && document.documentElement.dataset.faqFocus !== "1") {
         const id = PROJECTS[Number(key) - 1]?.id;
         if (!id) return;
         const onProjects = pathname === localizedPath("projects", lang);

@@ -74,6 +74,9 @@ const ro = {
   "servicesPage.ads.d3": "Landing pages",
   "servicesPage.ads.d4": "Tracking & raportare",
   "servicesPage.faq.title": "Întrebări",
+  "servicesPage.faq.sub": "Ce ne întreabă toți, înainte să începem.",
+  "servicesPage.faq.hint": "Apasă cifra ca să deschizi. Sau ↓ ca să le parcurgi.",
+
   "servicesPage.faq.1.q": "Cât durează un site?",
   "servicesPage.faq.1.a": "Un site de prezentare: 3-5 săptămâni. Un produs cu cont și plăți: 2-3 luni.",
   "servicesPage.faq.3.q": "Lucrați și cu firme din România?",
@@ -284,6 +287,9 @@ const en: Record<keyof typeof ro, string> = {
   "servicesPage.ads.d3": "Landing pages",
   "servicesPage.ads.d4": "Tracking & reporting",
   "servicesPage.faq.title": "Questions",
+  "servicesPage.faq.sub": "What everyone asks before we start.",
+  "servicesPage.faq.hint": "Press the number to open. Or ↓ to walk through them.",
+
   "servicesPage.faq.1.q": "How long does a website take?",
   "servicesPage.faq.1.a": "A marketing site: 3-5 weeks. A product with accounts and payments: 2-3 months.",
   "servicesPage.faq.3.q": "Do you work with companies in Romania?",
