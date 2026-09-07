@@ -26,7 +26,8 @@ export const PROJECTS: Project[] = [
     bullets: ["proj.cinstit.b1", "proj.cinstit.b2", "proj.cinstit.b3", "proj.cinstit.b4"],
     desktop: "/img/work/cinstit-desktop.jpg", mobile: "/img/work/cinstit-mobile.jpg",
     screens: [
-      { src: "/img/work/cinstit-catalog.jpg", caption: "screen.cinstit.catalog" },
+      { src: "/img/work/cinstit-categorii.jpg", caption: "screen.cinstit.categorii" },
+      { src: "/img/work/cinstit-joc.jpg", caption: "screen.cinstit.joc" },
       { src: "/img/work/cinstit-produs.jpg", caption: "screen.cinstit.produs" },
       { src: "/img/work/cinstit-top.jpg", caption: "screen.cinstit.top" },
     ],
@@ -40,8 +41,8 @@ export const PROJECTS: Project[] = [
     screens: [
       { src: "/img/work/blghub-turnee.jpg", caption: "screen.blghub.turnee" },
       { src: "/img/work/blghub-turneu.jpg", caption: "screen.blghub.turneu" },
-      { src: "/img/work/blghub-clasament.jpg", caption: "screen.blghub.clasament" },
       { src: "/img/work/blghub-blog.jpg", caption: "screen.blghub.blog" },
+      { src: "/img/work/blghub-clasament.jpg", caption: "screen.blghub.clasament" },
     ],
   },
   {
@@ -51,8 +52,8 @@ export const PROJECTS: Project[] = [
     bullets: ["proj.nadin.b1", "proj.nadin.b2", "proj.nadin.b3", "proj.nadin.b4"],
     desktop: "/img/work/nadin-desktop.jpg", mobile: "/img/work/nadin-mobile.jpg",
     screens: [
-      { src: "/img/work/nadin-marca.jpg", caption: "screen.nadin.marca" },
-      { src: "/img/work/nadin-cautare.jpg", caption: "screen.nadin.cautare" },
+      { src: "/img/work/nadin-marci.jpg", caption: "screen.nadin.marci" },
+      { src: "/img/work/nadin-model.jpg", caption: "screen.nadin.model" },
     ],
   },
   {
