@@ -79,14 +79,39 @@ export function KeycapScene({ className }: { className?: string }) {
       new THREE.MeshStandardMaterial({ color: 0x161412, roughness: 0.58, metalness: 0.04 })
     );
     cap.castShadow = true;
+    const legendMap = legendTexture();
     const legend = new THREE.Mesh(
       new THREE.PlaneGeometry(1.6, 1.6),
-      new THREE.MeshBasicMaterial({ map: legendTexture(), transparent: true, depthWrite: false })
+      new THREE.MeshBasicMaterial({ map: legendMap, transparent: true, depthWrite: false })
     );
     legend.rotation.x = -Math.PI / 2;
     legend.position.y = H / 2 + 0.003;
-    group.add(cap, legend);
+    // The legend lights up on a press, the way a backlit board does.
+    const flashMat = new THREE.MeshBasicMaterial({
+      map: legendMap,
+      transparent: true,
+      opacity: 0,
+      color: 0x1f3bff,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    const flash = new THREE.Mesh(legend.geometry, flashMat);
+    flash.rotation.x = -Math.PI / 2;
+    flash.position.y = H / 2 + 0.005;
+    group.add(cap, legend, flash);
     scene.add(group);
+
+    // Ink rings the press throws across the paper. Six, cycled, so fast presses stack.
+    const ringGeo = new THREE.RingGeometry(0.92, 1, 72);
+    const rings = Array.from({ length: 6 }, () => {
+      const mat = new THREE.MeshBasicMaterial({ color: 0x1f3bff, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide });
+      const ring = new THREE.Mesh(ringGeo, mat);
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.y = -H / 2 + 0.002;
+      scene.add(ring);
+      return ring;
+    });
+    let ringAt = 0;
 
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.3 }));
     floor.rotation.x = -Math.PI / 2;
@@ -108,24 +133,69 @@ export function KeycapScene({ className }: { className?: string }) {
     scene.add(fill);
 
     // State
-    let tRX = 0, tRY = 0, press = 0, pressTarget = 0, scrollP = 0, visible = true;
+    let tRX = 0, tRY = 0, scrollP = 0, visible = true;
+    const key = { press: 0 };
+
+    // Only the key is clickable, not the half of the page its canvas covers. A projected disc beats
+    // a raycast here: the key tilts toward the pointer, so exact mesh hits flicker at its edges.
+    const probe = new THREE.Vector3();
+    let hitX = 0, hitY = 0, hitR = 0, over = false;
+    const measureHit = () => {
+      const r = host.getBoundingClientRect();
+      probe.set(0, 0, 0).applyMatrix4(group.matrixWorld).project(camera);
+      hitX = r.left + (probe.x * 0.5 + 0.5) * r.width;
+      hitY = r.top + (-probe.y * 0.5 + 0.5) * r.height;
+      probe.set(1.15, 0, 0).applyMatrix4(group.matrixWorld).project(camera);
+      hitR = Math.abs(r.left + (probe.x * 0.5 + 0.5) * r.width - hitX);
+    };
+    const setOver = (on: boolean) => {
+      if (on === over) return;
+      over = on;
+      // The custom cursor already answers hover; a native pointer on top of it would be two cursors.
+      if (!document.documentElement.classList.contains("has-cursor")) host.style.cursor = on ? "pointer" : "";
+      document.querySelector(".cursor-key")?.classList.toggle("is-hover", on);
+    };
+    const hits = (e: PointerEvent) => Math.hypot(e.clientX - hitX, e.clientY - hitY) < hitR;
 
     const onMove = (e: PointerEvent) => {
       tRY = (e.clientX / window.innerWidth - 0.5) * 0.7;
       tRX = (e.clientY / window.innerHeight - 0.5) * 0.4;
+      setOver(hits(e));
     };
     const doPress = () => {
-      pressTarget = 1;
       thock();
-      window.setTimeout(() => (pressTarget = 0), 130);
+      // Down hard, back up on a spring: a rubber dome would be linear, this one has a stem.
+      gsap.killTweensOf(key);
+      gsap.timeline()
+        .to(key, { press: 1, duration: 0.05, ease: "power2.in" })
+        .to(key, { press: 0, duration: 0.9, ease: "elastic.out(1, 0.42)" });
+
+      // Two waves, the second a beat behind, so one press reads as an impact and not a bubble.
+      for (const [delay, from, to, alpha] of [[0, 0.45, 3, 0.34], [0.13, 0.3, 2.1, 0.2]] as const) {
+        const ring = rings[ringAt++ % rings.length];
+        const mat = ring.material as THREE.MeshBasicMaterial;
+        gsap.killTweensOf([ring.scale, mat]);
+        ring.position.x = group.position.x;
+        ring.scale.setScalar(from);
+        mat.opacity = 0;
+        gsap.to(ring.scale, { x: to, y: to, z: to, duration: 1.15, delay, ease: "power2.out" });
+        gsap.fromTo(mat, { opacity: alpha }, { opacity: 0, duration: 1.15, delay, ease: "power2.out" });
+      }
+
+      gsap.killTweensOf(flashMat);
+      flashMat.opacity = 0.85;
+      gsap.to(flashMat, { opacity: 0, duration: 0.5, ease: "power2.out" });
+    };
+    const onDown = (e: PointerEvent) => {
+      if (hits(e)) doPress();
     };
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement).tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || e.metaKey || e.ctrlKey) return;
+      if (tag === "INPUT" || tag === "TEXTAREA" || e.metaKey || e.ctrlKey || e.repeat) return;
       doPress();
     };
     if (!coarse) window.addEventListener("pointermove", onMove, { passive: true });
-    host.addEventListener("pointerdown", doPress);
+    host.addEventListener("pointerdown", onDown);
     window.addEventListener("keydown", onKey);
 
     const section = host.closest("section") ?? host;
@@ -153,6 +223,9 @@ export function KeycapScene({ className }: { className?: string }) {
       const k = full ? 1.15 : camera.aspect < 1.15 ? 1.45 : camera.aspect < 1.6 ? 1.2 : 1;
       camera.position.setLength(baseLen * k);
       camera.updateProjectionMatrix();
+      // Measure once here too: a press can land before the first frame in a backgrounded tab.
+      group.updateMatrixWorld();
+      measureHit();
     };
     resize();
     const ro = new ResizeObserver(resize);
@@ -163,10 +236,10 @@ export function KeycapScene({ className }: { className?: string }) {
       const idle = reduce ? 0 : Math.sin(time * 1.1) * 0.035;
       group.rotation.x += (tRX - group.rotation.x) * 0.07;
       group.rotation.y += (tRY + (reduce ? 0 : Math.sin(time * 0.5) * 0.08) - group.rotation.y) * 0.07;
-      press += (pressTarget - press) * 0.3;
-      group.position.y = -press * 0.26 - scrollP * 1.4 + idle;
+      group.position.y = -key.press * 0.26 - scrollP * 1.4 + idle;
       group.position.x = scrollP * 0.6;
       renderer.render(scene, camera);
+      measureHit();
     };
     gsap.ticker.add(tick);
 
@@ -177,12 +250,17 @@ export function KeycapScene({ className }: { className?: string }) {
       ro.disconnect();
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("keydown", onKey);
-      host.removeEventListener("pointerdown", doPress);
+      host.removeEventListener("pointerdown", onDown);
+      gsap.killTweensOf(key);
+      setOver(false);
       renderer.dispose();
       cap.geometry.dispose();
       (cap.material as THREE.Material).dispose();
       legend.geometry.dispose();
-      (legend.material as THREE.MeshBasicMaterial).map?.dispose();
+      ringGeo.dispose();
+      for (const ring of rings) (ring.material as THREE.Material).dispose();
+      flashMat.dispose();
+      legendMap.dispose();
       (legend.material as THREE.Material).dispose();
       host.removeChild(renderer.domElement);
     };

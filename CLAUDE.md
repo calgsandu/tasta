@@ -10,7 +10,7 @@ Next.js 16 App Router, React 19, TypeScript strict, Tailwind v4 (`@tailwindcss/p
 
 ## Design system ([src/app/globals.css](src/app/globals.css))
 
-Tokens: `--paper #F4F0E7`, `--ink #161412`, `--caret #1F3BFF` (the ONLY accent: caret, pressed/active, Enter, focus, selection — never decorative). `.chapter-ink` flips `--bg/--fg` for dark chapters. Fonts: Bricolage Grotesque (`--font-bricolage`, display) + Inter Tight (`--font-inter`, body). No mono, no eyebrows, no uppercase micro-labels.
+Tokens: `--paper #F4F0E7`, `--ink #161412`, `--caret #1F3BFF` (the ONLY accent: caret, pressed/active, Enter, focus, selection — never decorative). `.chapter-ink` flips `--bg/--fg` for dark chapters. Fonts: Bricolage Grotesque (`--font-bricolage`, display) + Inter Tight (`--font-inter`, body) + Patrick Hand (`--font-hand`, utility `font-hand`) for pencil notes only — today that is the one line pointing at the hero key. No mono, no eyebrows, no uppercase micro-labels.
 
 Key classes: `.key` (CSS keycap: `--key-travel`, `.is-pressed`, variants `--paper/--caret/--wide`), `.btn-key` (+`--enter`, `--paper`), `.btn-text`, `.caret`, `.t-display`, `.t-lead`, `.page-pad`, `.hairline`, `.field-*`, `.cursor-key`, `.legal-prose`.
 
@@ -21,7 +21,8 @@ Key classes: `.key` (CSS keycap: `--key-travel`, `.is-pressed`, variants `--pape
 - No `template.tsx`: with two root layouts (`(ro)` / `(en)/en`) Next remounts the wrapper and a GSAP opacity tween leaves it at 0. Page transitions = none; preloader covers first paint.
 - Preloader is DOM-only (no React state), skips when `document.hidden`, and force-completes after 3s — throttled tabs starve rAF.
 - Sound: `src/lib/thock.ts` plays `public/sfx/key-1.mp3` (WebAudio synth as fallback). **On by default**; `<html data-sound="off">` silences it and the choice persists in `localStorage`. Nothing plays before the first pointer/key gesture — creating an AudioContext earlier only earns a browser warning, so the preloader is silent on a cold load. `SoundToggle` uses `useSyncExternalStore` (server snapshot = on).
-- `KeycapScene`: `renderer.setSize(w, h)` must update canvas style, otherwise the canvas overflows its host. Renders only while intersecting. Any keydown outside inputs presses the key.
+- `KeycapScene`: `renderer.setSize(w, h)` must update canvas style, otherwise the canvas overflows its host. Renders only while intersecting. Any keydown outside inputs presses the key (auto-repeat ignored), and so does a click **on the key**: the hit area is a disc projected from the rig each frame (and once in `resize()`, since a press can beat the first frame in a backgrounded tab), not a raycast — the key tilts toward the pointer, so exact mesh hits flicker at its edges. Hovering it grows the `.cursor-key` cursor.
+- A press is not a dip: GSAP takes it down in 50ms and back on `elastic.out`, two blue rings ripple out across the paper (six pooled ring meshes, cycled) and an additive copy of the legend flashes, like a board's backlight.
 - `Keys` uses CSS `position: sticky` + a ScrollTrigger index, not GSAP pin — no transform on route wrappers needed.
 - Screenshots from an occluded/hidden browser tab show GSAP time-based tweens stalled (rAF = 0). Scroll-scrubbed ones still work. Verify with a fronted tab.
 - Imagery: Higgsfield `nano_banana_pro` stills (paper/ink prompts) in `public/img`, ≤2000px JPEG via `sips`; Kling 3.0 loops in `public/video` compressed with ffmpeg (h264 crf 27, no audio).

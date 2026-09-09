@@ -1,5 +1,5 @@
 import Script from "next/script";
-import { Bricolage_Grotesque, Inter_Tight } from "next/font/google";
+import { Bricolage_Grotesque, Inter_Tight, Patrick_Hand } from "next/font/google";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/chrome/Footer";
 import { Header } from "@/components/chrome/Header";
@@ -24,12 +24,19 @@ const inter = Inter_Tight({
   subsets: ["latin", "latin-ext"],
 });
 
+// One pencil hand, used only for the note that points at the key.
+const patrick = Patrick_Hand({
+  variable: "--font-patrick",
+  weight: "400",
+  subsets: ["latin", "latin-ext"],
+});
+
 const UMAMI_ID = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
 const UMAMI_SRC = process.env.NEXT_PUBLIC_UMAMI_SRC ?? "https://cloud.umami.is/script.js";
 
 export function SiteDocument({ children, lang }: { children: ReactNode; lang: Lang }) {
   return (
-    <html lang={lang} className={`${bricolage.variable} ${inter.variable}`}>
+    <html lang={lang} className={`${bricolage.variable} ${inter.variable} ${patrick.variable}`}>
       <body>
         <script
           type="application/ld+json"
