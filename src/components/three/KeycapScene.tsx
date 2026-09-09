@@ -147,8 +147,10 @@ export function KeycapScene({ className }: { className?: string }) {
       const w = host.clientWidth, h = host.clientHeight;
       renderer.setSize(w, h);
       camera.aspect = w / h;
-      // Narrow hosts (tablet, half windows) would fill the frame with the key; back off.
-      const k = camera.aspect < 1.15 ? 1.45 : camera.aspect < 1.6 ? 1.2 : 1;
+      // Narrow hosts (tablet, half windows) would fill the frame with the key; back off. A phone,
+      // where the host is the full width of the screen, only needs a little.
+      const full = w >= window.innerWidth * 0.9;
+      const k = full ? 1.15 : camera.aspect < 1.15 ? 1.45 : camera.aspect < 1.6 ? 1.2 : 1;
       camera.position.setLength(baseLen * k);
       camera.updateProjectionMatrix();
     };

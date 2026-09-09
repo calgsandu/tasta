@@ -5,13 +5,11 @@ import { TransitionLink as Link } from "@/components/experience/TransitionLink";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import { TypedWords } from "@/components/experience/TypedWords";
 import { MagneticButton } from "@/components/chrome/MagneticButton";
 import { useI18n, useT } from "@/components/i18n/I18nProvider";
 import { localizedPath } from "@/lib/routes";
 
-// three.js is ~half the bundle and buys nothing without a pointer: desktop only.
 const KeycapScene = dynamic(() => import("@/components/three/KeycapScene").then((m) => m.KeycapScene), { ssr: false });
 
 export function Hero() {
@@ -44,13 +42,8 @@ export function Hero() {
 
   return (
     <section ref={rootRef} className="relative min-h-[100dvh] overflow-hidden">
-      {wide ? (
-        <KeycapScene className="absolute inset-y-0 right-0 h-full w-[56%]" />
-      ) : (
-        <div className="absolute inset-x-0 top-[8vh] h-[46vh]">
-          <Image src="/img/hero-key.jpg" alt="" fill sizes="100vw" priority className="object-contain" />
-        </div>
-      )}
+      {/* Same scene at every width: on a phone it sits above the copy, on a desktop beside it. */}
+      <KeycapScene className={wide ? "absolute inset-y-0 right-0 h-full w-[56%]" : "absolute inset-x-0 top-[6vh] h-[44vh]"} />
       <p className="hero-hint absolute right-[var(--gutter)] hidden text-sm lg:bottom-10 lg:block" style={{ color: "var(--fg-dim)" }}>
         {t("hero.hint")}
       </p>
