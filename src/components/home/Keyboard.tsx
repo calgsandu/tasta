@@ -140,62 +140,61 @@ export function Keyboard({ title = "kb.title", sub = "kb.sub", id = "tastatura",
 
   return (
     <section ref={rootRef} className={`chapter-ink page-pad ${tall ? "flex min-h-[100dvh] flex-col justify-center pb-16 pt-28" : "py-[var(--section-gap)]"}`} id={id}>
-      <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:items-end">
-        <div>
-          <Heading className={`t-display ${tall ? "text-[clamp(3rem,7vw,6.5rem)]" : "text-[clamp(2.4rem,5vw,4.6rem)]"}`}>{t(title)}</Heading>
-          <p className="t-lead mt-3 max-w-md">{t(sub)}</p>
-        </div>
-        <form onSubmit={onSubmit} noValidate>
-          <label htmlFor={`${id}-email`} className="sr-only">
-            {t("contact.email")}
-          </label>
-          {sent ? (
-            <p className="t-display min-h-[1.3em] break-all text-[clamp(1.6rem,3.2vw,2.8rem)]" style={{ color: "var(--caret)" }} aria-live="polite">
-              {line}
-            </p>
-          ) : (
-            <span className="t-display flex flex-wrap items-baseline text-[clamp(1.6rem,3.2vw,2.8rem)]">
-              {/* The mirror sizes the field to its content so the caret can sit right after it. */}
-              <span className="kb-field">
-                <span className="kb-mirror" aria-hidden="true">
-                  {text || t("kb.placeholder")}
-                </span>
-                <input
-                  ref={inputRef}
-                  id={`${id}-email`}
-                  name="email"
-                  type="email"
-                  size={1}
-                  inputMode="email"
-                  autoComplete="email"
-                  spellCheck={false}
-                  autoCapitalize="none"
-                  enterKeyHint="send"
-                  placeholder={t("kb.placeholder")}
-                  value={text}
-                  onChange={(e) => update(e.target.value.toLowerCase())}
-                  onKeyDown={(e) => {
-                    if (e.key.length === 1 || e.key === "Backspace") thock();
-                  }}
-                  onFocus={() => setTyping(true)}
-                  onBlur={() => setTyping(false)}
-                  className="kb-input"
-                />
-              </span>
-              {inView && !typing && <span className="caret" aria-hidden="true" />}
-            </span>
-          )}
-          {line && !sent && (
-            <p className="mt-2 text-sm" style={{ color: status === "sending" ? "var(--fg-dim)" : "var(--caret)" }} role={status === "sending" ? undefined : "alert"}>
-              {line}
-            </p>
-          )}
-          <button type="submit" className="sr-only" disabled={status === "sending" || sent}>
-            {t("kb.send")}
-          </button>
-        </form>
+      <div>
+        <Heading className={`t-display ${tall ? "text-[clamp(3rem,7vw,6.5rem)]" : "text-[clamp(2.4rem,5vw,4.6rem)]"}`}>{t(title)}</Heading>
+        <p className="t-lead mt-3 max-w-md">{t(sub)}</p>
       </div>
-      <div className="mt-10 flex flex-col items-center gap-1.5 md:gap-2 lg:gap-2.5" role="group" aria-label="Keyboard">
+      {/* The typed email is the keyboard's screen: centred over the keys, not off in a column. */}
+      <form onSubmit={onSubmit} noValidate className="mt-10 text-center">
+        <label htmlFor={`${id}-email`} className="sr-only">
+          {t("contact.email")}
+        </label>
+        {sent ? (
+          <p className="t-display min-h-[1.3em] break-all text-[clamp(1.6rem,3.2vw,2.8rem)]" style={{ color: "var(--caret)" }} aria-live="polite">
+            {line}
+          </p>
+        ) : (
+          <span className="t-display flex flex-wrap items-baseline justify-center text-[clamp(1.6rem,3.2vw,2.8rem)]">
+            {/* The mirror sizes the field to its content so the caret can sit right after it. */}
+            <span className="kb-field">
+              <span className="kb-mirror" aria-hidden="true">
+                {text || t("kb.placeholder")}
+              </span>
+              <input
+                ref={inputRef}
+                id={`${id}-email`}
+                name="email"
+                type="email"
+                size={1}
+                inputMode="email"
+                autoComplete="email"
+                spellCheck={false}
+                autoCapitalize="none"
+                enterKeyHint="send"
+                placeholder={t("kb.placeholder")}
+                value={text}
+                onChange={(e) => update(e.target.value.toLowerCase())}
+                onKeyDown={(e) => {
+                  if (e.key.length === 1 || e.key === "Backspace") thock();
+                }}
+                onFocus={() => setTyping(true)}
+                onBlur={() => setTyping(false)}
+                className="kb-input"
+              />
+            </span>
+            {inView && !typing && <span className="caret" aria-hidden="true" />}
+          </span>
+        )}
+        {line && !sent && (
+          <p className="mt-2 text-sm" style={{ color: status === "sending" ? "var(--fg-dim)" : "var(--caret)" }} role={status === "sending" ? undefined : "alert"}>
+            {line}
+          </p>
+        )}
+        <button type="submit" className="sr-only" disabled={status === "sending" || sent}>
+          {t("kb.send")}
+        </button>
+      </form>
+      <div className="mt-8 flex flex-col items-center gap-1.5 md:gap-2 lg:gap-2.5" role="group" aria-label="Keyboard">
         {ROWS.map((row, ri) => (
           <div key={ri} className="flex w-full justify-center gap-1.5 md:gap-2 lg:gap-2.5">
             {row.map((k) => {

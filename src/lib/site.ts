@@ -4,5 +4,5 @@ export const SITE = {
   domain: "tasta.dev",
   email: "hello@tasta.dev",
   description:
-    "Studio digital din Chișinău. Site-uri, automatizări, AI și reclame. O tastă. Atât.",
+    "Studio digital din Chișinău. Site-uri, automatizări, AI și reclame. Construim și lansăm.",
 } as const;

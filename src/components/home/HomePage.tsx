@@ -5,7 +5,6 @@ import { Keyboard } from "@/components/home/Keyboard";
 import { Manifesto } from "@/components/home/Manifesto";
 import { Studio } from "@/components/home/Studio";
 import { Testimonials } from "@/components/home/Testimonials";
-import { ProcessTeaser } from "@/components/home/ProcessTeaser";
 
 export function HomePage() {
   return (
@@ -16,7 +15,6 @@ export function HomePage() {
       <Manifesto />
       <Studio />
       <Testimonials />
-      <ProcessTeaser />
       <Keyboard />
     </>
   );

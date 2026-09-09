@@ -5,5 +5,5 @@ export const contentType = OG_CONTENT_TYPE;
 export const alt = "Services";
 
 export default async function Image() {
-  return ogImage({ title: "Four keys. Press one.", kicker: "Services", legend: "T" });
+  return ogImage({ title: "Four things. Press one.", kicker: "Services", legend: "T" });
 }

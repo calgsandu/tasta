@@ -6,7 +6,6 @@ import { ProjectScreens } from "@/components/projects/ProjectScreens";
 import { ProjectStage } from "@/components/projects/ProjectStage";
 import { PROJECTS, type Project } from "@/lib/projects";
 import { detailPath, localizedPath } from "@/lib/routes";
-import { SERVICES } from "@/lib/services";
 import { STACK } from "@/lib/stack";
 import { thock } from "@/lib/thock";
 
@@ -41,23 +40,7 @@ export function ProjectDetail({ project }: { project: Project }) {
       <section className="page-pad grid gap-12 py-[var(--section-gap)] lg:grid-cols-2 lg:gap-16">
         <div>
           <h2 className="t-display text-[clamp(1.8rem,3.4vw,2.8rem)]">{t("projectsPage.did")}</h2>
-          <div className="mt-4 flex gap-2">
-            {project.services.map((sid) => {
-              const s = SERVICES.find((x) => x.id === sid)!;
-              return (
-                <Link
-                  key={sid}
-                  href={detailPath("services", sid, lang)}
-                  className="key w-12 text-lg lg:w-14 lg:text-xl"
-                  aria-label={t(s.title)}
-                  data-cursor="hover"
-                >
-                  {s.legend}
-                </Link>
-              );
-            })}
-          </div>
-          <ul className="mt-6 max-w-md">
+          <ul className="mt-4 max-w-md">
             {project.bullets.map((b) => (
               <li key={b} className="hairline py-3 text-lg" style={{ color: "var(--fg-dim)" }}>
                 {t(b)}

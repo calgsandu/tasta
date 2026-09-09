@@ -33,10 +33,3 @@ export const FAQ: { q: StringKey; a: StringKey }[] = [
   { q: "servicesPage.faq.3.q", a: "servicesPage.faq.3.a" },
   { q: "servicesPage.faq.4.q", a: "servicesPage.faq.4.a" },
 ];
-
-export const PROCESS: { n: number; title: StringKey; body: StringKey }[] = [
-  { n: 1, title: "process.1.title", body: "process.1.body" },
-  { n: 2, title: "process.2.title", body: "process.2.body" },
-  { n: 3, title: "process.3.title", body: "process.3.body" },
-  { n: 4, title: "process.4.title", body: "process.4.body" },
-];

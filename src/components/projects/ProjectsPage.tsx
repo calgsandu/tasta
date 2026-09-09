@@ -7,7 +7,6 @@ import { useGSAP } from "@gsap/react";
 import { useT } from "@/components/i18n/I18nProvider";
 import { ProjectStage } from "@/components/projects/ProjectStage";
 import { PROJECTS } from "@/lib/projects";
-import { SERVICES } from "@/lib/services";
 import { STACK } from "@/lib/stack";
 import { thock } from "@/lib/thock";
 import { go } from "@/components/experience/PageCurtain";
@@ -93,17 +92,7 @@ export function ProjectsPage() {
               <p className="pj-reveal t-lead mt-4 max-w-md">{t(p.summary)}</p>
 
               <p className="pj-reveal mt-8 font-semibold">{t("projectsPage.did")}</p>
-              <div className="pj-reveal mt-3 flex gap-2">
-                {p.services.map((sid) => {
-                  const s = SERVICES.find((x) => x.id === sid)!;
-                  return (
-                    <span key={sid} className={`pj-key key w-12 text-lg lg:w-14 lg:text-xl ${i % 2 ? "key--paper" : ""}`} title={t(s.title)} aria-label={t(s.title)}>
-                      {s.legend}
-                    </span>
-                  );
-                })}
-              </div>
-              <ul className="pj-reveal mt-5 max-w-md">
+              <ul className="pj-reveal mt-3 max-w-md">
                 {p.bullets.map((b) => (
                   <li key={b} className="hairline py-3 text-lg" style={{ color: "var(--fg-dim)" }}>{t(b)}</li>
                 ))}

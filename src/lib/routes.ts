@@ -35,12 +35,12 @@ export const ROUTE_CATALOG = {
       ro: {
         title: "Servicii: web, automatizări, AI, reclame — Tasta",
         description:
-          "Patru taste: site-uri Next.js, automatizări de procese, integrări AI și campanii Meta/Google Ads pentru companii din Moldova și România.",
+          "Patru lucruri: site-uri Next.js, automatizări de procese, integrări AI și campanii Meta/Google Ads pentru companii din Moldova și România.",
       },
       en: {
         title: "Services: web, automation, AI, ads — Tasta",
         description:
-          "Four keys: Next.js websites, process automation, AI integrations and Meta/Google Ads campaigns for companies in Moldova and Romania.",
+          "Four things: Next.js websites, process automation, AI integrations and Meta/Google Ads campaigns for companies in Moldova and Romania.",
       },
     },
     lastModified: "2026-09-06",
