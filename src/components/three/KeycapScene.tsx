@@ -5,13 +5,29 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SERVICES } from "@/lib/services";
 import { thock } from "@/lib/thock";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const H = 0.9;
 
-function legendTexture(): THREE.CanvasTexture {
+/** The shift glyph is not in the display font, so the ads key is drawn, not typed. */
+function drawShift(ctx: CanvasRenderingContext2D) {
+  ctx.beginPath();
+  ctx.moveTo(512, 250);
+  ctx.lineTo(722, 470);
+  ctx.lineTo(612, 470);
+  ctx.lineTo(612, 640);
+  ctx.lineTo(412, 640);
+  ctx.lineTo(412, 470);
+  ctx.lineTo(302, 470);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillRect(412, 690, 200, 90);
+}
+
+function legendTexture(char: () => string) {
   const c = document.createElement("canvas");
   c.width = c.height = 1024;
   const ctx = c.getContext("2d")!;
@@ -23,10 +39,14 @@ function legendTexture(): THREE.CanvasTexture {
     ctx.roundRect(150, 150, 724, 724, 90);
     ctx.stroke();
     ctx.fillStyle = "#f4f0e7";
-    ctx.font = "800 520px 'Bricolage Grotesque', Arial, sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText("T", 512, 530);
+    const glyph = char();
+    if (glyph === "⇧") drawShift(ctx);
+    else {
+      ctx.font = "800 520px 'Bricolage Grotesque', Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(glyph, 512, 530);
+    }
     tex.needsUpdate = true;
   };
   const tex = new THREE.CanvasTexture(c);
@@ -34,7 +54,7 @@ function legendTexture(): THREE.CanvasTexture {
   tex.anisotropy = 8;
   draw();
   document.fonts?.ready.then(draw);
-  return tex;
+  return { tex, draw };
 }
 
 function keycapGeometry(): THREE.BufferGeometry {
@@ -51,8 +71,16 @@ function keycapGeometry(): THREE.BufferGeometry {
   return geo;
 }
 
-export function KeycapScene({ className }: { className?: string }) {
+export function KeycapScene({ className, legend = "T" }: { className?: string; legend?: string }) {
   const hostRef = useRef<HTMLDivElement>(null);
+  const legendRef = useRef(legend);
+  const redrawRef = useRef<() => void>(() => {});
+
+  // The cap's letter is a prop, but the scene is built once: hand it over through a ref.
+  useEffect(() => {
+    legendRef.current = legend;
+    redrawRef.current();
+  }, [legend]);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -79,7 +107,8 @@ export function KeycapScene({ className }: { className?: string }) {
       new THREE.MeshStandardMaterial({ color: 0x161412, roughness: 0.58, metalness: 0.04 })
     );
     cap.castShadow = true;
-    const legendMap = legendTexture();
+    const { tex: legendMap, draw: drawLegend } = legendTexture(() => legendRef.current);
+    redrawRef.current = drawLegend;
     const legend = new THREE.Mesh(
       new THREE.PlaneGeometry(1.6, 1.6),
       new THREE.MeshBasicMaterial({ map: legendMap, transparent: true, depthWrite: false })
@@ -145,7 +174,7 @@ export function KeycapScene({ className }: { className?: string }) {
       probe.set(0, 0, 0).applyMatrix4(group.matrixWorld).project(camera);
       hitX = r.left + (probe.x * 0.5 + 0.5) * r.width;
       hitY = r.top + (-probe.y * 0.5 + 0.5) * r.height;
-      probe.set(1.15, 0, 0).applyMatrix4(group.matrixWorld).project(camera);
+      probe.set(1.4, 0, 0).applyMatrix4(group.matrixWorld).project(camera);
       hitR = Math.abs(r.left + (probe.x * 0.5 + 0.5) * r.width - hitX);
     };
     const setOver = (on: boolean) => {
@@ -162,8 +191,10 @@ export function KeycapScene({ className }: { className?: string }) {
       tRX = (e.clientY / window.innerHeight - 0.5) * 0.4;
       setOver(hits(e));
     };
-    const doPress = () => {
+    const doPress = (announce = true) => {
       thock();
+      // The hero listens: every press walks the key to the next thing we do.
+      if (announce) window.dispatchEvent(new CustomEvent("tasta:press"));
       // Down hard, back up on a spring: a rubber dome would be linear, this one has a stem.
       gsap.killTweensOf(key);
       gsap.timeline()
@@ -192,7 +223,10 @@ export function KeycapScene({ className }: { className?: string }) {
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement).tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || e.metaKey || e.ctrlKey || e.repeat) return;
-      doPress();
+      // A service hotkey already names the service (Shortcuts fires tasta:key for it), so the cap
+      // presses but stays quiet — otherwise the two would fight over which service is showing.
+      const named = SERVICES.some((s) => (s.hotkey === "Shift" ? e.key === "Shift" : s.hotkey === e.key.toLowerCase()));
+      doPress(!named);
     };
     if (!coarse) window.addEventListener("pointermove", onMove, { passive: true });
     host.addEventListener("pointerdown", onDown);
@@ -224,6 +258,8 @@ export function KeycapScene({ className }: { className?: string }) {
       camera.position.setLength(baseLen * k);
       camera.updateProjectionMatrix();
       // Measure once here too: a press can land before the first frame in a backgrounded tab.
+      // Both matrices by hand — until the first render the camera's inverse is still identity.
+      camera.updateMatrixWorld();
       group.updateMatrixWorld();
       measureHit();
     };
