@@ -236,6 +236,13 @@ export function KeycapScene({ className }: { className?: string }) {
       // the pencil note's anchor with it) as the mouse moves.
       probe.copy(group.position).setX(group.position.x + 1.4).project(camera);
       hitR = Math.abs(r.left + (probe.x * 0.5 + 0.5) * r.width - hitX);
+      // Tell the page where the key is, so the pencil note can point at it. Published from here and
+      // not from the resize alone: the key parallaxes down and across on scroll and bobs when idle,
+      // and an anchor frozen at the last resize leaves the arrow pointing at empty paper. `r` is the
+      // note's containing block too — the canvas host is inset-0 in the section it is measured in.
+      section.style.setProperty("--key-x", `${Math.round(hitX - r.left)}px`);
+      section.style.setProperty("--key-y", `${Math.round(hitY - r.top)}px`);
+      section.style.setProperty("--key-r", `${Math.round(hitR)}px`);
     };
     const setOver = (on: boolean) => {
       if (on === over) return;
@@ -333,11 +340,11 @@ export function KeycapScene({ className }: { className?: string }) {
       camera.updateMatrixWorld();
       group.updateMatrixWorld();
       measureHit();
-      // Tell the page where the key is, so the pencil note can point at it at every width.
-      const sr = section.getBoundingClientRect();
-      section.style.setProperty("--key-x", `${Math.round(hitX - sr.left)}px`);
-      section.style.setProperty("--key-y", `${Math.round(hitY - sr.top)}px`);
-      section.style.setProperty("--key-r", `${Math.round(hitR)}px`);
+      // Paint before the browser does. ResizeObserver runs after this frame's rAF callbacks, so the
+      // tick's render already happened and setSize just cleared the drawing buffer — without this
+      // the key is missing from the very next paint. One blank frame per observed resize is the
+      // flicker you see dragging the window, and on a phone every time the URL bar changes 100dvh.
+      renderer.render(scene, camera);
     };
     resize();
     const ro = new ResizeObserver(resize);
