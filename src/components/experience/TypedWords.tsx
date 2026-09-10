@@ -4,11 +4,8 @@ import { useRef } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 
-/**
- * Types each word char by char, holds, backspaces, loops. One GSAP timeline, no setInterval.
- * Pass `index` to take the wheel: it then types that one word and waits for the next index.
- */
-export function TypedWords({ words, index, className }: { words: string[]; index?: number; className?: string }) {
+/** Types each word char by char, holds, backspaces, loops. One GSAP timeline, no setInterval. */
+export function TypedWords({ words, className }: { words: string[]; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
 
   useGSAP(
@@ -16,21 +13,9 @@ export function TypedWords({ words, index, className }: { words: string[]; index
       const el = ref.current;
       if (!el) return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        el.textContent = words[index ?? 0] ?? "";
+        el.textContent = words[0] ?? "";
         return;
       }
-
-      if (index != null) {
-        const target = Array.from(words[index] ?? "");
-        const current = el.textContent ?? "";
-        const tl = gsap.timeline();
-        for (let i = current.length - 1; i >= 0; i--) {
-          tl.call(() => (el.textContent = current.slice(0, i)), [], "+=0.028");
-        }
-        target.forEach((_, i) => tl.call(() => (el.textContent = target.slice(0, i + 1).join("")), [], `+=${i === 0 ? 0.09 : 0.055}`));
-        return;
-      }
-
       const tl = gsap.timeline({ repeat: -1, delay: 0.9 });
       for (const word of words) {
         const chars = Array.from(word);
@@ -42,8 +27,7 @@ export function TypedWords({ words, index, className }: { words: string[]; index
         tl.to({}, { duration: 0.35 });
       }
     },
-    // revertOnUpdate so the looping timeline is killed the moment a press takes over.
-    { scope: ref, dependencies: [words.join("|"), index], revertOnUpdate: true }
+    { scope: ref, dependencies: [words.join("|")] }
   );
 
   return (

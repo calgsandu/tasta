@@ -9,7 +9,6 @@ import { TypedWords } from "@/components/experience/TypedWords";
 import { MagneticButton } from "@/components/chrome/MagneticButton";
 import { useI18n, useT } from "@/components/i18n/I18nProvider";
 import { localizedPath } from "@/lib/routes";
-import { SERVICES } from "@/lib/services";
 
 const KeycapScene = dynamic(() => import("@/components/three/KeycapScene").then((m) => m.KeycapScene), { ssr: false });
 
@@ -27,26 +26,6 @@ export function Hero() {
   const t = useT();
   const { lang } = useI18n();
   const words = [t("hero.word.1"), t("hero.word.2"), t("hero.word.3"), t("hero.word.4")];
-
-  // Every press of the key walks to the next thing we do: the cap takes that service's letter,
-  // the headline types its word and the line under it says what it is. Before the first press the
-  // words just cycle, so the hero still reads as a sentence to someone who never touches the key.
-  const [picked, setPicked] = useState<number | null>(null);
-  useEffect(() => {
-    const onPress = () => setPicked((p) => (p === null ? 0 : (p + 1) % SERVICES.length));
-    // W/A/I/⇧ name a service outright, so the key should be showing that one when you scroll back.
-    const onNamed = (e: Event) => {
-      const i = SERVICES.findIndex((s) => s.id === (e as CustomEvent<string>).detail);
-      if (i >= 0) setPicked(i);
-    };
-    window.addEventListener("tasta:press", onPress);
-    window.addEventListener("tasta:key", onNamed);
-    return () => {
-      window.removeEventListener("tasta:press", onPress);
-      window.removeEventListener("tasta:key", onNamed);
-    };
-  }, []);
-  const service = picked === null ? null : SERVICES[picked]!;
 
   useGSAP(
     () => {
@@ -77,10 +56,7 @@ export function Hero() {
   return (
     <section ref={rootRef} className="relative min-h-[100dvh] overflow-hidden">
       {/* Same scene at every width: on a phone it sits above the copy, on a desktop beside it. */}
-      <KeycapScene
-        legend={service?.legend ?? "T"}
-        className={wide ? "absolute inset-y-0 right-0 h-full w-[56%]" : "absolute inset-x-0 top-[6vh] h-[44vh]"}
-      />
+      <KeycapScene className={wide ? "absolute inset-y-0 right-0 h-full w-[56%]" : "absolute inset-x-0 top-[6vh] h-[44vh]"} />
       {/* A note in pencil, pointing at the key, because nothing else says the key is a control. */}
       <div
         className="hero-hint pointer-events-none absolute left-[var(--gutter)] top-[7vh] z-10 flex items-start gap-1 lg:left-[46%] lg:top-[15vh]"
@@ -100,9 +76,9 @@ export function Hero() {
       <div className="page-pad relative z-10 flex min-h-[100dvh] flex-col justify-end pb-14 pt-[56vh] lg:justify-center lg:pb-0 lg:pt-24">
         <h1 className="hero-title t-display max-w-[9ch] text-[clamp(3.4rem,10.5vw,9.5rem)] lg:max-w-[7ch]">
           {t("hero.prefix")} <br />
-          <TypedWords words={words} index={picked ?? undefined} className="text-[var(--caret)]" />
+          <TypedWords words={words} className="text-[var(--caret)]" />
         </h1>
-        <p className="hero-sub t-lead mt-6 max-w-md">{service ? t(service.line) : t("hero.sub")}</p>
+        <p className="hero-sub t-lead mt-6 max-w-md">{t("hero.sub")}</p>
         <div className="mt-8 flex flex-wrap items-center gap-5">
           <MagneticButton href={localizedPath("contact", lang)} className="hero-cta btn-key btn-key--enter">
             {t("hero.cta")} <span aria-hidden="true">↵</span>
