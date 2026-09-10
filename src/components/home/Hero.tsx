@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { TransitionLink as Link } from "@/components/experience/TransitionLink";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -14,18 +14,16 @@ const KeycapScene = dynamic(() => import("@/components/three/KeycapScene").then(
 
 export function Hero() {
   const rootRef = useRef<HTMLElement>(null);
-  const [wide, setWide] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
-    const apply = () => setWide(mq.matches);
-    apply();
-    mq.addEventListener("change", apply);
-    return () => mq.removeEventListener("change", apply);
-  }, []);
   const t = useT();
   const { lang } = useI18n();
   const words = [t("hero.word.1"), t("hero.word.2"), t("hero.word.3"), t("hero.word.4")];
+
+  // The note did its job the moment the key is pressed.
+  useEffect(() => {
+    const done = () => gsap.to(".hero-hint", { opacity: 0, duration: 0.5, overwrite: true });
+    window.addEventListener("tasta:press", done, { once: true });
+    return () => window.removeEventListener("tasta:press", done);
+  }, []);
 
   useGSAP(
     () => {
@@ -55,22 +53,34 @@ export function Hero() {
 
   return (
     <section ref={rootRef} className="relative min-h-[100dvh] overflow-hidden">
-      {/* Same scene at every width: on a phone it sits above the copy, on a desktop beside it. */}
-      <KeycapScene className={wide ? "absolute inset-y-0 right-0 h-full w-[56%]" : "absolute inset-x-0 top-[6vh] h-[44vh]"} />
-      {/* A note in pencil, pointing at the key, because nothing else says the key is a control. */}
+      {/* Full-bleed at every width so a burst is never clipped by the canvas box; the scene puts
+          the key where the old column held it (right on a desktop, above the copy on a phone). */}
+      <KeycapScene className="pointer-events-none absolute inset-0" />
+      {/* A note in pencil, pointing at the key, because nothing else says the key is a control.
+          KeycapScene publishes the key's projected centre/radius as --key-x/y/r on the section.
+          What gets anchored is the ARROW'S TIP, not the note: the svg's viewBox is trimmed to end at
+          the tip and the svg is the last, tallest child, so the block's bottom-right corner IS the
+          tip. Anchor the block itself and the tip drifts off by half the width of the words. */}
       <div
-        className="hero-hint pointer-events-none absolute left-[var(--gutter)] top-[7vh] z-10 flex items-start gap-1 lg:left-[46%] lg:top-[15vh]"
-        style={{ color: "var(--fg-dim)" }}
+        className="hero-hint pointer-events-none absolute z-10 flex items-start gap-0.5"
+        style={{
+          color: "var(--fg-dim)",
+          left: "calc(var(--key-x, 50%) - var(--key-r, 0px) * 0.40)",
+          top: "calc(var(--key-y, 30vh) - var(--key-r, 0px) * 0.66)",
+          transform: "translate(-100%, -100%)",
+        }}
       >
-        <span className="font-hand -rotate-3 text-[clamp(1.15rem,3vw,1.7rem)] leading-none">{t("hero.hint")}</span>
+        <span className="font-hand -rotate-3 whitespace-nowrap text-[clamp(1rem,2.4vw,1.35rem)] leading-none">{t("hero.hint")}</span>
         <svg
-          className="hero-arrow mt-1 h-[clamp(3.6rem,15vw,7rem)] w-auto"
-          viewBox="0 0 84 66"
+          className="hero-arrow mt-1 h-[clamp(2.4rem,8vw,4.4rem)] w-auto"
+          viewBox="0 0 46.2 55.3"
           fill="none"
           aria-hidden="true"
         >
-          <path className="hero-arrow-line" d="M3 3.5C6.5 20 13 36 28 46.5C39 54 50 57 63 57.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-          <path className="hero-arrow-head" d="M63 57.5L47.5 53M63 57.5L55 43.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+          {/* Both barbs sit 26° either side of the curve's end tangent (25.6°), so the head reads
+              as an arrowhead and not as two loose pencil strokes. */}
+          <path className="hero-arrow-line" d="M4 4C9 24 22 43 45 54" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+          <path className="hero-arrow-head" d="M45 54L32.5 54.1M45 54L37.2 44.2" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
         </svg>
       </div>
       <div className="page-pad relative z-10 flex min-h-[100dvh] flex-col justify-end pb-14 pt-[56vh] lg:justify-center lg:pb-0 lg:pt-24">

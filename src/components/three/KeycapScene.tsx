@@ -69,7 +69,9 @@ export function KeycapScene({ className }: { className?: string }) {
     host.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 50);
+    // near/far kept tight around the rig: at 0.1/50 the depth buffer had so little precision
+    // left at the cap that the legend decal could not be held clear of the top face under it.
+    const camera = new THREE.PerspectiveCamera(28, 1, 1, 60);
     camera.position.set(-1.4, 4.4, 7.6);
     camera.lookAt(0, 0, 0);
 
@@ -80,9 +82,18 @@ export function KeycapScene({ className }: { className?: string }) {
     );
     cap.castShadow = true;
     const legendMap = legendTexture();
+    // A decal on the flat top: polygonOffset, not a gap. The camera sits far enough back that a gap
+    // small enough to be invisible is also smaller than the depth buffer can resolve.
     const legend = new THREE.Mesh(
       new THREE.PlaneGeometry(1.6, 1.6),
-      new THREE.MeshBasicMaterial({ map: legendMap, transparent: true, depthWrite: false })
+      new THREE.MeshBasicMaterial({
+        map: legendMap,
+        transparent: true,
+        depthWrite: false,
+        polygonOffset: true,
+        polygonOffsetFactor: -4,
+        polygonOffsetUnits: -4,
+      })
     );
     legend.rotation.x = -Math.PI / 2;
     legend.position.y = H / 2 + 0.003;
@@ -94,10 +105,13 @@ export function KeycapScene({ className }: { className?: string }) {
       color: 0x1f3bff,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -6,
+      polygonOffsetUnits: -6,
     });
     const flash = new THREE.Mesh(legend.geometry, flashMat);
     flash.rotation.x = -Math.PI / 2;
-    flash.position.y = H / 2 + 0.005;
+    flash.position.y = H / 2 + 0.003;
     group.add(cap, legend, flash);
     scene.add(group);
 
@@ -118,6 +132,78 @@ export function KeycapScene({ className }: { className?: string }) {
     floor.position.y = -H / 2;
     floor.receiveShadow = true;
     scene.add(floor);
+
+
+    // The press throws a handful of small keys out from under the cap. They tumble, land on the
+    // paper, settle, then sink back into it. One instanced draw, plain arrays for the physics.
+    const MINI = 40, MINI_S = 0.17, MINI_HALF = (H * MINI_S) / 2, FLOOR_Y = -H / 2;
+    const minis = new THREE.InstancedMesh(cap.geometry, cap.material, MINI);
+    minis.castShadow = true;
+    minis.frustumCulled = false;
+    const blueMinis = new THREE.InstancedMesh(
+      cap.geometry,
+      new THREE.MeshStandardMaterial({ color: 0x1f3bff, roughness: 0.5, metalness: 0.04 }),
+      MINI
+    );
+    blueMinis.castShadow = true;
+    blueMinis.frustumCulled = false;
+    scene.add(minis, blueMinis);
+    type Mini = { on: boolean; blue: boolean; p: THREE.Vector3; v: THREE.Vector3; r: THREE.Euler; w: THREE.Vector3; t: number; s: number };
+    const pool: Mini[] = Array.from({ length: MINI }, () => ({
+      on: false, blue: false, p: new THREE.Vector3(), v: new THREE.Vector3(), r: new THREE.Euler(), w: new THREE.Vector3(), t: 0, s: 0,
+    }));
+    const dummy = new THREE.Object3D();
+    const zero = new THREE.Matrix4().makeScale(0, 0, 0);
+    let poolAt = 0;
+    const burst = (n: number) => {
+      for (let i = 0; i < n; i++) {
+        const m = pool[poolAt++ % MINI]!;
+        const a = Math.random() * Math.PI * 2;
+        const sp = 1.1 + Math.random() * 1.9;
+        m.on = true;
+        m.blue = Math.random() < 0.18;
+        // From under the cap's edge, not through its middle.
+        const d = 0.95 + Math.random() * 0.25;
+        m.p.set(group.position.x + Math.cos(a) * d, FLOOR_Y + MINI_HALF, Math.sin(a) * d);
+        m.v.set(Math.cos(a) * sp, 3.2 + Math.random() * 3.4, Math.sin(a) * sp);
+        m.r.set(Math.random() * 6, Math.random() * 6, Math.random() * 6);
+        m.w.set((Math.random() - 0.5) * 18, (Math.random() - 0.5) * 18, (Math.random() - 0.5) * 18);
+        m.t = 0;
+        m.s = 1;
+      }
+    };
+    const stepMinis = (dt: number) => {
+      let iInk = 0, iBlue = 0;
+      for (const m of pool) {
+        if (!m.on) continue;
+        m.t += dt;
+        m.v.y -= 15 * dt;
+        m.p.addScaledVector(m.v, dt);
+        m.r.x += m.w.x * dt; m.r.y += m.w.y * dt; m.r.z += m.w.z * dt;
+        if (m.p.y < FLOOR_Y + MINI_HALF) {
+          m.p.y = FLOOR_Y + MINI_HALF;
+          if (m.v.y < -0.6) { m.v.y *= -0.42; m.v.x *= 0.7; m.v.z *= 0.7; m.w.multiplyScalar(0.55); }
+          else { m.v.set(0, 0, 0); m.w.set(0, 0, 0); m.r.x = Math.round(m.r.x / (Math.PI / 2)) * (Math.PI / 2); m.r.z = Math.round(m.r.z / (Math.PI / 2)) * (Math.PI / 2); }
+        }
+        // After a moment on the paper they sink back into it.
+        if (m.t > 1.7) m.s = Math.max(0, 1 - (m.t - 1.7) / 0.45);
+        if (m.s === 0) { m.on = false; continue; }
+        dummy.position.copy(m.p);
+        dummy.position.y -= (1 - m.s) * MINI_HALF * 2;
+        dummy.rotation.copy(m.r);
+        dummy.scale.setScalar(MINI_S * m.s);
+        dummy.updateMatrix();
+        (m.blue ? blueMinis : minis).setMatrixAt(m.blue ? iBlue++ : iInk++, dummy.matrix);
+      }
+      for (let i = iInk; i < MINI; i++) minis.setMatrixAt(i, zero);
+      for (let i = iBlue; i < MINI; i++) blueMinis.setMatrixAt(i, zero);
+      minis.instanceMatrix.needsUpdate = true;
+      blueMinis.instanceMatrix.needsUpdate = true;
+    };
+    stepMinis(0);
+    // The camera takes the hit too: a small dip that springs back, like a desk under a fist.
+    const cam = { kick: 0 };
+    const camBase = camera.position.clone();
 
     scene.add(new THREE.HemisphereLight(0xfff6e6, 0xd8d0c2, 1.15));
     const sun = new THREE.DirectionalLight(0xffffff, 2.4);
@@ -142,17 +228,20 @@ export function KeycapScene({ className }: { className?: string }) {
     let hitX = 0, hitY = 0, hitR = 0, over = false;
     const measureHit = () => {
       const r = host.getBoundingClientRect();
-      probe.set(0, 0, 0).applyMatrix4(group.matrixWorld).project(camera);
+      probe.copy(group.position).project(camera);
       hitX = r.left + (probe.x * 0.5 + 0.5) * r.width;
       hitY = r.top + (-probe.y * 0.5 + 0.5) * r.height;
-      probe.set(1.15, 0, 0).applyMatrix4(group.matrixWorld).project(camera);
+      // A little wider than the cap, and offset in world space rather than through the group's
+      // matrix: the cap tilts toward the pointer, and a rotated probe would shrink the disc (and
+      // the pencil note's anchor with it) as the mouse moves.
+      probe.copy(group.position).setX(group.position.x + 1.4).project(camera);
       hitR = Math.abs(r.left + (probe.x * 0.5 + 0.5) * r.width - hitX);
     };
     const setOver = (on: boolean) => {
       if (on === over) return;
       over = on;
       // The custom cursor already answers hover; a native pointer on top of it would be two cursors.
-      if (!document.documentElement.classList.contains("has-cursor")) host.style.cursor = on ? "pointer" : "";
+      if (!document.documentElement.classList.contains("has-cursor")) document.body.style.cursor = on ? "pointer" : "";
       document.querySelector(".cursor-key")?.classList.toggle("is-hover", on);
     };
     const hits = (e: PointerEvent) => Math.hypot(e.clientX - hitX, e.clientY - hitY) < hitR;
@@ -164,6 +253,14 @@ export function KeycapScene({ className }: { className?: string }) {
     };
     const doPress = () => {
       thock();
+      window.dispatchEvent(new CustomEvent("tasta:press"));
+      if (!reduce) {
+        burst(14 + Math.floor(Math.random() * 8));
+        gsap.killTweensOf(cam);
+        gsap.timeline()
+          .to(cam, { kick: 1, duration: 0.06, ease: "power2.in" })
+          .to(cam, { kick: 0, duration: 1.1, ease: "elastic.out(1, 0.35)" });
+      }
       // Down hard, back up on a spring: a rubber dome would be linear, this one has a stem.
       gsap.killTweensOf(key);
       gsap.timeline()
@@ -195,7 +292,7 @@ export function KeycapScene({ className }: { className?: string }) {
       doPress();
     };
     if (!coarse) window.addEventListener("pointermove", onMove, { passive: true });
-    host.addEventListener("pointerdown", onDown);
+    window.addEventListener("pointerdown", onDown);
     window.addEventListener("keydown", onKey);
 
     const section = host.closest("section") ?? host;
@@ -215,24 +312,43 @@ export function KeycapScene({ className }: { className?: string }) {
     const baseLen = camera.position.length();
     const resize = () => {
       const w = host.clientWidth, h = host.clientHeight;
+      if (!w || !h) return; // a hidden pane measures 0×0 and would publish NaN
       renderer.setSize(w, h);
       camera.aspect = w / h;
-      // Narrow hosts (tablet, half windows) would fill the frame with the key; back off. A phone,
-      // where the host is the full width of the screen, only needs a little.
-      const full = w >= window.innerWidth * 0.9;
-      const k = full ? 1.15 : camera.aspect < 1.15 ? 1.45 : camera.aspect < 1.6 ? 1.2 : 1;
+      // The canvas is full-bleed so a burst has the whole hero to fly through instead of being cut
+      // off at a column's edge. The key is put where that column used to hold it — 72% across on a
+      // desktop, 28% down on a phone — by sliding the frustum, not by moving anything in the scene.
+      const wide = w >= 1024;
+      camera.setViewOffset(w, h, w / 2 - (wide ? w * 0.72 : w * 0.5), h / 2 - (wide ? h * 0.5 : h * 0.28), w, h);
+      // Distance still follows the old layout box (56% column / 44vh band) so the cap keeps its
+      // size, rescaled because pixel size goes with the canvas height and the canvas grew.
+      const boxW = wide ? w * 0.56 : w, boxH = wide ? h : h * 0.44;
+      const box = boxW / boxH;
+      const k = (boxW >= window.innerWidth * 0.9 ? 1.15 : box < 1.15 ? 1.45 : box < 1.6 ? 1.2 : 1) * (h / boxH);
       camera.position.setLength(baseLen * k);
+      camBase.copy(camera.position);
       camera.updateProjectionMatrix();
       // Measure once here too: a press can land before the first frame in a backgrounded tab.
+      // Both matrices by hand — until the first render the camera's inverse is still identity.
+      camera.updateMatrixWorld();
       group.updateMatrixWorld();
       measureHit();
+      // Tell the page where the key is, so the pencil note can point at it at every width.
+      const sr = section.getBoundingClientRect();
+      section.style.setProperty("--key-x", `${Math.round(hitX - sr.left)}px`);
+      section.style.setProperty("--key-y", `${Math.round(hitY - sr.top)}px`);
+      section.style.setProperty("--key-r", `${Math.round(hitR)}px`);
     };
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(host);
 
-    const tick = (time: number) => {
+    const tick = (time: number, delta: number) => {
       if (!visible) return;
+      stepMinis(Math.min(delta, 50) / 1000);
+      camera.position.copy(camBase);
+      camera.position.y -= cam.kick * 0.22;
+      camera.lookAt(0, -cam.kick * 0.1, 0);
       const idle = reduce ? 0 : Math.sin(time * 1.1) * 0.035;
       group.rotation.x += (tRX - group.rotation.x) * 0.07;
       group.rotation.y += (tRY + (reduce ? 0 : Math.sin(time * 0.5) * 0.08) - group.rotation.y) * 0.07;
@@ -250,9 +366,13 @@ export function KeycapScene({ className }: { className?: string }) {
       ro.disconnect();
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("keydown", onKey);
-      host.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointerdown", onDown);
       gsap.killTweensOf(key);
+      gsap.killTweensOf(cam);
       setOver(false);
+      minis.dispose();
+      blueMinis.dispose();
+      (blueMinis.material as THREE.Material).dispose();
       renderer.dispose();
       cap.geometry.dispose();
       (cap.material as THREE.Material).dispose();
