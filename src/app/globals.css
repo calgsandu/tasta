@@ -300,6 +300,9 @@ button.key:active {
 
 /* ————— Cursor (keycap) ————— */
 .cursor-key {
+  /* Only shown once the script has decided to drive it; otherwise it sits at 0,0 for every
+     coarse-pointer and reduced-motion visitor as a blend-mode square. */
+  display: none;
   position: fixed;
   top: 0;
   left: 0;
@@ -314,6 +317,9 @@ button.key:active {
     width 0.25s var(--ease-out-expo),
     height 0.25s var(--ease-out-expo),
     border-radius 0.25s;
+}
+.has-cursor .cursor-key {
+  display: block;
 }
 .cursor-key.is-hover {
   width: 40px;
