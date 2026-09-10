@@ -3,8 +3,11 @@ import { thock } from "@/lib/thock";
 
 type Els = { key: HTMLElement; legend: HTMLElement; out: HTMLElement };
 
-/** Appends "the key hits Enter and lights up" to a GSAP timeline. */
-export function pressEnter(tl: gsap.core.Timeline, { key, legend }: Pick<Els, "key" | "legend">) {
+/**
+ * Appends "the key hits Enter and lights up" to a GSAP timeline. `lead` is the beat before the
+ * press, so a hurried word gets a hurried Enter instead of a full stop it has not earned.
+ */
+export function pressEnter(tl: gsap.core.Timeline, { key, legend }: Pick<Els, "key" | "legend">, lead = 0.18) {
   tl.call(
     () => {
       legend.textContent = "↵";
@@ -12,9 +15,9 @@ export function pressEnter(tl: gsap.core.Timeline, { key, legend }: Pick<Els, "k
       thock();
     },
     [],
-    "+=0.18"
+    `+=${lead}`
   );
-  tl.call(() => key.classList.remove("is-pressed"), [], "+=0.12");
+  tl.call(() => key.classList.remove("is-pressed"), [], `+=${Math.min(0.12, lead * 0.66)}`);
   return tl;
 }
 
@@ -42,6 +45,6 @@ export function typeWord(tl: gsap.core.Timeline, { key, legend, out }: Els, word
     );
     tl.call(() => key.classList.remove("is-pressed"), [], `+=${hold}`);
   });
-  if (enter) pressEnter(tl, { key, legend });
+  if (enter) pressEnter(tl, { key, legend }, Math.max(0.09, speed * 2.4));
   return tl;
 }

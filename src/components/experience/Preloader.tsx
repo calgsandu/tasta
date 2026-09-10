@@ -94,10 +94,10 @@ export function Preloader() {
       tick.pause();
       dots.forEach((dot) => dot.classList.remove("is-pressed"));
       const exit = gsap.timeline({ onComplete: done });
-      exit.to(dotRow, { opacity: 0, duration: 0.2, ease: "power2.in" }, 0);
-      pressEnter(exit, { key, legend });
-      exit.to(row, { opacity: 0, y: -10, duration: 0.3, ease: "power2.in" }, ">");
-      exit.to(root, { yPercent: -100, duration: 0.75, ease: "expo.inOut" }, "<+=0.15");
+      exit.to(dotRow, { opacity: 0, duration: 0.16, ease: "power2.in" }, 0);
+      pressEnter(exit, { key, legend }, 0.1);
+      exit.to(row, { opacity: 0, y: -10, duration: 0.24, ease: "power2.in" }, ">");
+      exit.to(root, { yPercent: -100, duration: 0.6, ease: "expo.inOut" }, "<+=0.12");
     };
 
     const intro = gsap.timeline({
@@ -110,8 +110,9 @@ export function Preloader() {
         tick.play();
       },
     });
-    intro.fromTo(row, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" });
-    typeWord(intro, { key, legend, out }, word, 0.075, false);
+    intro.fromTo(row, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" });
+    // Same quick hand as the page curtain: this is a wait, and nobody enjoys watching one.
+    typeWord(intro, { key, legend, out }, word, 0.04, false);
 
     // Under the grace window the page was never really waiting: drop the curtain, skip the show.
     // A switch the reader just asked for skips the grace — a whole document really did reload.
