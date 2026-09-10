@@ -3,8 +3,26 @@ import { thock } from "@/lib/thock";
 
 type Els = { key: HTMLElement; legend: HTMLElement; out: HTMLElement };
 
-/** Appends "a small key types `word`, then hits Enter" to a GSAP timeline. */
-export function typeWord(tl: gsap.core.Timeline, { key, legend, out }: Els, word: string, speed = 0.075) {
+/** Appends "the key hits Enter and lights up" to a GSAP timeline. */
+export function pressEnter(tl: gsap.core.Timeline, { key, legend }: Pick<Els, "key" | "legend">) {
+  tl.call(
+    () => {
+      legend.textContent = "↵";
+      key.classList.add("is-pressed", "key--caret");
+      thock();
+    },
+    [],
+    "+=0.18"
+  );
+  tl.call(() => key.classList.remove("is-pressed"), [], "+=0.12");
+  return tl;
+}
+
+/**
+ * Appends "a small key types `word`" to a GSAP timeline, followed by Enter unless the caller
+ * wants to hold it back — a preloader still waiting on the network has not finished anything yet.
+ */
+export function typeWord(tl: gsap.core.Timeline, { key, legend, out }: Els, word: string, speed = 0.075, enter = true) {
   const chars = Array.from(word);
   out.textContent = "";
   key.classList.remove("key--caret");
@@ -21,15 +39,6 @@ export function typeWord(tl: gsap.core.Timeline, { key, legend, out }: Els, word
     );
     tl.call(() => key.classList.remove("is-pressed"), [], "+=0.055");
   });
-  tl.call(
-    () => {
-      legend.textContent = "↵";
-      key.classList.add("is-pressed", "key--caret");
-      thock();
-    },
-    [],
-    "+=0.18"
-  );
-  tl.call(() => key.classList.remove("is-pressed"), [], "+=0.12");
+  if (enter) pressEnter(tl, { key, legend });
   return tl;
 }
