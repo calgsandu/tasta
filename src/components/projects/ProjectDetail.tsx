@@ -25,7 +25,8 @@ export function ProjectDetail({ project }: { project: Project }) {
         <p className="t-lead mt-5 max-w-xl">{t(project.summary)}</p>
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <a href={project.url} target="_blank" rel="noopener" onClick={() => thock()} className="btn-key" data-cursor="hover">
-            {t("projectsPage.open")} <span aria-hidden="true">↗</span>
+            {/* \uFE0E, or iOS draws U+2197 as a colour emoji — see Work.tsx. */}
+            {t("projectsPage.open")} <span aria-hidden="true">{"↗\uFE0E"}</span>
           </a>
           <Link href={localizedPath("projects", lang)} className="btn-text" data-cursor="hover">
             {t("projPage.all")}

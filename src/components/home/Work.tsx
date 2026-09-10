@@ -75,8 +75,10 @@ export function Work() {
                     <p className="mt-2 max-w-md" style={{ color: "var(--fg-dim)" }}>{t(p.blurb)}</p>
                   </Link>
                   {p.url && (
-                    <a href={p.url} target="_blank" rel="noopener" onClick={() => thock()} className="key key--paper w-12 shrink-0 text-lg" aria-label={`${p.name} ↗`}>
-                      ↗
+                    <a href={p.url} target="_blank" rel="noopener" onClick={() => thock()} className="key key--paper w-12 shrink-0 text-lg" aria-label={`${t("projectsPage.open")} ${p.name}`}>
+                      {/* \uFE0E asks for text presentation: U+2197 is an emoji codepoint, and iOS serves it
+                          from Apple Color Emoji the moment the display font has no glyph for it. */}
+                      {"↗\uFE0E"}
                     </a>
                   )}
                 </div>

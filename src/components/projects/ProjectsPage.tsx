@@ -117,7 +117,8 @@ export function ProjectsPage() {
                     {t("keys.more")} <span aria-hidden="true">→</span>
                   </TransitionLink>
                   <a href={p.url} target="_blank" rel="noopener" onClick={() => thock()} className="btn-text" data-cursor="hover">
-                    {t("projectsPage.open")} ↗
+                    {/* \uFE0E, or iOS draws U+2197 as a colour emoji — see Work.tsx. */}
+                    {t("projectsPage.open")} {"↗\uFE0E"}
                   </a>
                 </div>
               </div>
