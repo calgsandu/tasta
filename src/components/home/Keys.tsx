@@ -117,7 +117,7 @@ export function Keys() {
               </Link>
             </div>
             <div className="relative aspect-[3/2] w-[clamp(220px,30vw,440px)] overflow-hidden rounded-2xl">
-              <Image src={svc.img} alt="" fill sizes="30vw" className="object-cover" />
+              <Image src={svc.img} alt="" fill sizes="30vw" placeholder="blur" className="object-cover" />
             </div>
           </div>
         </div>

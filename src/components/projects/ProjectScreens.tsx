@@ -38,7 +38,7 @@ export function ProjectScreens({ project }: { project: Project }) {
 
       <ul className="mt-10 grid gap-10 md:grid-cols-2 md:gap-x-8 lg:gap-x-12">
         {screens.map((s, i) => (
-          <li key={s.src} className={`ps-item ${i % 3 === 0 ? "md:col-span-2" : ""}`}>
+          <li key={s.caption} className={`ps-item ${i % 3 === 0 ? "md:col-span-2" : ""}`}>
             <div className="mock-screen">
               <div className="mock-bar">
                 <span /><span /><span />
@@ -50,6 +50,7 @@ export function ProjectScreens({ project }: { project: Project }) {
                   alt={t(s.caption)}
                   fill
                   sizes={i % 3 === 0 ? "(min-width:1280px) 1100px, 100vw" : "(min-width:768px) 46vw, 100vw"}
+                  placeholder="blur"
                   className="object-cover object-top"
                 />
               </div>

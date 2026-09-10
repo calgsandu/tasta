@@ -23,7 +23,7 @@ export function ServiceDetail({ id }: { id: ServiceId }) {
           </Link>
         </div>
         <div className="relative aspect-[3/2] overflow-hidden rounded-2xl">
-          <Image src={service.img} alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" priority />
+          <Image src={service.img} alt="" fill sizes="(min-width:1024px) 50vw, 100vw" placeholder="blur" className="object-cover" priority />
         </div>
       </section>
 

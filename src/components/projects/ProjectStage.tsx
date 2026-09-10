@@ -22,7 +22,7 @@ export function ProjectStage({ p, sizes = "(min-width:1280px) 760px, (min-width:
             <span className="mock-url">{p.url?.replace("https://", "").replace(/\/.*$/, "")}</span>
           </div>
           <div className="relative aspect-[1440/900] overflow-hidden">
-            <Image src={p.desktop} alt={p.name} fill sizes={sizes} className="object-cover object-top" />
+            <Image src={p.desktop} alt={p.name} fill sizes={sizes} placeholder="blur" className="object-cover object-top" />
           </div>
         </div>
         <div className="mock-base" />
@@ -31,7 +31,7 @@ export function ProjectStage({ p, sizes = "(min-width:1280px) 760px, (min-width:
         <div className="mock-phone-body">
           <span className="mock-hole" />
           <div className="mock-phone-screen relative aspect-[390/844] overflow-hidden">
-            <Image src={p.mobile} alt="" fill sizes="(min-width:1024px) 190px, 24vw" className="object-cover object-top" />
+            <Image src={p.mobile} alt="" fill sizes="(min-width:1024px) 190px, 24vw" placeholder="blur" className="object-cover object-top" />
           </div>
         </div>
       </div>

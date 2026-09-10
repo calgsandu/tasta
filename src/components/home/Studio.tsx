@@ -2,6 +2,8 @@
 
 import { useRef } from "react";
 import Image from "next/image";
+
+import studio from "../../../public/img/studio.jpg";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -46,10 +48,10 @@ export function Studio() {
           muted
           loop
           playsInline
-          poster="/img/studio.jpg"
+          poster={studio.src}
           src="/video/studio.mp4"
         />
-        <Image src="/img/studio.jpg" alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="-z-10 object-cover" />
+        <Image src={studio} alt="" fill sizes="(min-width:1024px) 50vw, 100vw" placeholder="blur" className="-z-10 object-cover" />
       </div>
       <div>
         <h2 className="t-display text-[clamp(2.4rem,5vw,4.6rem)]">{t("studio.title")}</h2>

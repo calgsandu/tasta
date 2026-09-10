@@ -2,6 +2,8 @@
 
 import { useRef } from "react";
 import Image from "next/image";
+
+import skyline from "../../../public/img/skyline.jpg";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -76,7 +78,7 @@ export function ServicesPage() {
       </section>
       <div className="page-pad">
         <div className="relative aspect-[16/9] overflow-hidden rounded-2xl lg:aspect-[21/9]">
-          <Image src="/img/skyline.jpg" alt="" fill sizes="100vw" className="object-cover" priority />
+          <Image src={skyline} alt="" fill sizes="100vw" placeholder="blur" className="object-cover" priority />
         </div>
       </div>
 
@@ -101,9 +103,9 @@ export function ServicesPage() {
           </div>
           <div className={`relative aspect-[3/2] overflow-hidden rounded-2xl ${i % 2 ? "lg:order-1" : ""}`}>
             {s.id === "auto" || s.id === "ai" ? (
-              <video className="svc-img absolute inset-0 h-full w-full scale-[1.12] object-cover" autoPlay muted loop playsInline poster={s.img} src={`/video/${s.id}.mp4`} />
+              <video className="svc-img absolute inset-0 h-full w-full scale-[1.12] object-cover" autoPlay muted loop playsInline poster={s.img.src} src={`/video/${s.id}.mp4`} />
             ) : (
-              <Image src={s.img} alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="svc-img scale-[1.12] object-cover" />
+              <Image src={s.img} alt="" fill sizes="(min-width:1024px) 50vw, 100vw" placeholder="blur" className="svc-img scale-[1.12] object-cover" />
             )}
           </div>
         </section>
