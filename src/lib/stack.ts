@@ -1,4 +1,4 @@
-import { siCloudflare, siCloudinary, siCoolify, siDiscord, siFaceit, siNeon, siNextdotjs, siPostgresql, siResend, siVercel } from "simple-icons";
+import { siApplepay, siCloudflare, siCloudinary, siCoolify, siDiscord, siFaceit, siNeon, siNextdotjs, siPostgresql, siResend, siVercel } from "simple-icons";
 
 export const STACK = {
   nextjs: { name: "Next.js", path: siNextdotjs.path },
@@ -11,7 +11,7 @@ export const STACK = {
   faceit: { name: "FACEIT", path: siFaceit.path },
   coolify: { name: "Coolify", path: siCoolify.path },
   resend: { name: "Resend", path: siResend.path },
-  maib: { name: "maib", path: null },
+  applepay: { name: "Apple Pay", path: siApplepay.path },
 } as const;
 
 export type StackId = keyof typeof STACK;

@@ -55,13 +55,9 @@ export function ProjectDetail({ project }: { project: Project }) {
               const s = STACK[id];
               return (
                 <li key={id} className="btn-key btn-key--paper gap-2 px-3.5 py-2.5 text-[15px]" style={{ "--key-travel": "3px" } as React.CSSProperties}>
-                  {s.path ? (
-                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-                      <path d={s.path} fill="currentColor" />
-                    </svg>
-                  ) : (
-                    <span className="inline-block h-4 w-4 rounded-sm" style={{ background: "currentColor" }} aria-hidden="true" />
-                  )}
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path d={s.path} fill="currentColor" />
+                  </svg>
                   {s.name}
                 </li>
               );
