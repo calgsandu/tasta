@@ -24,6 +24,9 @@ export function pressEnter(tl: gsap.core.Timeline, { key, legend }: Pick<Els, "k
  */
 export function typeWord(tl: gsap.core.Timeline, { key, legend, out }: Els, word: string, speed = 0.075, enter = true) {
   const chars = Array.from(word);
+  // How long the cap stays down. Tied to the gap between letters, so a fast word does not spend
+  // longer pressed than it does travelling.
+  const hold = Math.min(0.055, speed);
   out.textContent = "";
   key.classList.remove("key--caret");
   chars.forEach((ch, i) => {
@@ -37,7 +40,7 @@ export function typeWord(tl: gsap.core.Timeline, { key, legend, out }: Els, word
       [],
       i === 0 ? "+=0.05" : `+=${speed}`
     );
-    tl.call(() => key.classList.remove("is-pressed"), [], "+=0.055");
+    tl.call(() => key.classList.remove("is-pressed"), [], `+=${hold}`);
   });
   if (enter) pressEnter(tl, { key, legend });
   return tl;

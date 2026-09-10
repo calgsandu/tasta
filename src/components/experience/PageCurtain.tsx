@@ -42,6 +42,8 @@ export function PageCurtain() {
   const pendingHash = useRef<string | null>(null);
   const typing = useRef<gsap.core.Timeline | null>(null);
   const routeReady = useRef(false);
+  // Tracked by hand: a timeline still sitting at time 0 does not report itself as active.
+  const typed = useRef(true);
 
   const reveal = () => {
     const el = ref.current;
@@ -50,6 +52,7 @@ export function PageCurtain() {
     pendingHash.current = null;
     pending.current = null;
     routeReady.current = false;
+    typed.current = true;
     const row = el.querySelector<HTMLElement>(".pc-row")!;
     gsap
       .timeline()
@@ -60,12 +63,14 @@ export function PageCurtain() {
       });
   };
 
-  // Route changed: reveal once the word is typed (or right away if typing already finished).
+  // Route changed. The page is here, so stop performing: reveal if the word is out, otherwise run
+  // the rest of the letters at speed and let the timeline's own onComplete do it.
   useEffect(() => {
     if (!pending.current) return;
     window.scrollTo(0, 0);
     routeReady.current = true;
-    if (!typing.current || !typing.current.isActive()) reveal();
+    if (typed.current) reveal();
+    else typing.current?.timeScale(2.6);
   }, [pathname]);
 
   useEffect(() => {
@@ -87,19 +92,22 @@ export function PageCurtain() {
       pending.current = href;
       pendingHash.current = hash ?? null;
       routeReady.current = false;
+      typed.current = false;
       const route = routeFromPath(path || "/");
       const word = (route ? t(LABEL[route.key]) : path.replace(/^\//, "")).toLowerCase();
       thock();
       typing.current?.kill();
       const tl = gsap.timeline({
         onComplete: () => {
+          typed.current = true;
           if (routeReady.current) reveal();
         },
       });
       typing.current = tl;
-      tl.fromTo(el, { yPercent: 100 }, { yPercent: 0, duration: 0.5, ease: "expo.inOut", onComplete: () => router.push(path || "/") })
-        .fromTo(row, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, "-=0.15");
-      typeWord(tl, { key, legend, out }, word);
+      tl.fromTo(el, { yPercent: 100 }, { yPercent: 0, duration: 0.4, ease: "expo.inOut", onComplete: () => router.push(path || "/") })
+        .fromTo(row, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" }, "-=0.12");
+      // Quick hand: this word is a transition, not the preloader's greeting.
+      typeWord(tl, { key, legend, out }, word, 0.035);
       // Safety: never hold the curtain more than 4s.
       tl.call(() => {
         window.setTimeout(() => {
