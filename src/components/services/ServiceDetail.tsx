@@ -5,6 +5,7 @@ import { TransitionLink as Link } from "@/components/experience/TransitionLink";
 import { useI18n, useT } from "@/components/i18n/I18nProvider";
 import { localizedPath } from "@/lib/routes";
 import { SERVICES, type ServiceId } from "@/lib/services";
+import { KeyLegend } from "@/components/brand/KeyLegend";
 
 export function ServiceDetail({ id }: { id: ServiceId }) {
   const t = useT();
@@ -19,7 +20,7 @@ export function ServiceDetail({ id }: { id: ServiceId }) {
           <h1 className="t-display mt-6 text-[clamp(3rem,8vw,6.5rem)]">{t(service.title)}</h1>
           <p className="t-lead mt-5 max-w-md">{t(service.lead)}</p>
           <Link href={localizedPath("contact", lang)} className="btn-key btn-key--enter mt-8" data-cursor="hover">
-            {t("svcPage.cta")} <span aria-hidden="true">↵</span>
+            {t("svcPage.cta")} <span aria-hidden="true"><KeyLegend ch="↵" /></span>
           </Link>
         </div>
         <div className="relative aspect-[3/2] overflow-hidden rounded-2xl">

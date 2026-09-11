@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { TransitionLink as Link } from "@/components/experience/TransitionLink";
 import { useI18n, useT } from "@/components/i18n/I18nProvider";
+import { KeyLegend } from "@/components/brand/KeyLegend";
 import { ProjectStage } from "@/components/projects/ProjectStage";
 import { PROJECTS } from "@/lib/projects";
 import { detailPath, localizedPath } from "@/lib/routes";
@@ -58,7 +59,7 @@ export function Work() {
             <p className="t-lead mt-3">{t("work.sub")}</p>
           </div>
           <Link href={localizedPath("projects", lang)} className="btn-text" data-cursor="hover">
-            {t("nav.projects")} →
+            {t("nav.projects")} <KeyLegend ch="→" />
           </Link>
         </div>
         <div className="work-track page-pad flex flex-col gap-16 py-10 md:grid md:grid-cols-2 md:gap-10 lg:flex lg:flex-row lg:items-start lg:gap-[5vw] lg:pt-8">
@@ -76,9 +77,7 @@ export function Work() {
                   </Link>
                   {p.url && (
                     <a href={p.url} target="_blank" rel="noopener" onClick={() => thock()} className="key key--paper w-12 shrink-0 text-lg" aria-label={`${t("projectsPage.open")} ${p.name}`}>
-                      {/* \uFE0E asks for text presentation: U+2197 is an emoji codepoint, and iOS serves it
-                          from Apple Color Emoji the moment the display font has no glyph for it. */}
-                      {"↗\uFE0E"}
+                      <KeyLegend ch="↗" />
                     </a>
                   )}
                 </div>

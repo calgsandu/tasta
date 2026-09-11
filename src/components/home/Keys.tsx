@@ -8,6 +8,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { useI18n, useT } from "@/components/i18n/I18nProvider";
+import { KeyLegend } from "@/components/brand/KeyLegend";
 import { detailPath } from "@/lib/routes";
 import { SERVICES } from "@/lib/services";
 import { thock } from "@/lib/thock";
@@ -104,7 +105,7 @@ export function Keys() {
                 aria-pressed={i === active}
                 aria-label={t(s.title)}
               >
-                {s.legend}
+                <KeyLegend ch={s.legend} />
               </button>
             ))}
           </div>
@@ -113,7 +114,7 @@ export function Keys() {
               <h3 className="t-display text-[clamp(2rem,4vw,3.6rem)]">{t(svc.title)}</h3>
               <p className="t-lead mt-3 max-w-md">{t(svc.line)}</p>
               <Link href={detailPath("services", svc.id, lang)} className="btn-text mt-5" data-cursor="hover">
-                {t("keys.more")} →
+                {t("keys.more")} <KeyLegend ch="→" />
               </Link>
             </div>
             <div className="relative aspect-[3/2] w-[clamp(220px,30vw,440px)] overflow-hidden rounded-2xl">
@@ -128,7 +129,7 @@ export function Keys() {
         <h2 className="t-display text-[clamp(2.6rem,6vw,4rem)] md:col-span-2">{t("keys.title")}</h2>
         {SERVICES.map((s) => (
           <Link key={s.id} href={detailPath("services", s.id, lang)} className="grid grid-cols-[72px_1fr] items-start gap-5 md:grid-cols-[88px_1fr]">
-            <span className="key w-[72px] text-3xl md:w-[88px] md:text-4xl">{s.legend}</span>
+            <span className="key w-[72px] text-3xl md:w-[88px] md:text-4xl"><KeyLegend ch={s.legend} /></span>
             <span>
               <span className="t-display block text-3xl">{t(s.title)}</span>
               <span className="mt-2 block" style={{ color: "var(--fg-dim)" }}>{t(s.line)}</span>

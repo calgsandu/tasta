@@ -337,6 +337,15 @@ button.key:active {
   }
 }
 
+/* A drawn key symbol, sized to the cap height of whatever font is in force. The em line is the
+   fallback for anything without the `cap` unit; the `cap` line wins wherever it is understood. */
+.key-glyph {
+  width: auto;
+  height: calc(var(--gh) * 0.66em);
+  height: calc(var(--gh) * 1cap);
+  vertical-align: calc(var(--gy) * 1cap);
+}
+
 /* ————— Marquee ————— */
 .marquee {
   display: flex;

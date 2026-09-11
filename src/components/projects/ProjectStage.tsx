@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Project } from "@/lib/projects";
+import { KeyLegend } from "@/components/brand/KeyLegend";
 
 /** Laptop + phone mockup on a paper stage. Projects without screenshots get a ⌘K key instead. */
 export function ProjectStage({ p, sizes = "(min-width:1280px) 760px, (min-width:1024px) 62vw, 100vw" }: { p: Project; sizes?: string }) {
@@ -7,7 +8,7 @@ export function ProjectStage({ p, sizes = "(min-width:1280px) 760px, (min-width:
     return (
       <div className="work-stage grid aspect-[16/10] place-items-center rounded-[28px]" style={{ background: "var(--paper-2)" }}>
         <div className="flex gap-3">
-          <span className="key w-[clamp(64px,9vw,120px)] text-[clamp(1.6rem,3.5vw,3rem)]">⌘</span>
+          <span className="key w-[clamp(64px,9vw,120px)] text-[clamp(1.6rem,3.5vw,3rem)]"><KeyLegend ch="⌘" /></span>
           <span className="key key--caret w-[clamp(64px,9vw,120px)] text-[clamp(1.6rem,3.5vw,3rem)]">K</span>
         </div>
       </div>

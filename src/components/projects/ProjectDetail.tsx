@@ -8,6 +8,7 @@ import { PROJECTS, type Project } from "@/lib/projects";
 import { detailPath, localizedPath } from "@/lib/routes";
 import { STACK } from "@/lib/stack";
 import { thock } from "@/lib/thock";
+import { KeyLegend } from "@/components/brand/KeyLegend";
 
 export function ProjectDetail({ project }: { project: Project }) {
   const t = useT();
@@ -25,8 +26,7 @@ export function ProjectDetail({ project }: { project: Project }) {
         <p className="t-lead mt-5 max-w-xl">{t(project.summary)}</p>
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <a href={project.url} target="_blank" rel="noopener" onClick={() => thock()} className="btn-key" data-cursor="hover">
-            {/* \uFE0E, or iOS draws U+2197 as a colour emoji — see Work.tsx. */}
-            {t("projectsPage.open")} <span aria-hidden="true">{"↗\uFE0E"}</span>
+            {t("projectsPage.open")} <span aria-hidden="true"><KeyLegend ch="↗" /></span>
           </a>
           <Link href={localizedPath("projects", lang)} className="btn-text" data-cursor="hover">
             {t("projPage.all")}
@@ -74,14 +74,14 @@ export function ProjectDetail({ project }: { project: Project }) {
           <h2 className="t-display text-[clamp(2.2rem,5vw,4rem)]">{t("projPage.cta")}</h2>
           <p className="t-lead mt-3 max-w-md">{t("projPage.ctaLine")}</p>
           <Link href={localizedPath("contact", lang)} className="btn-key btn-key--enter mt-7" data-cursor="hover">
-            {t("contact.send")} <span aria-hidden="true">↵</span>
+            {t("contact.send")} <span aria-hidden="true"><KeyLegend ch="↵" /></span>
           </Link>
         </div>
         <Link href={detailPath("projects", next.id, lang)} className="group" data-cursor="hover">
           <span className="block text-sm" style={{ color: "var(--fg-dim)" }}>
             {t("projPage.next")}
           </span>
-          <span className="t-display mt-1 block text-[clamp(1.8rem,4vw,3rem)]">{next.name} →</span>
+          <span className="t-display mt-1 block text-[clamp(1.8rem,4vw,3rem)]">{next.name} <KeyLegend ch="→" /></span>
         </Link>
       </section>
     </article>

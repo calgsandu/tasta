@@ -1,5 +1,6 @@
 import { gsap } from "gsap";
 import { thock } from "@/lib/thock";
+import { keyLegendHtml } from "@/components/brand/KeyLegend";
 
 type Els = { key: HTMLElement; legend: HTMLElement; out: HTMLElement };
 
@@ -10,7 +11,9 @@ type Els = { key: HTMLElement; legend: HTMLElement; out: HTMLElement };
 export function pressEnter(tl: gsap.core.Timeline, { key, legend }: Pick<Els, "key" | "legend">, lead = 0.18) {
   tl.call(
     () => {
-      legend.textContent = "↵";
+      const enter = keyLegendHtml("↵");
+      if (enter) legend.innerHTML = enter;
+      else legend.textContent = "↵";
       key.classList.add("is-pressed", "key--caret");
       thock();
     },

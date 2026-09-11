@@ -8,6 +8,7 @@ import { useI18n, useT } from "@/components/i18n/I18nProvider";
 import { localizedPath } from "@/lib/routes";
 import { PROJECTS } from "@/lib/projects";
 import { SERVICES } from "@/lib/services";
+import { KeyLegend } from "@/components/brand/KeyLegend";
 import { thock } from "@/lib/thock";
 
 const HUD = [
@@ -102,7 +103,7 @@ export function Shortcuts() {
       <div className="hud hidden lg:flex" aria-hidden="true">
         {HUD.map(({ k, label }) => (
           <span key={k} className={`key key--paper w-8 text-xs ${lit === k ? "is-pressed key--caret" : ""}`} style={{ "--key-travel": "2px" } as React.CSSProperties}>
-            {label}
+            <KeyLegend ch={label} />
           </span>
         ))}
         {lit === "egg" && <span className="ml-2 text-xs font-semibold" style={{ color: "var(--caret)" }}>{t("sc.egg")}</span>}
@@ -130,7 +131,7 @@ export function Shortcuts() {
               <li key={row.label} className="flex items-center justify-between gap-6">
                 <span className="flex gap-1.5">
                   {row.keys.map((k) => (
-                    <span key={k} className={`key ${k === "↵" ? "key--caret" : ""} h-9 min-w-9 px-2 text-sm`} style={{ "--key-travel": "3px", aspectRatio: "auto" } as React.CSSProperties}>{k}</span>
+                    <span key={k} className={`key ${k === "↵" ? "key--caret" : ""} h-9 min-w-9 px-2 text-sm`} style={{ "--key-travel": "3px", aspectRatio: "auto" } as React.CSSProperties}><KeyLegend ch={k} /></span>
                   ))}
                 </span>
                 <span className="font-medium">{row.label}</span>

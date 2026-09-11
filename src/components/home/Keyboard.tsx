@@ -7,6 +7,7 @@ import { SITE } from "@/lib/site";
 import type { StringKey } from "@/lib/strings";
 import { thock } from "@/lib/thock";
 import { track } from "@/lib/analytics";
+import { KeyLegend } from "@/components/brand/KeyLegend";
 
 const ROWS = [
   ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"],
@@ -213,7 +214,7 @@ export function Keyboard({ title = "kb.title", sub = "kb.sub", id = "tastatura",
                   style={{ aspectRatio: "auto", maxWidth: k === "space" ? 460 : k === "↵" ? 150 : 72, "--key-travel": "4px" } as React.CSSProperties}
                   disabled={sent}
                 >
-                  {k === "space" ? "" : k}
+                  {k === "space" ? "" : <KeyLegend ch={k} />}
                 </button>
               );
             })}

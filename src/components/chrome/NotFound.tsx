@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { localizedPath, type RouteKey } from "@/lib/routes";
 import { STRINGS, type Lang } from "@/lib/strings";
+import { KeyLegend } from "@/components/brand/KeyLegend";
 
 const LINKS: { route: RouteKey; key: "nav.services" | "nav.projects" | "nav.contact"; legend: string }[] = [
   { route: "services", key: "nav.services", legend: "S" },
@@ -39,7 +40,7 @@ export function NotFound({ lang }: { lang: Lang }) {
         {LINKS.map((l) => (
           <li key={l.route}>
             <Link href={localizedPath(l.route, lang)} className="flex items-center gap-3">
-              <span className={`key ${l.legend === "↵" ? "key--caret" : ""} w-11 text-base`}>{l.legend}</span>
+              <span className={`key ${l.legend === "↵" ? "key--caret" : ""} w-11 text-base`}><KeyLegend ch={l.legend} /></span>
               <span className="font-semibold">{t(l.key)}</span>
             </Link>
           </li>

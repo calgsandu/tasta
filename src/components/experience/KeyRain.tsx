@@ -1,5 +1,6 @@
 import { gsap } from "gsap";
 import { thock } from "@/lib/thock";
+import { keyLegendHtml } from "@/components/brand/KeyLegend";
 
 const LEGENDS = "TASTAWAI⇧↵⌘123?".split("");
 
@@ -19,7 +20,10 @@ export function rainKeys() {
     k.style.fontSize = `${size * 0.45}px`;
     k.style.left = `${gsap.utils.random(0, 95)}vw`;
     k.style.top = "-120px";
-    k.textContent = LEGENDS[i % LEGENDS.length]!;
+    const ch = LEGENDS[i % LEGENDS.length]!;
+    const drawn = keyLegendHtml(ch);
+    if (drawn) k.innerHTML = drawn;
+    else k.textContent = ch;
     layer.appendChild(k);
     keys.push(k);
   }

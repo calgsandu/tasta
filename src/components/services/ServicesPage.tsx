@@ -15,6 +15,7 @@ import { go } from "@/components/experience/PageCurtain";
 import { TransitionLink } from "@/components/experience/TransitionLink";
 import { useI18n } from "@/components/i18n/I18nProvider";
 import { detailPath } from "@/lib/routes";
+import { KeyLegend } from "@/components/brand/KeyLegend";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -71,7 +72,7 @@ export function ServicesPage() {
               }}
               aria-label={t(s.title)}
             >
-              {s.legend}
+              <KeyLegend ch={s.legend} />
             </a>
           ))}
         </div>
@@ -89,7 +90,7 @@ export function ServicesPage() {
           className={`svc-spread page-pad grid items-center gap-10 py-[var(--section-gap)] lg:grid-cols-2 lg:gap-16 ${i % 2 ? "chapter-ink" : ""}`}
         >
           <div className={i % 2 ? "lg:order-2" : ""}>
-            <span className={`key svc-reveal w-20 text-4xl md:w-28 md:text-6xl ${i % 2 ? "key--paper" : ""}`}>{s.legend}</span>
+            <span className={`key svc-reveal w-20 text-4xl md:w-28 md:text-6xl ${i % 2 ? "key--paper" : ""}`}><KeyLegend ch={s.legend} /></span>
             <h2 className="svc-reveal t-display mt-8 text-[clamp(2.6rem,6vw,5.5rem)]">{t(s.title)}</h2>
             <p className="svc-reveal t-lead mt-4 max-w-md">{t(s.line)}</p>
             <ul className="svc-reveal mt-8 grid max-w-md grid-cols-2 gap-x-6 gap-y-3 text-base font-medium">
@@ -98,7 +99,7 @@ export function ServicesPage() {
               ))}
             </ul>
             <TransitionLink href={detailPath("services", s.id, lang)} className={`svc-reveal btn-key mt-8 ${i % 2 ? "btn-key--paper" : ""}`} data-cursor="hover">
-              {t("keys.more")} <span aria-hidden="true">→</span>
+              {t("keys.more")} <span aria-hidden="true"><KeyLegend ch="→" /></span>
             </TransitionLink>
           </div>
           <div className={`relative aspect-[3/2] overflow-hidden rounded-2xl ${i % 2 ? "lg:order-1" : ""}`}>

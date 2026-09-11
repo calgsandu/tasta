@@ -4,6 +4,7 @@ import { TransitionLink as Link } from "@/components/experience/TransitionLink";
 import { useI18n, useT } from "@/components/i18n/I18nProvider";
 import { detailPath } from "@/lib/routes";
 import { TESTIMONIALS } from "@/lib/testimonials";
+import { KeyLegend } from "@/components/brand/KeyLegend";
 
 /** Renders nothing until there is a real quote to show. */
 export function Testimonials() {
@@ -23,7 +24,7 @@ export function Testimonials() {
             </p>
             {item.projectId && (
               <Link href={detailPath("projects", item.projectId, lang)} className="btn-text mt-3 inline-flex" data-cursor="hover">
-                {t("keys.more")} →
+                {t("keys.more")} <KeyLegend ch="→" />
               </Link>
             )}
           </li>

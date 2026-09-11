@@ -7,6 +7,7 @@ import { useGSAP } from "@gsap/react";
 import dynamic from "next/dynamic";
 import { TypedWords } from "@/components/experience/TypedWords";
 import { MagneticButton } from "@/components/chrome/MagneticButton";
+import { KeyLegend } from "@/components/brand/KeyLegend";
 import { useI18n, useT } from "@/components/i18n/I18nProvider";
 import { localizedPath } from "@/lib/routes";
 
@@ -91,7 +92,7 @@ export function Hero() {
         <p className="hero-sub t-lead mt-6 max-w-md">{t("hero.sub")}</p>
         <div className="mt-8 flex flex-wrap items-center gap-5">
           <MagneticButton href={localizedPath("contact", lang)} className="hero-cta btn-key btn-key--enter">
-            {t("hero.cta")} <span aria-hidden="true">↵</span>
+            {t("hero.cta")} <span aria-hidden="true"><KeyLegend ch="↵" /></span>
           </MagneticButton>
           <Link href={localizedPath("services", lang)} className="hero-cta btn-text">
             {t("hero.cta2")}

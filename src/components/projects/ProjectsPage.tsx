@@ -13,6 +13,7 @@ import { go } from "@/components/experience/PageCurtain";
 import { TransitionLink } from "@/components/experience/TransitionLink";
 import { useI18n } from "@/components/i18n/I18nProvider";
 import { detailPath } from "@/lib/routes";
+import { KeyLegend } from "@/components/brand/KeyLegend";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -114,11 +115,10 @@ export function ProjectsPage() {
               <div className="pj-reveal mt-9">
                 <div className="flex flex-wrap items-center gap-4">
                   <TransitionLink href={detailPath("projects", p.id, lang)} className={`btn-key ${i % 2 ? "btn-key--paper" : ""}`} data-cursor="hover">
-                    {t("keys.more")} <span aria-hidden="true">→</span>
+                    {t("keys.more")} <span aria-hidden="true"><KeyLegend ch="→" /></span>
                   </TransitionLink>
                   <a href={p.url} target="_blank" rel="noopener" onClick={() => thock()} className="btn-text" data-cursor="hover">
-                    {/* \uFE0E, or iOS draws U+2197 as a colour emoji — see Work.tsx. */}
-                    {t("projectsPage.open")} {"↗\uFE0E"}
+                    {t("projectsPage.open")} <KeyLegend ch="↗" />
                   </a>
                 </div>
               </div>
