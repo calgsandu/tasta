@@ -50,9 +50,10 @@ export async function ogImage({ title, kicker, legend = "T" }: { title: string; 
             {/^[A-Za-z0-9]$/.test(legend) ? (
               legend
             ) : (
-              // The shift glyph is missing from the embedded font; draw it instead.
-              <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
-                <path d="M12 3 L20 11 H16 V20 H8 V11 H4 Z" stroke={PAPER} strokeWidth="2" strokeLinejoin="round" />
+              // The embedded font has no glyph for it. Same path the site draws, at the cap
+              // height of the 44px legend it stands in for.
+              <svg width="29" height="29" viewBox="0 0 22 22">
+                <path d="M11 0 0 11h6v11h10V11h6z" fill={PAPER} />
               </svg>
             )}
           </div>

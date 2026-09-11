@@ -16,7 +16,7 @@ export function ServiceDetail({ id }: { id: ServiceId }) {
     <article>
       <section className="page-pad grid items-end gap-10 pb-14 pt-32 lg:grid-cols-2 lg:gap-16 lg:pt-36">
         <div>
-          <span className="key w-16 text-3xl lg:w-20 lg:text-4xl">{service.legend}</span>
+          <span className="key w-16 text-3xl lg:w-20 lg:text-4xl"><KeyLegend ch={service.legend} /></span>
           <h1 className="t-display mt-6 text-[clamp(3rem,8vw,6.5rem)]">{t(service.title)}</h1>
           <p className="t-lead mt-5 max-w-md">{t(service.lead)}</p>
           <Link href={localizedPath("contact", lang)} className="btn-key btn-key--enter mt-8" data-cursor="hover">
