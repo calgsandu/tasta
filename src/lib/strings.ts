@@ -154,21 +154,25 @@ const ro = {
   "svcPage.cta": "Vreau asta",
   "svcPage.faq": "Întrebări despre acest serviciu",
 
+  "svc.web.seoTitle": "Creare site-uri și magazine online, Chișinău",
   "svc.web.lead": "Site-uri și magazine online construite de la zero, nu din șabloane.",
   "svc.web.p1": "Construim în Next.js, cu conținutul livrat direct din baza de date și imaginile optimizate la cerere. Asta înseamnă pagini care se deschid instant, se văd corect pe telefon și pot fi actualizate de tine, fără să ne suni.",
   "svc.web.p2": "Fiecare site pleacă cu SEO tehnic făcut: titluri și descrieri per pagină, date structurate, sitemap, viteză măsurată. Fără plugin-uri care promit și nu fac.",
   "svc.web.who": "Firme care vând sau explică ceva online și au obosit de site-uri lente, făcute pe teme cumpărate.",
 
+  "svc.auto.seoTitle": "Automatizări de procese pentru firme mici",
   "svc.auto.lead": "Procesele repetitive rulează singure, în fundal, în fiecare zi.",
   "svc.auto.p1": "Legăm între ele lucrurile pe care le folosești deja: magazinul, facturarea, foile de calcul, e-mailul, mesageria. Comanda intră, factura se emite, stocul scade, tu primești raportul. Fără copiat dintr-un tab în altul.",
   "svc.auto.p2": "Începem de la ce te doare cel mai tare, nu de la o hartă completă a firmei. Prima automatizare merge în câteva zile, restul vin pe rând.",
   "svc.auto.who": "Echipe mici care pierd ore pe zi mutând aceleași date dintr-un loc în altul.",
 
+  "svc.ai.seoTitle": "Integrări AI pe datele firmei tale",
   "svc.ai.lead": "Modele de limbaj puse la treabă pe datele tale, nu pe demonstrații.",
   "svc.ai.p1": "Construim asistenți care răspund din documentele tale, clasifică mesajele primite, extrag date din facturi sau scriu prima variantă a unui text. Totul verificabil: vezi de unde vine răspunsul.",
   "svc.ai.p2": "Alegem modelul după sarcină și cost, nu după modă, și punem limite clare ca să nu-ți crească factura peste noapte.",
   "svc.ai.who": "Firme care au mult text de citit sau de scris și puțini oameni disponibili.",
 
+  "svc.ads.seoTitle": "Reclame Meta și Google Ads, Chișinău",
   "svc.ads.lead": "Campanii Meta și Google care aduc clienți, măsurate până la ultimul leu.",
   "svc.ads.p1": "Pornim de la o pagină care convertește, nu de la reclamă. Apoi construim campaniile, materialele vizuale și urmărirea corectă a conversiilor, ca să știi ce anume a adus vânzarea.",
   "svc.ads.p2": "Raportăm în cifre pe care le înțelegi: cât ai cheltuit, câte cereri au venit, cât te-a costat una. Dacă ceva nu merge, oprim, nu prelungim.",
@@ -357,21 +361,25 @@ const en: Record<keyof typeof ro, string> = {
   "svcPage.cta": "I want this",
   "svcPage.faq": "Questions about this service",
 
+  "svc.web.seoTitle": "Website and online store development",
   "svc.web.lead": "Websites and online stores built from scratch, not from templates.",
   "svc.web.p1": "We build in Next.js, with content served straight from the database and images optimised on demand. That means pages that open instantly, look right on a phone, and can be updated by you without calling us.",
   "svc.web.p2": "Every site ships with technical SEO done: per-page titles and descriptions, structured data, a sitemap, measured speed. No plugins that promise and don't deliver.",
   "svc.web.who": "Companies that sell or explain something online and are tired of slow sites built on bought themes.",
 
+  "svc.auto.seoTitle": "Business process automation for small teams",
   "svc.auto.lead": "Repetitive work runs itself, in the background, every day.",
   "svc.auto.p1": "We connect the things you already use: the shop, invoicing, spreadsheets, email, messaging. The order arrives, the invoice goes out, stock drops, you get the report. No copying between tabs.",
   "svc.auto.p2": "We start with what hurts most, not with a full map of your company. The first automation ships in days, the rest follow one by one.",
   "svc.auto.who": "Small teams losing hours a day moving the same data from one place to another.",
 
+  "svc.ai.seoTitle": "AI integrations on your own data",
   "svc.ai.lead": "Language models put to work on your data, not on demos.",
   "svc.ai.p1": "We build assistants that answer from your documents, classify incoming messages, pull data out of invoices or draft the first version of a text. All of it checkable: you see where the answer came from.",
   "svc.ai.p2": "We pick the model by task and cost, not by hype, and set hard limits so your bill doesn't grow overnight.",
   "svc.ai.who": "Companies with a lot of text to read or write and few people to spare.",
 
+  "svc.ads.seoTitle": "Meta and Google Ads campaigns",
   "svc.ads.lead": "Meta and Google campaigns that bring customers, measured to the last euro.",
   "svc.ads.p1": "We start from a page that converts, not from the ad. Then we build the campaigns, the creative and proper conversion tracking, so you know what actually made the sale.",
   "svc.ads.p2": "We report in numbers you understand: what you spent, how many enquiries came in, what each one cost. If something isn't working we stop it, we don't extend it.",

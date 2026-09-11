@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!service) return {};
   const d = STRINGS[LOCALE];
   return createDetailMetadata({
-    title: `${d[service.title]} — ${SITE.name}`,
+    title: `${d[service.seoTitle]} — ${SITE.name}`,
     description: d[service.lead],
     path: detailPath("services", service.id, LOCALE),
     altPath: detailPath("services", service.id, ALT),

@@ -15,12 +15,12 @@ export const ROUTE_CATALOG = {
     paths: { ro: "/", en: "/en" },
     copy: {
       ro: {
-        title: "Tasta — site-uri, automatizări, AI și reclame din Chișinău",
+        title: "Creare site-uri, automatizări și AI în Chișinău — Tasta",
         description:
           "Studio digital din Chișinău. Construim site-uri, automatizări, produse AI și campanii de reclamă pentru afaceri din Moldova și România.",
       },
       en: {
-        title: "Tasta — websites, automation, AI and ads from Chișinău",
+        title: "Web development, automation and AI in Chișinău — Tasta",
         description:
           "Digital studio from Chișinău. We build websites, automation, AI products and ad campaigns for businesses in Moldova and Romania.",
       },
@@ -33,12 +33,12 @@ export const ROUTE_CATALOG = {
     paths: { ro: "/servicii", en: "/en/services" },
     copy: {
       ro: {
-        title: "Servicii: web, automatizări, AI, reclame — Tasta",
+        title: "Servicii: creare site, automatizări, AI, reclame — Tasta",
         description:
           "Patru lucruri: site-uri Next.js, automatizări de procese, integrări AI și campanii Meta/Google Ads pentru companii din Moldova și România.",
       },
       en: {
-        title: "Services: web, automation, AI, ads — Tasta",
+        title: "Services: web development, automation, AI and ads — Tasta",
         description:
           "Four things: Next.js websites, process automation, AI integrations and Meta/Google Ads campaigns for companies in Moldova and Romania.",
       },
@@ -51,11 +51,11 @@ export const ROUTE_CATALOG = {
     paths: { ro: "/proiecte", en: "/en/projects" },
     copy: {
       ro: {
-        title: "Proiecte — Tasta",
+        title: "Proiecte: site-uri și aplicații web din Moldova — Tasta",
         description: "Magazine online, platforme, aplicații de stoc și CRM construite de Tasta pentru afaceri din Moldova.",
       },
       en: {
-        title: "Projects — Tasta",
+        title: "Projects: websites and web apps from Moldova — Tasta",
         description: "Online stores, platforms, stock apps and CRMs built by Tasta for businesses in Moldova.",
       },
     },
@@ -67,11 +67,11 @@ export const ROUTE_CATALOG = {
     paths: { ro: "/contact", en: "/en/contact" },
     copy: {
       ro: {
-        title: "Contact — Tasta",
+        title: "Contact: cere o ofertă pentru site sau automatizare — Tasta",
         description: "Lasă-ne emailul și te contactăm noi în aceeași zi lucrătoare.",
       },
       en: {
-        title: "Contact — Tasta",
+        title: "Contact: get a quote for a website or automation — Tasta",
         description: "Leave your email and we get back to you within one working day.",
       },
     },
