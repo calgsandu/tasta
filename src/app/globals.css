@@ -340,6 +340,8 @@ button.key:active {
 /* A drawn key symbol, sized to the cap height of whatever font is in force. The em line is the
    fallback for anything without the `cap` unit; the `cap` line wins wherever it is understood. */
 .key-glyph {
+  /* Preflight makes every svg a block; these ones are words in a line of text. */
+  display: inline-block;
   width: auto;
   height: calc(var(--gh) * 0.66em);
   height: calc(var(--gh) * 1cap);
