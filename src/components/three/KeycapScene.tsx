@@ -51,6 +51,27 @@ function keycapGeometry(): THREE.BufferGeometry {
   return geo;
 }
 
+/**
+ * Which rasteriser is behind WebGL. PageSpeed/Lighthouse, VMs, remote desktops and any machine
+ * whose GPU Chrome has blocklisted fall back to a software one, where this scene's shadow map at
+ * DPR 2 is enough to take the renderer process down with it. Returns null when WebGL is missing
+ * altogether, so the caller can skip the scene instead of letting the constructor throw.
+ */
+function rasteriser(): "gpu" | "software" | null {
+  try {
+    const c = document.createElement("canvas");
+    const gl = c.getContext("webgl2") ?? c.getContext("webgl");
+    if (!gl) return null;
+    const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+    // An empty name is a browser hiding it (Firefox's resistFingerprinting), not a missing GPU.
+    const name = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : "";
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return /swiftshader|llvmpipe|software|basic render/i.test(name) ? "software" : "gpu";
+  } catch {
+    return null;
+  }
+}
+
 export function KeycapScene({ className }: { className?: string }) {
   const hostRef = useRef<HTMLDivElement>(null);
 
@@ -59,10 +80,15 @@ export function KeycapScene({ className }: { className?: string }) {
     if (!host) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const coarse = window.matchMedia("(pointer: coarse)").matches;
+    const gpu = rasteriser();
+    if (!gpu) return; // no WebGL at all: leave the hero to its words rather than throw
+    const soft = gpu === "software";
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, coarse ? 1.5 : 2));
-    renderer.shadowMap.enabled = true;
+    // Multisampling and a shadow map are free on a GPU and ruinous on a rasteriser running on the
+    // CPU, so the software path gets neither, at one device pixel.
+    const renderer = new THREE.WebGLRenderer({ antialias: !soft, alpha: true });
+    renderer.setPixelRatio(soft ? 1 : Math.min(window.devicePixelRatio, coarse ? 1.5 : 2));
+    renderer.shadowMap.enabled = !soft;
     renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.domElement.style.cssText = "display:block;width:100%;height:100%";
@@ -222,6 +248,15 @@ export function KeycapScene({ className }: { className?: string }) {
     let tRX = 0, tRY = 0, scrollP = 0, visible = true;
     const key = { press: 0 };
 
+    // The loop only paints while something is actually moving. Everything that disturbs the scene
+    // calls wake() for as long as its motion lasts; when the last one runs out the idle bob winds
+    // down and the loop stops rendering. A hero nobody is touching then costs nothing — no fan on
+    // a laptop, no battery on a phone, and no GPU-less browser asked to rasterise 60 frames a
+    // second forever, which is what PageSpeed's container was timing out on.
+    let awake = reduce || soft ? 0 : 2.5; // a beat of breathing on arrival, then rest
+    let idleAmp = 0;
+    const wake = (s: number) => (awake = Math.max(awake, s));
+
     // Only the key is clickable, not the half of the page its canvas covers. A projected disc beats
     // a raycast here: the key tilts toward the pointer, so exact mesh hits flicker at its edges.
     const probe = new THREE.Vector3();
@@ -257,8 +292,10 @@ export function KeycapScene({ className }: { className?: string }) {
       tRY = (e.clientX / window.innerWidth - 0.5) * 0.7;
       tRX = (e.clientY / window.innerHeight - 0.5) * 0.4;
       setOver(hits(e));
+      wake(0.9); // long enough for the 0.07 lerp to arrive at the new tilt
     };
     const doPress = () => {
+      wake(3.2); // the longest thing a press starts is a mini key's flight, at ~2.2s
       thock();
       window.dispatchEvent(new CustomEvent("tasta:press"));
       if (!reduce) {
@@ -310,11 +347,21 @@ export function KeycapScene({ className }: { className?: string }) {
           start: "top top",
           end: "bottom top",
           scrub: true,
-          onUpdate: (s) => (scrollP = s.progress),
+          onUpdate: (s) => {
+            scrollP = s.progress;
+            wake(0.7); // scrub keeps moving after the wheel stops
+          },
         });
 
-    const io = new IntersectionObserver(([entry]) => (visible = entry.isIntersecting));
+    // Coming back needs a frame of its own: the drawing buffer is not preserved, so whatever was
+    // on the canvas when the loop went quiet may be gone by the time the key is on screen again.
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) wake(0.6);
+    });
     io.observe(host);
+    const onShow = () => !document.hidden && wake(0.3);
+    document.addEventListener("visibilitychange", onShow);
 
     const baseLen = camera.position.length();
     const resize = () => {
@@ -352,13 +399,21 @@ export function KeycapScene({ className }: { className?: string }) {
 
     const tick = (time: number, delta: number) => {
       if (!visible) return;
-      stepMinis(Math.min(delta, 50) / 1000);
+      const dt = Math.min(delta, 50) / 1000;
+      awake = Math.max(0, awake - dt);
+      // The bob is faded out, not switched off: cut a sine at its peak and the key jumps. Paced by
+      // dt, not per frame, or the fade outlasts the animation it belongs to on a slow display.
+      const want = awake > 0 && !reduce && !soft ? 1 : 0;
+      idleAmp += (want - idleAmp) * Math.min(1, dt * 4);
+      if (want === 0 && idleAmp < 0.002) idleAmp = 0;
+      if (!awake && !idleAmp) return; // settled — nothing to draw, and nothing to measure
+      stepMinis(dt);
       camera.position.copy(camBase);
       camera.position.y -= cam.kick * 0.22;
       camera.lookAt(0, -cam.kick * 0.1, 0);
-      const idle = reduce ? 0 : Math.sin(time * 1.1) * 0.035;
+      const idle = Math.sin(time * 1.1) * 0.035 * idleAmp;
       group.rotation.x += (tRX - group.rotation.x) * 0.07;
-      group.rotation.y += (tRY + (reduce ? 0 : Math.sin(time * 0.5) * 0.08) - group.rotation.y) * 0.07;
+      group.rotation.y += (tRY + Math.sin(time * 0.5) * 0.08 * idleAmp - group.rotation.y) * 0.07;
       group.position.y = -key.press * 0.26 - scrollP * 1.4 + idle;
       group.position.x = scrollP * 0.6;
       renderer.render(scene, camera);
@@ -374,6 +429,7 @@ export function KeycapScene({ className }: { className?: string }) {
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("visibilitychange", onShow);
       gsap.killTweensOf(key);
       gsap.killTweensOf(cam);
       setOver(false);
