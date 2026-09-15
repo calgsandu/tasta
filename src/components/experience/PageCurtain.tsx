@@ -28,6 +28,7 @@ const LABEL: Record<RouteKey, StringKey> = {
   home: "sc.home",
   services: "nav.services",
   projects: "nav.projects",
+  about: "nav.about",
   contact: "nav.contact",
   privacy: "footer.privacy",
   terms: "footer.terms",

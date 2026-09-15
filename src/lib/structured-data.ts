@@ -18,6 +18,8 @@ export const organizationJsonLd = {
       email: SITE.email,
       description: SITE.description,
       logo: `${SITE.url}/icon.svg`,
+      foundingDate: "2026",
+      founder: { "@type": "Person", name: "Sandu Călugăreanu" },
       location: { "@type": "Place", name: "Chișinău, Republic of Moldova" },
       areaServed: [
         { "@type": "Country", name: "Republic of Moldova" },
@@ -71,5 +73,19 @@ export function servicesJsonLd(locale: Lang) {
         })),
       },
     ],
+  };
+}
+
+export function aboutJsonLd(locale: Lang) {
+  const url = locale === "ro" ? `${SITE.url}/despre` : `${SITE.url}/en/about`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "@id": `${url}#about`,
+    url,
+    name: STRINGS[locale]["about.title"],
+    inLanguage: locale,
+    isPartOf: { "@id": `${SITE.url}/#website` },
+    about: { "@id": `${SITE.url}/#organization` },
   };
 }

@@ -24,6 +24,7 @@ export function Footer() {
           <div className="flex gap-5">
             <Link href={localizedPath("services", lang)} className="btn-text">{t("nav.services")}</Link>
             <Link href={localizedPath("projects", lang)} className="btn-text">{t("nav.projects")}</Link>
+            <Link href={localizedPath("about", lang)} className="btn-text">{t("nav.about")}</Link>
             <Link href={localizedPath("contact", lang)} className="btn-text">{t("nav.contact")}</Link>
           </div>
         </div>

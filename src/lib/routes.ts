@@ -63,6 +63,24 @@ export const ROUTE_CATALOG = {
     priority: 0.7,
     changeFrequency: "monthly",
   },
+  about: {
+    paths: { ro: "/despre", en: "/en/about" },
+    copy: {
+      ro: {
+        title: "Despre Tasta: studio digital din Chișinău",
+        description:
+          "Tasta e studioul digital din Chișinău care se numea Codelix. Site-uri, automatizări, AI și reclame pentru afaceri din Moldova și România.",
+      },
+      en: {
+        title: "About Tasta: a digital studio from Chișinău",
+        description:
+          "Tasta is the digital studio from Chișinău formerly called Codelix. Websites, automation, AI and ads for businesses in Moldova and Romania.",
+      },
+    },
+    lastModified: "2026-09-15",
+    priority: 0.8,
+    changeFrequency: "yearly",
+  },
   contact: {
     paths: { ro: "/contact", en: "/en/contact" },
     copy: {
