@@ -1,3 +1,4 @@
+import { ROUTE_CATALOG } from "@/lib/routes";
 import { FAQ } from "@/lib/services";
 import { SITE } from "@/lib/site";
 import { STRINGS, type Lang } from "@/lib/strings";
@@ -73,6 +74,25 @@ export function servicesJsonLd(locale: Lang) {
         })),
       },
     ],
+  };
+}
+
+/** The home page is the organization's main page, so the entity query lands here. */
+export function homeJsonLd(locale: Lang) {
+  const route = ROUTE_CATALOG.home;
+  const path = locale === "ro" ? "/" : route.paths.en;
+  const url = `${SITE.url}${path === "/" ? "" : path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${SITE.url}${path}#webpage`,
+    url,
+    name: route.copy[locale].title,
+    description: route.copy[locale].description,
+    inLanguage: locale,
+    isPartOf: { "@id": `${SITE.url}/#website` },
+    about: { "@id": `${SITE.url}/#organization` },
+    mainEntity: { "@id": `${SITE.url}/#organization` },
   };
 }
 

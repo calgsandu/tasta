@@ -20,7 +20,7 @@ const ro = {
   "hero.word.2": "automatizări.",
   "hero.word.3": "AI.",
   "hero.word.4": "reclame.",
-  "hero.sub": "Studio digital din Chișinău. Construim și lansăm.",
+  "hero.sub": "Tasta — studio digital din Chișinău.",
   "hero.cta": "Apasă Enter",
   "hero.cta2": "Vezi ce facem",
   "hero.hint": "apasă tasta",
@@ -40,8 +40,8 @@ const ro = {
   "manifesto.2": "Facem lucruri care merg.",
   "manifesto.3": "Puțin, bine, la timp.",
 
-  "studio.title": "Un studio mic din Chișinău.",
-  "studio.body": "Fără etaje de manageri. Vorbești direct cu cei care construiesc.",
+  "studio.title": "Tasta e un studio mic din Chișinău.",
+  "studio.body": "Ne numeam Codelix. Fără etaje de manageri: vorbești direct cu cei care construiesc.",
   "studio.stat.1": "an de activitate",
   "studio.stat.2": "proiecte live",
   "studio.stat.3": "zi lucrătoare până la răspuns",
@@ -87,8 +87,8 @@ const ro = {
   "contact.direct": "Sau direct:",
 
 
-  "about.title": "Tasta e un studio mic din Chișinău.",
-  "about.lead": "Patru servicii, zero etaje de manageri.",
+  "about.title": "De unde vine Tasta.",
+  "about.lead": "Numele, echipa și cum lucrăm.",
   "about.name.title": "Ne numeam Codelix.",
   "about.name.body": "Din septembrie 2026 ne numim Tasta. Aceeași echipă, același oraș, alt nume. Vechiul codelixstudio.com trimite acum aici.",
   "about.why.title": "De ce Tasta.",
@@ -250,7 +250,7 @@ const en: Record<keyof typeof ro, string> = {
   "hero.word.2": "automation.",
   "hero.word.3": "AI.",
   "hero.word.4": "ads.",
-  "hero.sub": "Digital studio from Chișinău. We build and ship.",
+  "hero.sub": "Tasta — digital studio from Chișinău.",
   "hero.cta": "Press Enter",
   "hero.cta2": "See what we do",
   "hero.hint": "press the key",
@@ -270,8 +270,8 @@ const en: Record<keyof typeof ro, string> = {
   "manifesto.2": "We do things that work.",
   "manifesto.3": "Little, well, on time.",
 
-  "studio.title": "A small studio from Chișinău.",
-  "studio.body": "No layers of managers. You talk to the people who build.",
+  "studio.title": "Tasta is a small studio from Chișinău.",
+  "studio.body": "We used to be Codelix. No layers of managers: you talk to the people who build.",
   "studio.stat.1": "year in business",
   "studio.stat.2": "live projects",
   "studio.stat.3": "working day to reply",
@@ -317,8 +317,8 @@ const en: Record<keyof typeof ro, string> = {
   "contact.direct": "Or directly:",
 
 
-  "about.title": "Tasta is a small studio in Chișinău.",
-  "about.lead": "Four services, no floors of managers.",
+  "about.title": "Where Tasta comes from.",
+  "about.lead": "The name, the team and how we work.",
   "about.name.title": "We used to be Codelix.",
   "about.name.body": "Since September 2026 we are Tasta. Same team, same city, new name. The old codelixstudio.com now points here.",
   "about.why.title": "Why Tasta.",

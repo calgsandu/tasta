@@ -15,17 +15,17 @@ export const ROUTE_CATALOG = {
     paths: { ro: "/", en: "/en" },
     copy: {
       ro: {
-        title: "Creare site-uri, automatizări și AI în Chișinău — Tasta",
+        title: "Tasta — creare site-uri, automatizări și AI în Chișinău",
         description:
-          "Studio digital din Chișinău. Construim site-uri, automatizări, produse AI și campanii de reclamă pentru afaceri din Moldova și România.",
+          "Tasta e studioul digital din Chișinău, fost Codelix. Construim site-uri, automatizări, produse AI și campanii de reclamă pentru afaceri din Moldova și România.",
       },
       en: {
-        title: "Web development, automation and AI in Chișinău — Tasta",
+        title: "Tasta — web development, automation and AI in Chișinău",
         description:
-          "Digital studio from Chișinău. We build websites, automation, AI products and ad campaigns for businesses in Moldova and Romania.",
+          "Tasta is the digital studio from Chișinău, formerly Codelix. We build websites, automation, AI products and ad campaigns for businesses in Moldova and Romania.",
       },
     },
-    lastModified: "2026-09-06",
+    lastModified: "2026-09-21",
     priority: 1,
     changeFrequency: "weekly",
   },
@@ -67,18 +67,18 @@ export const ROUTE_CATALOG = {
     paths: { ro: "/despre", en: "/en/about" },
     copy: {
       ro: {
-        title: "Despre Tasta: studio digital din Chișinău",
+        title: "De unde vine Tasta: rebrandingul Codelix",
         description:
-          "Tasta e studioul digital din Chișinău care se numea Codelix. Site-uri, automatizări, AI și reclame pentru afaceri din Moldova și România.",
+          "Povestea numelui, echipa și cum lucrăm. Din septembrie 2026, Codelix Studio se numește Tasta.",
       },
       en: {
-        title: "About Tasta: a digital studio from Chișinău",
+        title: "Where Tasta comes from: the Codelix rebrand",
         description:
-          "Tasta is the digital studio from Chișinău formerly called Codelix. Websites, automation, AI and ads for businesses in Moldova and Romania.",
+          "The story behind the name, the team and how we work. Since September 2026, Codelix Studio is called Tasta.",
       },
     },
-    lastModified: "2026-09-15",
-    priority: 0.8,
+    lastModified: "2026-09-21",
+    priority: 0.6,
     changeFrequency: "yearly",
   },
   contact: {

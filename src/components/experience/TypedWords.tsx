@@ -16,6 +16,9 @@ export function TypedWords({ words, className }: { words: string[]; className?: 
         el.textContent = words[0] ?? "";
         return;
       }
+      // The first word ships in the HTML so the h1 is not empty for crawlers; the
+      // timeline types it from scratch, so clear it before the first frame paints.
+      el.textContent = "";
       const tl = gsap.timeline({ repeat: -1, delay: 0.9 });
       for (const word of words) {
         const chars = Array.from(word);
@@ -32,7 +35,7 @@ export function TypedWords({ words, className }: { words: string[]; className?: 
 
   return (
     <span className={className}>
-      <span ref={ref} aria-live="off" />
+      <span ref={ref} aria-live="off">{words[0]}</span>
       <span className="caret" aria-hidden="true" />
     </span>
   );
