@@ -46,6 +46,7 @@ async function loadSamples() {
 }
 
 export function setSound(on: boolean) {
+  soundOn = on;
   document.documentElement.dataset.sound = on ? "on" : "off";
   try {
     localStorage.setItem("tasta-sound", on ? "on" : "off");
@@ -103,24 +104,31 @@ export function thock(force = false) {
   } catch {}
 }
 
-// Tiny store for React (useSyncExternalStore) so no setState-in-effect is needed.
+// Tiny store for React (useSyncExternalStore) so no setState-in-effect is needed. The snapshot is
+// a plain read: resolving the stored preference writes to <html> and would otherwise be a side
+// effect inside render, on the very element React is hydrating.
 const listeners = new Set<() => void>();
+let soundOn = true;
+
+function resolveSound() {
+  if (document.documentElement.dataset.sound) return;
+  let stored: string | null = null;
+  try {
+    stored = localStorage.getItem("tasta-sound");
+  } catch {}
+  // On unless this visitor turned it off before.
+  document.documentElement.dataset.sound = stored === "off" ? "off" : "on";
+  soundOn = stored !== "off";
+  if (soundOn) void loadSamples();
+  listeners.forEach((cb) => cb());
+}
+
 export function subscribeSound(cb: () => void) {
   listeners.add(cb);
+  resolveSound();
   return () => listeners.delete(cb);
 }
 export function getSoundSnapshot(): boolean {
-  if (typeof document === "undefined") return true;
-  if (!document.documentElement.dataset.sound) {
-    let stored: string | null = null;
-    try {
-      stored = localStorage.getItem("tasta-sound");
-    } catch {}
-    // On unless this visitor turned it off before.
-    document.documentElement.dataset.sound = stored === "off" ? "off" : "on";
-  }
-  const on = document.documentElement.dataset.sound !== "off";
-  if (on) void loadSamples();
-  return on;
+  return soundOn;
 }
 export const getServerSoundSnapshot = () => true;

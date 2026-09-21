@@ -30,7 +30,9 @@ export function Footer() {
         </div>
       </div>
       <div className="hairline mt-12 flex flex-wrap items-center justify-between gap-3 pt-5 text-sm" style={{ color: "var(--fg-dim)" }}>
-        <span>© {new Date().getFullYear()} {t("footer.rights")}</span>
+        {/* Prerendered pages carry the year they were built in; over New Year the client would
+            render a different one and fail hydration, so the built value is the one that stands. */}
+        <span suppressHydrationWarning>© {new Date().getFullYear()} {t("footer.rights")}</span>
         <span className="flex gap-4">
           <Link href={localizedPath("privacy", lang)}>{t("footer.privacy")}</Link>
           <Link href={localizedPath("terms", lang)}>{t("footer.terms")}</Link>

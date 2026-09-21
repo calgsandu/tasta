@@ -34,9 +34,15 @@ export function Preloader() {
       seen = sessionStorage.getItem("tasta-loaded") === "1";
       asked = sessionStorage.getItem("tasta-show-loader") === "1";
     } catch {}
+    // Hidden, never removed: React rendered this node and still owns it, so taking it out of
+    // the DOM by hand makes the next commit fail on removeChild and derails hydration.
+    const hide = () => {
+      root.style.display = "none";
+    };
+
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if ((seen && !asked) || reduce || document.hidden) {
-      root.remove();
+      hide();
       return;
     }
 
@@ -77,7 +83,7 @@ export function Preloader() {
         sessionStorage.setItem("tasta-loaded", "1");
         sessionStorage.removeItem("tasta-show-loader");
       } catch {}
-      root.remove();
+      hide();
     };
 
     // Waiting state: three keys tick left to right, then a beat. Indeterminate on purpose —
@@ -128,7 +134,7 @@ export function Preloader() {
 
     whenLoaded().then(() => {
       loaded = true;
-      if (cancelled || !root.isConnected) return;
+      if (cancelled || root.style.display === "none") return;
       if (!shown) done();
       else if (typed) leave();
       // Mid-word: run the letters out faster rather than cutting the animation off, and let the
