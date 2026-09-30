@@ -79,3 +79,27 @@ export async function ogImage({ title, kicker, legend = "T" }: { title: string; 
     { ...OG_SIZE, fonts: [{ name: "Bricolage", data: font, style: "normal", weight: 800 }] }
   );
 }
+
+/**
+ * The mark from icon.svg as a full-bleed PNG: iOS rounds its own corners and paints transparent
+ * ones black, and Google wants a raster logo for the organization, so neither gets the SVG.
+ */
+export function markImage(size: number) {
+  return new ImageResponse(
+    (
+      <div style={{ width: "100%", height: "100%", display: "flex", background: INK }}>
+        <svg width={size} height={size} viewBox="0 0 100 100" fill="none">
+          <rect x="20" y="20" width="60" height="60" rx="10" stroke={PAPER} strokeWidth="3.2" />
+          <path
+            d="M5 8 L20 22 M95 8 L80 22 M5 92 L20 78 M95 92 L80 78"
+            stroke={PAPER}
+            strokeWidth="3.2"
+            strokeLinecap="round"
+          />
+          <path d="M36 34 H64 V42 H54 V66 H46 V42 H36 Z" fill={PAPER} />
+        </svg>
+      </div>
+    ),
+    { width: size, height: size }
+  );
+}

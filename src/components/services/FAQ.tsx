@@ -1,17 +1,29 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { useT } from "@/components/i18n/I18nProvider";
-import { FAQ as ITEMS } from "@/lib/services";
+import { FAQ as SERVICES_FAQ, type FaqItem } from "@/lib/services";
+import type { StringKey } from "@/lib/strings";
 import { thock } from "@/lib/thock";
 
 /**
  * Full-width FAQ. Each question carries a number key you can actually press:
  * while the section owns the screen it claims the digits, and ↑/↓ walk the list.
+ * The answers are in the HTML while closed (height 0, not unmounted), so crawlers read them;
+ * each page that renders one also declares the same questions as a FAQPage in its JSON-LD.
  */
-export function FAQ() {
+export function FAQ({
+  items: ITEMS = SERVICES_FAQ,
+  title = "servicesPage.faq.title",
+  sub = "servicesPage.faq.sub",
+}: {
+  items?: FaqItem[];
+  title?: StringKey;
+  sub?: StringKey;
+}) {
   const t = useT();
+  const uid = useId();
   const rootRef = useRef<HTMLElement>(null);
   const [open, setOpen] = useState<number | null>(null);
   const openRef = useRef<number | null>(null);
@@ -73,14 +85,14 @@ export function FAQ() {
       window.removeEventListener("keydown", onKey);
       document.documentElement.dataset.faqFocus = "";
     };
-  }, []);
+  }, [ITEMS.length]);
 
   return (
     <section ref={rootRef} className="page-pad py-[var(--section-gap)]">
       <div className="grid gap-10 lg:grid-cols-[0.85fr_1.5fr] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <h2 className="t-display text-[clamp(2.4rem,5vw,4.6rem)]">{t("servicesPage.faq.title")}</h2>
-          <p className="t-lead mt-4 max-w-xs">{t("servicesPage.faq.sub")}</p>
+          <h2 className="t-display text-[clamp(2.4rem,5vw,4.6rem)]">{t(title)}</h2>
+          <p className="t-lead mt-4 max-w-xs">{t(sub)}</p>
           <div className="mt-10 hidden lg:block">
             <p className="text-sm" style={{ color: "var(--fg-dim)" }}>{t("servicesPage.faq.hint")}</p>
             <div className="mt-3 flex gap-2" aria-hidden="true">
@@ -107,7 +119,7 @@ export function FAQ() {
                   type="button"
                   onClick={() => toggle(i)}
                   aria-expanded={isOpen}
-                  aria-controls={`faq-${i}`}
+                  aria-controls={`${uid}-${i}`}
                   className="grid w-full grid-cols-[auto_1fr_auto] items-center gap-5 py-7 text-left lg:gap-7 lg:py-9"
                   data-cursor="hover"
                 >
@@ -127,7 +139,7 @@ export function FAQ() {
                   </span>
                 </button>
                 <div
-                  id={`faq-${i}`}
+                  id={`${uid}-${i}`}
                   ref={(el) => {
                     panels.current[i] = el;
                   }}

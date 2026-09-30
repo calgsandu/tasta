@@ -43,7 +43,7 @@ export const ROUTE_CATALOG = {
           "Four things: Next.js websites, process automation, AI integrations and Meta/Google Ads campaigns for companies in Moldova and Romania.",
       },
     },
-    lastModified: "2026-09-06",
+    lastModified: "2026-09-30",
     priority: 0.9,
     changeFrequency: "monthly",
   },
@@ -52,14 +52,16 @@ export const ROUTE_CATALOG = {
     copy: {
       ro: {
         title: "Proiecte: site-uri și aplicații web din Moldova — Tasta",
-        description: "Magazine online, platforme, aplicații de stoc și CRM construite de Tasta pentru afaceri din Moldova.",
+        description:
+          "Studii de caz Tasta: două magazine online, o platformă de esports și un catalog de piese auto cu CRM, construite în Next.js pentru afaceri din Moldova.",
       },
       en: {
         title: "Projects: websites and web apps from Moldova — Tasta",
-        description: "Online stores, platforms, stock apps and CRMs built by Tasta for businesses in Moldova.",
+        description:
+          "Tasta case studies: two online stores, an esports platform and an auto parts catalog with a CRM, built in Next.js for businesses in Moldova.",
       },
     },
-    lastModified: "2026-09-06",
+    lastModified: "2026-09-30",
     priority: 0.7,
     changeFrequency: "monthly",
   },
@@ -69,15 +71,15 @@ export const ROUTE_CATALOG = {
       ro: {
         title: "De unde vine Tasta: rebrandingul Codelix",
         description:
-          "Povestea numelui, echipa și cum lucrăm. Din septembrie 2026, Codelix Studio se numește Tasta.",
+          "Din septembrie 2026, Codelix Studio se numește Tasta. Povestea numelui, cine a fondat studioul din Chișinău și cum lucrăm cu firme din Moldova și România.",
       },
       en: {
         title: "Where Tasta comes from: the Codelix rebrand",
         description:
-          "The story behind the name, the team and how we work. Since September 2026, Codelix Studio is called Tasta.",
+          "Since September 2026, Codelix Studio is called Tasta. The story of the name, who founded the studio and how we work with clients in Moldova and Romania.",
       },
     },
-    lastModified: "2026-09-21",
+    lastModified: "2026-09-30",
     priority: 0.6,
     changeFrequency: "yearly",
   },
@@ -86,14 +88,16 @@ export const ROUTE_CATALOG = {
     copy: {
       ro: {
         title: "Contact: cere o ofertă pentru site sau automatizare — Tasta",
-        description: "Lasă-ne emailul și te contactăm noi în aceeași zi lucrătoare.",
+        description:
+          "Lasă-ne emailul și te contactăm în aceeași zi lucrătoare despre site-ul, automatizarea, integrarea AI sau campania ta. Tasta, studio digital din Chișinău.",
       },
       en: {
         title: "Contact: get a quote for a website or automation — Tasta",
-        description: "Leave your email and we get back to you within one working day.",
+        description:
+          "Leave your email and we get back to you within one working day about your website, automation, AI integration or ad campaign. Tasta, digital studio in Chișinău.",
       },
     },
-    lastModified: "2026-09-06",
+    lastModified: "2026-09-30",
     priority: 0.9,
     changeFrequency: "monthly",
   },

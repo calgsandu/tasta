@@ -4,7 +4,9 @@ import Image from "next/image";
 
 import { TransitionLink as Link } from "@/components/experience/TransitionLink";
 import { useI18n, useT } from "@/components/i18n/I18nProvider";
+import { FAQ } from "@/components/services/FAQ";
 import { localizedPath } from "@/lib/routes";
+import { ABOUT_FAQ } from "@/lib/services";
 import { SITE } from "@/lib/site";
 
 import aboutNume from "../../../public/img/about-nume.jpg";
@@ -78,6 +80,8 @@ export function AboutPage() {
           </dl>
         </div>
       </section>
+
+      <FAQ items={ABOUT_FAQ} title="about.faq.title" sub="about.faq.sub" />
 
       <section className="page-pad pb-[var(--section-gap)]">
         <p className="t-display text-[clamp(1.9rem,4vw,3.4rem)]">

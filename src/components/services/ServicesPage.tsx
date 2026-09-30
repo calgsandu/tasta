@@ -59,6 +59,7 @@ export function ServicesPage() {
           <br />
           <span style={{ color: "var(--caret)" }}>{t("servicesPage.intro2")}</span>
         </h1>
+        <p className="t-lead mt-6 max-w-xl">{t("servicesPage.lead")}</p>
         <div className="mt-10 flex gap-3">
           {SERVICES.map((s) => (
             <a

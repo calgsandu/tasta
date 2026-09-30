@@ -1,12 +1,13 @@
 import { LegalPage } from "@/components/legal/LegalPage";
 import { createPageMetadata } from "@/lib/metadata";
 import { SITE } from "@/lib/site";
+import { legalJsonLd } from "@/lib/structured-data";
 
 export const metadata = createPageMetadata("privacy", "en");
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy policy" updated="Updated: 6 September 2026">
+    <LegalPage jsonLd={legalJsonLd("privacy", "en")} title="Privacy policy" updated="Updated: 6 September 2026">
       <p>
         Short version: we collect very little, only so we can reply, and we
         never sell it. The full version is below.

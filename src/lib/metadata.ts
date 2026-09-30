@@ -1,10 +1,43 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { ROUTE_CATALOG, languageAlternates, type Locale, type RouteKey } from "@/lib/routes";
 import { SITE } from "@/lib/site";
 
 function absolute(path: string): string {
   return `${SITE.url}${path === "/" ? "" : path}`;
 }
+
+const OG_LOCALE: Record<Locale, string> = { ro: "ro_RO", en: "en_US" };
+
+/**
+ * Shared by both root layouts. Pages replace title, description, alternates and openGraph; the
+ * rest is inherited. `robots` lets Google show a large image preview and a snippet of any length,
+ * which is what AI Overviews and Discover quote from. The not-found pages replace it with noindex.
+ */
+export const rootMetadata: Metadata = {
+  metadataBase: new URL(SITE.url),
+  applicationName: SITE.name,
+  authors: [{ name: SITE.name, url: SITE.url }],
+  creator: SITE.name,
+  publisher: SITE.name,
+  category: "technology",
+  formatDetection: { email: false, address: false, telephone: false },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+};
+
+export const rootViewport: Viewport = {
+  themeColor: "#F4F0E7",
+  colorScheme: "light",
+};
 
 export function createPageMetadata(key: RouteKey, locale: Locale): Metadata {
   const route = ROUTE_CATALOG[key];
@@ -18,7 +51,6 @@ export function createPageMetadata(key: RouteKey, locale: Locale): Metadata {
   const url = absolute(path);
 
   return {
-    metadataBase: new URL(SITE.url),
     title: copy.title,
     description: copy.description,
     alternates: { canonical: url, languages },
@@ -27,8 +59,8 @@ export function createPageMetadata(key: RouteKey, locale: Locale): Metadata {
       description: copy.description,
       url,
       siteName: SITE.name,
-      locale: locale === "ro" ? "ro_RO" : "en_US",
-      alternateLocale: locale === "ro" && route.paths.en ? ["en_US"] : ["ro_RO"],
+      locale: OG_LOCALE[locale],
+      alternateLocale: locale === "ro" && route.paths.en ? [OG_LOCALE.en] : [OG_LOCALE.ro],
       type: "website",
     },
     twitter: { card: "summary_large_image", title: copy.title, description: copy.description },
@@ -42,12 +74,12 @@ export function createDetailMetadata(opts: {
   path: string;
   altPath: string;
   locale: Locale;
+  type?: "website" | "article";
 }): Metadata {
   const url = absolute(opts.path);
   const other = absolute(opts.altPath);
   const languages = opts.locale === "ro" ? { ro: url, en: other, "x-default": url } : { ro: other, en: url, "x-default": other };
   return {
-    metadataBase: new URL(SITE.url),
     title: opts.title,
     description: opts.description,
     alternates: { canonical: url, languages },
@@ -56,8 +88,9 @@ export function createDetailMetadata(opts: {
       description: opts.description,
       url,
       siteName: SITE.name,
-      locale: opts.locale === "ro" ? "ro_RO" : "en_US",
-      type: "website",
+      locale: OG_LOCALE[opts.locale],
+      alternateLocale: [OG_LOCALE[opts.locale === "ro" ? "en" : "ro"]],
+      type: opts.type ?? "website",
     },
     twitter: { card: "summary_large_image", title: opts.title, description: opts.description },
   };
