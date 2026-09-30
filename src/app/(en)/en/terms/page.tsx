@@ -2,12 +2,13 @@ import Link from "next/link";
 import { LegalPage } from "@/components/legal/LegalPage";
 import { createPageMetadata } from "@/lib/metadata";
 import { SITE } from "@/lib/site";
+import { legalJsonLd } from "@/lib/structured-data";
 
 export const metadata = createPageMetadata("terms", "en");
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of use" updated="Updated: 6 September 2026">
+    <LegalPage jsonLd={legalJsonLd("terms", "en")} title="Terms of use" updated="Updated: 6 September 2026">
       <p>
         By using this site you agree to the rules below. We kept them short and
         readable, because we dislike legalese as much as you do.

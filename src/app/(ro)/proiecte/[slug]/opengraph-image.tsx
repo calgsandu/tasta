@@ -4,7 +4,7 @@ import { STRINGS } from "@/lib/strings";
 
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
-export const alt = "Proiect";
+export const alt = "Studiu de caz Tasta";
 
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.id }));

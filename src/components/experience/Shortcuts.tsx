@@ -115,11 +115,14 @@ export function Shortcuts() {
         style={{ background: "color-mix(in srgb, var(--paper) 92%, transparent)" }}
         role="dialog"
         aria-modal="true"
+        aria-labelledby="shortcuts-title"
         aria-hidden={!open}
         onClick={() => setOpen(false)}
       >
         <div className="w-full max-w-md" onClick={(e) => e.stopPropagation()}>
-          <h2 className="t-display text-4xl">{t("sc.title")}</h2>
+          {/* Not a heading: the overlay is in every page's HTML, and an h2 here would put
+              "Shortcuts" into the outline of every page a crawler reads. */}
+          <p id="shortcuts-title" className="t-display text-4xl">{t("sc.title")}</p>
           <ul className="mt-8 flex flex-col gap-4">
             {[
               { keys: ["W", "A", "I", "⇧"], label: t("sc.services") },

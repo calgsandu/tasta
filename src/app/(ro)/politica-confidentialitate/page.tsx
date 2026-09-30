@@ -1,12 +1,13 @@
 import { LegalPage } from "@/components/legal/LegalPage";
 import { createPageMetadata } from "@/lib/metadata";
 import { SITE } from "@/lib/site";
+import { legalJsonLd } from "@/lib/structured-data";
 
 export const metadata = createPageMetadata("privacy", "ro");
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Politica de confidențialitate" updated="Actualizat: 6 septembrie 2026">
+    <LegalPage jsonLd={legalJsonLd("privacy", "ro")} title="Politica de confidențialitate" updated="Actualizat: 6 septembrie 2026">
       <p>
         Pe scurt: colectăm puține date, doar ca să-ți putem răspunde, și nu le
         vindem nimănui. Mai jos, versiunea completă.

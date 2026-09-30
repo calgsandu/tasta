@@ -2,12 +2,13 @@ import Link from "next/link";
 import { LegalPage } from "@/components/legal/LegalPage";
 import { createPageMetadata } from "@/lib/metadata";
 import { SITE } from "@/lib/site";
+import { legalJsonLd } from "@/lib/structured-data";
 
 export const metadata = createPageMetadata("terms", "ro");
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Termeni și condiții" updated="Actualizat: 6 septembrie 2026">
+    <LegalPage jsonLd={legalJsonLd("terms", "ro")} title="Termeni și condiții" updated="Actualizat: 6 septembrie 2026">
       <p>
         Folosind acest site, ești de acord cu regulile de mai jos. Le-am scris
         scurt și pe înțeles, pentru că și nouă ne displace limbajul de lemn.

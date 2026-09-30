@@ -1,11 +1,12 @@
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { ServiceDetail } from "@/components/services/ServiceDetail";
 import { createDetailMetadata } from "@/lib/metadata";
 import { detailPath } from "@/lib/routes";
 import { SERVICES } from "@/lib/services";
 import { SITE } from "@/lib/site";
 import { STRINGS } from "@/lib/strings";
-import { serializeJsonLd } from "@/lib/structured-data";
+import { serviceJsonLd } from "@/lib/structured-data";
 
 const LOCALE = "ro" as const;
 const ALT = "en" as const;
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const d = STRINGS[LOCALE];
   return createDetailMetadata({
     title: `${d[service.seoTitle]} — ${SITE.name}`,
-    description: d[service.lead],
+    description: d[service.metaDesc],
     path: detailPath("services", service.id, LOCALE),
     altPath: detailPath("services", service.id, ALT),
     locale: LOCALE,
@@ -32,24 +33,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const { slug } = await params;
   const service = SERVICES.find((s) => s.id === slug);
   if (!service) notFound();
-  const d = STRINGS[LOCALE];
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: d[service.title],
-    description: d[service.lead],
-    url: `${SITE.url}${detailPath("services", service.id, LOCALE)}`,
-    provider: { "@id": `${SITE.url}/#organization` },
-    areaServed: ["Republic of Moldova", "Romania"],
-    availableChannel: {
-      "@type": "ServiceChannel",
-      serviceUrl: `${SITE.url}${detailPath("services", service.id, LOCALE)}`,
-      availableLanguage: "Romanian",
-    },
-  };
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
+      <JsonLd data={serviceJsonLd(service.id, LOCALE)} />
       <ServiceDetail id={service.id} />
     </>
   );

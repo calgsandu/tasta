@@ -6,6 +6,7 @@ import { ProjectScreens } from "@/components/projects/ProjectScreens";
 import { ProjectStage } from "@/components/projects/ProjectStage";
 import { PROJECTS, type Project } from "@/lib/projects";
 import { detailPath, localizedPath } from "@/lib/routes";
+import { SERVICES } from "@/lib/services";
 import { STACK } from "@/lib/stack";
 import { thock } from "@/lib/thock";
 import { KeyLegend } from "@/components/brand/KeyLegend";
@@ -63,6 +64,17 @@ export function ProjectDetail({ project }: { project: Project }) {
                 </li>
               );
             })}
+          </ul>
+          <h2 className="t-display mt-10 text-[clamp(1.8rem,3.4vw,2.8rem)]">{t("projPage.services")}</h2>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {SERVICES.filter((s) => project.services.includes(s.id)).map((s) => (
+              <li key={s.id}>
+                <Link href={detailPath("services", s.id, lang)} className="btn-key btn-key--paper gap-2.5 px-3.5 py-2.5 text-[15px]" style={{ "--key-travel": "3px" } as React.CSSProperties} data-cursor="hover">
+                  <span aria-hidden="true"><KeyLegend ch={s.legend} /></span>
+                  {t(s.h1).replace(/\.$/, "")}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       </section>

@@ -3,7 +3,9 @@
 import Image from "next/image";
 import { TransitionLink as Link } from "@/components/experience/TransitionLink";
 import { useI18n, useT } from "@/components/i18n/I18nProvider";
-import { localizedPath } from "@/lib/routes";
+import { FAQ } from "@/components/services/FAQ";
+import { PROJECTS } from "@/lib/projects";
+import { detailPath, localizedPath } from "@/lib/routes";
 import { SERVICES, type ServiceId } from "@/lib/services";
 import { KeyLegend } from "@/components/brand/KeyLegend";
 
@@ -11,13 +13,16 @@ export function ServiceDetail({ id }: { id: ServiceId }) {
   const t = useT();
   const { lang } = useI18n();
   const service = SERVICES.find((s) => s.id === id)!;
+  const projects = PROJECTS.filter((p) => p.services.includes(id));
+  const others = SERVICES.filter((s) => s.id !== id);
 
   return (
     <article>
       <section className="page-pad grid items-end gap-10 pb-14 pt-32 lg:grid-cols-2 lg:gap-16 lg:pt-36">
         <div>
           <span className="key w-16 text-3xl lg:w-20 lg:text-4xl"><KeyLegend ch={service.legend} /></span>
-          <h1 className="t-display mt-6 text-[clamp(3rem,8vw,6.5rem)]">{t(service.title)}</h1>
+          {/* The key says which service this is; the h1 says it in the words people search with. */}
+          <h1 className="t-display mt-6 text-[clamp(2.6rem,6vw,5.2rem)]">{t(service.h1)}</h1>
           <p className="t-lead mt-5 max-w-md">{t(service.lead)}</p>
           <Link href={localizedPath("contact", lang)} className="btn-key btn-key--enter mt-8" data-cursor="hover">
             {t("svcPage.cta")} <span aria-hidden="true"><KeyLegend ch="↵" /></span>
@@ -50,6 +55,46 @@ export function ServiceDetail({ id }: { id: ServiceId }) {
             {t(service.who)}
           </p>
         </div>
+      </section>
+
+      {projects.length > 0 && (
+        <section className="chapter-ink page-pad py-[var(--section-gap)]">
+          <h2 className="t-display text-[clamp(2rem,4.4vw,3.6rem)]">{t("svcPage.projects")}</h2>
+          <ul className="mt-8">
+            {projects.map((p) => (
+              <li key={p.id} className="hairline">
+                <Link
+                  href={detailPath("projects", p.id, lang)}
+                  className="grid gap-2 py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:items-baseline md:gap-10"
+                  data-cursor="hover"
+                >
+                  <span className="t-display text-[clamp(1.6rem,3vw,2.4rem)]">
+                    {p.name} <KeyLegend ch="→" />
+                  </span>
+                  <span className="text-lg" style={{ color: "var(--fg-dim)" }}>
+                    {t(p.blurb)}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <FAQ items={service.faq} title="svcPage.faq" />
+
+      <section className="page-pad pb-[var(--section-gap)]">
+        <h2 className="t-display text-[clamp(1.8rem,3.4vw,2.6rem)]">{t("svcPage.more")}</h2>
+        <ul className="mt-6 flex flex-wrap gap-3">
+          {others.map((s) => (
+            <li key={s.id}>
+              <Link href={detailPath("services", s.id, lang)} className="btn-key btn-key--paper gap-3" data-cursor="hover">
+                <span aria-hidden="true"><KeyLegend ch={s.legend} /></span>
+                {t(s.h1).replace(/\.$/, "")}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
     </article>
   );
