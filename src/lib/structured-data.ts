@@ -1,16 +1,19 @@
 import type { StaticImageData } from "next/image";
+import aboutStudio from "../../public/img/about-studio.jpg";
+import studioImg from "../../public/img/studio.jpg";
+import { GUIDES, type Guide, type GuideFaqItem } from "@/lib/guides";
 import type { Project } from "@/lib/projects";
 import { PROJECTS } from "@/lib/projects";
 import { ROUTE_CATALOG, detailPath, localizedPath, type Locale, type RouteKey } from "@/lib/routes";
-import { ABOUT_FAQ, FAQ, SERVICES, type FaqItem, type ServiceId } from "@/lib/services";
+import { ABOUT_FAQ, FAQ, PROCESS_STEPS, SERVICES, type FaqItem, type ServiceId } from "@/lib/services";
 import { SITE } from "@/lib/site";
 import { STACK } from "@/lib/stack";
 import { STRINGS } from "@/lib/strings";
 
 /*
  * One entity graph for the whole site. Every node that is referred to from more than one page has
- * a stable @id, so the organization, its founder, each service and each project is the same thing
- * wherever a crawler or an assistant meets it, in either language.
+ * a stable @id, so the organization, its founder, each service, each project and each guide is the
+ * same entity wherever a crawler or an assistant meets it, in either language.
  */
 
 function absolute(path: string): string {
@@ -36,12 +39,14 @@ const WEBSITE_ID = `${SITE.url}/#website`;
 const FOUNDER_ID = `${SITE.url}/#founder`;
 const LOGO_ID = `${SITE.url}/#logo`;
 
-/** Services and projects are keyed off their Romanian URL, the default locale's, in both languages. */
+/** Services, projects and guides are keyed off their Romanian URL in both languages. */
 export const serviceEntityId = (id: ServiceId) => nodeId(detailPath("services", id, "ro"), "service");
 export const projectEntityId = (id: string) => nodeId(detailPath("projects", id, "ro"), "project");
+export const guideEntityId = (id: string) => nodeId(detailPath("guides", id, "ro"), "article");
 
 const MOLDOVA = { "@type": "Country", name: "Republic of Moldova", sameAs: "https://en.wikipedia.org/wiki/Moldova" };
 const ROMANIA = { "@type": "Country", name: "Romania", sameAs: "https://en.wikipedia.org/wiki/Romania" };
+const EUROPEAN_UNION = { "@type": "Place", name: "European Union", sameAs: "https://en.wikipedia.org/wiki/European_Union" };
 const CHISINAU = {
   "@type": "City",
   name: "Chișinău",
@@ -52,20 +57,20 @@ const CHISINAU = {
 const KNOWS_ABOUT = [
   "Web development",
   "Next.js",
+  "React",
+  "TypeScript",
+  "PostgreSQL",
   "E-commerce",
+  "Online stores",
+  "maib online card payments",
   "Technical SEO",
   "UI/UX design",
   "Business process automation",
+  "B2B catalog synchronization",
+  "Custom CRM and invoicing",
   "n8n",
   "Make",
   "API integration",
-  "Artificial intelligence",
-  "Large language models",
-  "Retrieval-augmented generation",
-  "AI agents",
-  "Meta Ads",
-  "Google Ads",
-  "Conversion tracking",
 ];
 
 function graph(nodes: object[]) {
@@ -85,6 +90,7 @@ export function siteJsonLd(locale: Locale) {
     email: SITE.email,
     description: locale === "ro" ? SITE.description : SITE.descriptionEn,
     slogan: d["footer.tagline"],
+    priceRange: SITE.priceRange,
     logo: {
       "@type": "ImageObject",
       "@id": LOGO_ID,
@@ -94,18 +100,19 @@ export function siteJsonLd(locale: Locale) {
       height: 512,
       caption: SITE.name,
     },
-    image: { "@id": LOGO_ID },
+    image: [{ "@id": LOGO_ID }, image(aboutStudio), image(studioImg)],
     foundingDate: SITE.foundingDate,
     foundingLocation: CHISINAU,
     founder: { "@id": FOUNDER_ID },
     address: { "@type": "PostalAddress", addressLocality: SITE.locality, addressCountry: SITE.country },
-    areaServed: [MOLDOVA, ROMANIA],
+    geo: { "@type": "GeoCoordinates", latitude: 47.0105, longitude: 28.8638 },
+    areaServed: [MOLDOVA, ROMANIA, EUROPEAN_UNION],
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "sales",
       email: SITE.email,
       availableLanguage: ["Romanian", "English"],
-      areaServed: ["MD", "RO"],
+      areaServed: ["MD", "RO", "EU"],
     },
     knowsAbout: KNOWS_ABOUT,
     knowsLanguage: ["ro", "en"],
@@ -114,6 +121,13 @@ export function siteJsonLd(locale: Locale) {
       name: d["nav.services"],
       itemListElement: SERVICES.map((s) => ({
         "@type": "Offer",
+        priceCurrency: "EUR",
+        priceSpecification: {
+          "@type": "PriceSpecification",
+          priceCurrency: "EUR",
+          minPrice: s.minPrice,
+          maxPrice: s.maxPrice,
+        },
         itemOffered: {
           "@type": "Service",
           "@id": serviceEntityId(s.id),
@@ -128,8 +142,9 @@ export function siteJsonLd(locale: Locale) {
     "@type": "Person",
     "@id": FOUNDER_ID,
     name: SITE.founder,
-    jobTitle: locale === "ro" ? "Fondator" : "Founder",
+    jobTitle: locale === "ro" ? "Fondator & dezvoltator software" : "Founder & software engineer",
     worksFor: { "@id": ORG_ID },
+    knowsAbout: KNOWS_ABOUT,
     ...(SITE.founderSameAs.length ? { sameAs: SITE.founderSameAs } : {}),
   };
   const website = {
@@ -183,6 +198,10 @@ function webPage(opts: {
     inLanguage: locale,
     isPartOf: { "@id": WEBSITE_ID },
     publisher: { "@id": ORG_ID },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["main h1", "main .t-lead"],
+    },
     ...(mainEntity ? { mainEntity } : {}),
     ...(dateModified ? { dateModified } : {}),
     ...(trail ? { breadcrumb: { "@id": nodeId(path, "breadcrumb") } } : {}),
@@ -192,6 +211,14 @@ function webPage(opts: {
 
 function faqPage(path: string, locale: Locale, items: FaqItem[]) {
   const d = STRINGS[locale];
+  return rawFaqPage(
+    path,
+    locale,
+    items.map((item) => ({ q: d[item.q], a: d[item.a] }))
+  );
+}
+
+function rawFaqPage(path: string, locale: Locale, items: GuideFaqItem[]) {
   return {
     "@type": "FAQPage",
     "@id": nodeId(path, "faq"),
@@ -199,8 +226,8 @@ function faqPage(path: string, locale: Locale, items: FaqItem[]) {
     isPartOf: { "@id": nodeId(path, "webpage") },
     mainEntity: items.map((item) => ({
       "@type": "Question",
-      name: d[item.q],
-      acceptedAnswer: { "@type": "Answer", text: d[item.a] },
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
     })),
   };
 }
@@ -225,7 +252,6 @@ function crumb(key: RouteKey, locale: Locale, name: string): Crumb {
 
 /* ── Pages ─────────────────────────────────────────────────────────────────── */
 
-/** The home page is the organization's main page, so the entity query lands here. */
 export function homeJsonLd(locale: Locale) {
   return graph(catalogPage("home", locale, "WebPage", { mainEntity: { "@id": ORG_ID } }));
 }
@@ -243,12 +269,33 @@ export function servicesJsonLd(locale: Locale) {
       url: absolute(detailPath("services", s.id, locale)),
     })),
   };
+  const howTo = {
+    "@type": "HowTo",
+    "@id": nodeId(path, "process"),
+    name: plain(d["process.title"]),
+    description: d["process.sub"],
+    inLanguage: locale,
+    estimatedCost: {
+      "@type": "MonetaryAmount",
+      currency: "EUR",
+      minValue: 200,
+      maxValue: 1500,
+    },
+    step: PROCESS_STEPS.map((st, i) => ({
+      "@type": "HowToStep",
+      position: i + 1,
+      name: d[st.title],
+      text: d[st.body],
+      url: `${absolute(path)}#cum-lucram`,
+    })),
+  };
   return graph([
     ...catalogPage("services", locale, "CollectionPage", {
       trail: [crumb("services", locale, d["nav.services"])],
       mainEntity: { "@id": list["@id"] },
     }),
     list,
+    howTo,
     faqPage(path, locale, FAQ),
   ]);
 }
@@ -264,12 +311,19 @@ export function serviceJsonLd(id: ServiceId, locale: Locale) {
     name,
     alternateName: d[s.title],
     serviceType: s.serviceType,
-    description: `${d[s.metaDesc]} ${d[s.body[0]!]}`,
+    description: `${d[s.metaDesc]} ${d[s.body[0]!]} ${d[s.body[2] ?? s.body[1]!]}`,
     url: absolute(path),
     image: image(s.img),
     provider: { "@id": ORG_ID },
-    areaServed: [MOLDOVA, ROMANIA],
+    areaServed: [MOLDOVA, ROMANIA, EUROPEAN_UNION],
     audience: { "@type": "BusinessAudience", audienceType: d[s.who] },
+    offers: {
+      "@type": "AggregateOffer",
+      priceCurrency: "EUR",
+      lowPrice: s.minPrice,
+      highPrice: s.maxPrice,
+      offerCount: s.deliverables.length,
+    },
     availableChannel: {
       "@type": "ServiceChannel",
       serviceUrl: absolute(path),
@@ -329,14 +383,17 @@ export function projectJsonLd(p: Project, locale: Locale) {
     "@id": projectEntityId(p.id),
     name: p.name,
     headline: d[p.seoTitle],
-    description: d[p.summary],
+    description: `${d[p.summary]} ${d[p.story[0]!]}`,
     genre: d[p.kind],
     url: absolute(path),
     ...(p.url ? { sameAs: p.url } : {}),
     image: images.map(image),
     dateCreated: p.year,
+    datePublished: `${p.year}-01-01`,
+    dateModified: ROUTE_CATALOG.projects.lastModified,
+    locationCreated: CHISINAU,
     creator: { "@id": ORG_ID },
-    author: { "@id": ORG_ID },
+    author: { "@id": FOUNDER_ID },
     about: p.services.map((id) => ({ "@id": serviceEntityId(id) })),
     keywords: p.stack.map((id) => STACK[id].name).join(", "),
     inLanguage: locale,
@@ -352,6 +409,67 @@ export function projectJsonLd(p: Project, locale: Locale) {
       dateModified: ROUTE_CATALOG.projects.lastModified,
     }),
     work,
+  ]);
+}
+
+export function guidesJsonLd(locale: Locale) {
+  const d = STRINGS[locale];
+  const path = localizedPath("guides", locale);
+  const list = {
+    "@type": "ItemList",
+    "@id": nodeId(path, "guides"),
+    itemListElement: GUIDES.map((g, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: plain(g.copy[locale].h1),
+      url: absolute(detailPath("guides", g.id, locale)),
+    })),
+  };
+  return graph([
+    ...catalogPage("guides", locale, "CollectionPage", {
+      trail: [crumb("guides", locale, d["nav.guides"])],
+      mainEntity: { "@id": list["@id"] },
+    }),
+    list,
+  ]);
+}
+
+export function guideJsonLd(g: Guide, locale: Locale) {
+  const d = STRINGS[locale];
+  const c = g.copy[locale];
+  const path = detailPath("guides", g.id, locale);
+  const name = plain(c.h1);
+  const article = {
+    "@type": "TechArticle",
+    "@id": guideEntityId(g.id),
+    headline: name,
+    description: c.metaDesc,
+    articleSection: c.kicker,
+    url: absolute(path),
+    datePublished: g.publishedAt,
+    dateModified: g.updatedAt,
+    inLanguage: locale,
+    author: { "@id": FOUNDER_ID },
+    publisher: { "@id": ORG_ID },
+    isPartOf: { "@id": WEBSITE_ID },
+    about: [
+      { "@id": serviceEntityId(g.serviceId) },
+      ...g.projectIds.map((pid) => ({ "@id": projectEntityId(pid) })),
+    ],
+    keywords: g.keywords.join(", "),
+  };
+  return graph([
+    ...webPage({
+      path,
+      locale,
+      name: `${c.seoTitle} — ${SITE.name}`,
+      description: c.metaDesc,
+      trail: [crumb("guides", locale, d["nav.guides"]), { name: c.seoTitle, path }],
+      mainEntity: { "@id": article["@id"] },
+      dateModified: g.updatedAt,
+    }),
+    article,
+    rawFaqPage(path, locale, c.faq),
   ]);
 }
 

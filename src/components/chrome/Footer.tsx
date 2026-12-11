@@ -21,9 +21,10 @@ export function Footer() {
           <a href={`mailto:${SITE.email}`} className="btn-text" data-cursor="hover">
             {SITE.email}
           </a>
-          <div className="flex gap-5">
+          <div className="flex flex-wrap gap-5">
             <Link href={localizedPath("services", lang)} className="btn-text">{t("nav.services")}</Link>
             <Link href={localizedPath("projects", lang)} className="btn-text">{t("nav.projects")}</Link>
+            <Link href={localizedPath("guides", lang)} className="btn-text">{t("nav.guides")}</Link>
             <Link href={localizedPath("about", lang)} className="btn-text">{t("nav.about")}</Link>
             <Link href={localizedPath("contact", lang)} className="btn-text">{t("nav.contact")}</Link>
           </div>
@@ -33,7 +34,9 @@ export function Footer() {
         {/* Prerendered pages carry the year they were built in; over New Year the client would
             render a different one and fail hydration, so the built value is the one that stands. */}
         <span suppressHydrationWarning>© {new Date().getFullYear()} {t("footer.rights")}</span>
-        <span className="flex gap-4">
+        <span className="flex flex-wrap gap-4">
+          <a href={SITE.founderGithub} target="_blank" rel="noopener me">GitHub</a>
+          <a href={SITE.founderLinkedin} target="_blank" rel="noopener me">LinkedIn</a>
           <Link href={localizedPath("privacy", lang)}>{t("footer.privacy")}</Link>
           <Link href={localizedPath("terms", lang)}>{t("footer.terms")}</Link>
         </span>

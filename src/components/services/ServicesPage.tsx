@@ -7,8 +7,9 @@ import skyline from "../../../public/img/skyline.jpg";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { LazyVideo } from "@/components/chrome/LazyVideo";
 import { useT } from "@/components/i18n/I18nProvider";
-import { SERVICES } from "@/lib/services";
+import { PROCESS_STEPS, SERVICES } from "@/lib/services";
 import { FAQ } from "@/components/services/FAQ";
 import { thock } from "@/lib/thock";
 import { go } from "@/components/experience/PageCurtain";
@@ -80,7 +81,7 @@ export function ServicesPage() {
       </section>
       <div className="page-pad">
         <div className="relative aspect-[16/9] overflow-hidden rounded-2xl lg:aspect-[21/9]">
-          <Image src={skyline} alt="" fill sizes="100vw" placeholder="blur" className="object-cover" priority />
+          <Image src={skyline} alt={t("servicesPage.skylineAlt")} fill sizes="100vw" placeholder="blur" className="object-cover" priority />
         </div>
       </div>
 
@@ -92,9 +93,10 @@ export function ServicesPage() {
         >
           <div className={i % 2 ? "lg:order-2" : ""}>
             <span className={`key svc-reveal w-20 text-4xl md:w-28 md:text-6xl ${i % 2 ? "key--paper" : ""}`}><KeyLegend ch={s.legend} /></span>
-            <h2 className="svc-reveal t-display mt-8 text-[clamp(2.6rem,6vw,5.5rem)]">{t(s.title)}</h2>
+            <h2 className="svc-reveal t-display mt-8 text-[clamp(2.2rem,4.6vw,4.4rem)]">{t(s.h1).replace(/\.$/, "")}</h2>
             <p className="svc-reveal t-lead mt-4 max-w-md">{t(s.line)}</p>
-            <ul className="svc-reveal mt-8 grid max-w-md grid-cols-2 gap-x-6 gap-y-3 text-base font-medium">
+            <p className="svc-reveal t-display mt-5 text-[clamp(1.4rem,2.5vw,2rem)]">{t(s.price)}</p>
+            <ul className="svc-reveal mt-7 grid max-w-md grid-cols-2 gap-x-6 gap-y-3 text-base font-medium">
               {s.deliverables.map((d) => (
                 <li key={d} className="hairline pt-3">{t(d)}</li>
               ))}
@@ -104,14 +106,31 @@ export function ServicesPage() {
             </TransitionLink>
           </div>
           <div className={`relative aspect-[3/2] overflow-hidden rounded-2xl ${i % 2 ? "lg:order-1" : ""}`}>
-            {s.id === "auto" || s.id === "ai" ? (
-              <video className="svc-img absolute inset-0 h-full w-full scale-[1.12] object-cover" autoPlay muted loop playsInline poster={s.img.src} src={`/video/${s.id}.mp4`} />
+            {s.id === "auto" ? (
+              <>
+                <LazyVideo className="svc-img absolute inset-0 h-full w-full scale-[1.12] object-cover" poster={s.img.src} src={`/video/${s.id}.mp4`} />
+                <Image src={s.img} alt={t(s.imgAlt)} fill sizes="(min-width:1024px) 50vw, 100vw" placeholder="blur" className="svc-img -z-10 scale-[1.12] object-cover" />
+              </>
             ) : (
-              <Image src={s.img} alt="" fill sizes="(min-width:1024px) 50vw, 100vw" placeholder="blur" className="svc-img scale-[1.12] object-cover" />
+              <Image src={s.img} alt={t(s.imgAlt)} fill sizes="(min-width:1024px) 50vw, 100vw" placeholder="blur" className="svc-img scale-[1.12] object-cover" />
             )}
           </div>
         </section>
       ))}
+
+      <section className="page-pad py-[var(--section-gap)]" id="cum-lucram">
+        <h2 className="t-display text-[clamp(2.4rem,5vw,4.6rem)]">{t("process.title")}</h2>
+        <p className="t-lead mt-4 max-w-xl">{t("process.sub")}</p>
+        <ol className="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+          {PROCESS_STEPS.map((step, idx) => (
+            <li key={step.title} className="hairline pt-6">
+              <span className="key w-12 text-lg" aria-hidden="true">{idx + 1}</span>
+              <h3 className="t-display mt-5 text-[clamp(1.4rem,2.2vw,1.9rem)]">{t(step.title)}</h3>
+              <p className="mt-3 text-base" style={{ color: "var(--fg-dim)" }}>{t(step.body)}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
 
       <FAQ />
     </div>

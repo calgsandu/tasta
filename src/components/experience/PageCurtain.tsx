@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { gsap } from "gsap";
 import { scrollToTarget } from "@/components/experience/SmoothScroll";
 import { useT } from "@/components/i18n/I18nProvider";
-import { routeFromPath, type RouteKey } from "@/lib/routes";
+import { detailFromPath, routeFromPath, type RouteKey } from "@/lib/routes";
 import type { StringKey } from "@/lib/strings";
 import { typeWord } from "@/lib/key-typing";
 import { thock } from "@/lib/thock";
@@ -28,6 +28,7 @@ const LABEL: Record<RouteKey, StringKey> = {
   home: "sc.home",
   services: "nav.services",
   projects: "nav.projects",
+  guides: "nav.guides",
   about: "nav.about",
   contact: "nav.contact",
   privacy: "footer.privacy",
@@ -95,7 +96,8 @@ export function PageCurtain() {
       routeReady.current = false;
       typed.current = false;
       const route = routeFromPath(path || "/");
-      const word = (route ? t(LABEL[route.key]) : path.replace(/^\//, "")).toLowerCase();
+      const detail = route ? null : detailFromPath(path || "/");
+      const word = (route ? t(LABEL[route.key]) : detail ? detail.slug : path.replace(/^\//, "")).toLowerCase();
       thock();
       typing.current?.kill();
       const tl = gsap.timeline({
@@ -122,7 +124,7 @@ export function PageCurtain() {
   }, [router, t]);
 
   return (
-    <div ref={ref} className="pointer-events-none fixed inset-0 z-[150] grid place-items-center" style={{ background: "var(--ink)", color: "var(--paper)" }} aria-hidden="true">
+    <div ref={ref} className="pointer-events-none fixed inset-0 z-[150] grid translate-y-full place-items-center" style={{ background: "var(--ink)", color: "var(--paper)" }} aria-hidden="true">
       <div className="pc-row flex items-center gap-4 opacity-0 md:gap-5">
         <div className="pc-key key key--paper w-14 text-xl md:w-[4.5rem] md:text-2xl" style={{ "--key-travel": "6px" } as React.CSSProperties}>
           <span className="pc-legend">T</span>

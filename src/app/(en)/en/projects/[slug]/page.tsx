@@ -3,7 +3,7 @@ import { ProjectDetail } from "@/components/projects/ProjectDetail";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { createDetailMetadata } from "@/lib/metadata";
 import { PROJECTS } from "@/lib/projects";
-import { detailPath } from "@/lib/routes";
+import { ROUTE_CATALOG, detailPath } from "@/lib/routes";
 import { SITE } from "@/lib/site";
 import { STRINGS } from "@/lib/strings";
 import { projectJsonLd } from "@/lib/structured-data";
@@ -27,6 +27,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     altPath: detailPath("projects", project.id, ALT),
     locale: LOCALE,
     type: "article",
+    publishedTime: `${project.year}-01-01`,
+    modifiedTime: ROUTE_CATALOG.projects.lastModified,
   });
 }
 

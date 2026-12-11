@@ -4,6 +4,7 @@ import { TransitionLink as Link } from "@/components/experience/TransitionLink";
 import { useI18n, useT } from "@/components/i18n/I18nProvider";
 import { ProjectScreens } from "@/components/projects/ProjectScreens";
 import { ProjectStage } from "@/components/projects/ProjectStage";
+import { GUIDES } from "@/lib/guides";
 import { PROJECTS, type Project } from "@/lib/projects";
 import { detailPath, localizedPath } from "@/lib/routes";
 import { SERVICES } from "@/lib/services";
@@ -16,6 +17,7 @@ export function ProjectDetail({ project }: { project: Project }) {
   const { lang } = useI18n();
   const index = PROJECTS.findIndex((p) => p.id === project.id);
   const next = PROJECTS[(index + 1) % PROJECTS.length]!;
+  const relatedGuides = GUIDES.filter((g) => g.projectIds.includes(project.id));
 
   return (
     <article>
@@ -38,6 +40,17 @@ export function ProjectDetail({ project }: { project: Project }) {
       <div className="page-pad">
         <ProjectStage p={project} sizes="(min-width:1280px) 1100px, 100vw" />
       </div>
+
+      <section className="page-pad grid gap-12 pt-[var(--section-gap)] lg:grid-cols-[0.85fr_1.35fr] lg:gap-16">
+        <h2 className="t-display text-[clamp(1.8rem,3.4vw,2.8rem)]">{t("projPage.contextTitle")}</h2>
+        <div className="max-w-[62ch] text-lg" style={{ color: "var(--fg-dim)" }}>
+          {project.story.map((k) => (
+            <p key={k} className="mt-5 first:mt-0">
+              {t(k)}
+            </p>
+          ))}
+        </div>
+      </section>
 
       <section className="page-pad grid gap-12 py-[var(--section-gap)] lg:grid-cols-2 lg:gap-16">
         <div>
@@ -76,6 +89,20 @@ export function ProjectDetail({ project }: { project: Project }) {
               </li>
             ))}
           </ul>
+          {relatedGuides.length > 0 && (
+            <>
+              <h2 className="t-display mt-10 text-[clamp(1.8rem,3.4vw,2.8rem)]">{t("projPage.guides")}</h2>
+              <ul className="mt-4">
+                {relatedGuides.map((g) => (
+                  <li key={g.id} className="hairline py-3">
+                    <Link href={detailPath("guides", g.id, lang)} className="btn-text text-base" data-cursor="hover">
+                      {g.copy[lang].h1.replace(/\.$/, "")} <KeyLegend ch="→" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </div>
       </section>
 

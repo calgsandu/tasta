@@ -17,6 +17,7 @@ gsap.registerPlugin(ScrollTrigger);
 const NAV = [
   { route: "services", key: "nav.services" },
   { route: "projects", key: "nav.projects" },
+  { route: "guides", key: "nav.guides" },
   { route: "about", key: "nav.about" },
   { route: "contact", key: "nav.contact" },
 ] as const;

@@ -54,7 +54,7 @@ export function Manifesto() {
           <span className="caret" aria-hidden="true" />
         </h2>
         <div className="relative aspect-[16/10] overflow-hidden rounded-2xl lg:aspect-[4/3]">
-          <Image src={keyInverse} alt="" fill sizes="(min-width:768px) 40vw, 100vw" placeholder="blur" className="m-img scale-[1.2] object-cover" />
+          <Image src={keyInverse} alt={t("manifesto.imgAlt")} fill sizes="(min-width:768px) 40vw, 100vw" placeholder="blur" className="m-img scale-[1.2] object-cover" />
         </div>
       </div>
     </section>

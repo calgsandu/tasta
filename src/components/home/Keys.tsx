@@ -83,7 +83,7 @@ export function Keys() {
   const svc = SERVICES[active]!;
 
   return (
-    <section ref={rootRef} className="relative lg:h-[380vh]" id="keys">
+    <section ref={rootRef} className="relative lg:h-[220vh]" id="keys">
       {/* Desktop stage */}
       <div className="page-pad sticky top-0 hidden h-[100dvh] flex-col justify-center lg:flex">
         <h2 className="t-display text-[clamp(2.5rem,5vw,4.5rem)]">{t("keys.title")}</h2>
@@ -118,7 +118,7 @@ export function Keys() {
               </Link>
             </div>
             <div className="relative aspect-[3/2] w-[clamp(220px,30vw,440px)] overflow-hidden rounded-2xl">
-              <Image src={svc.img} alt="" fill sizes="30vw" placeholder="blur" className="object-cover" />
+              <Image src={svc.img} alt={t(svc.imgAlt)} fill sizes="30vw" placeholder="blur" className="object-cover" />
             </div>
           </div>
         </div>
@@ -131,7 +131,7 @@ export function Keys() {
           <Link key={s.id} href={detailPath("services", s.id, lang)} className="grid grid-cols-[72px_1fr] items-start gap-5 md:grid-cols-[88px_1fr]">
             <span className="key w-[72px] text-3xl md:w-[88px] md:text-4xl"><KeyLegend ch={s.legend} /></span>
             <span>
-              <span className="t-display block text-3xl">{t(s.title)}</span>
+              <h3 className="t-display block text-3xl">{t(s.title)}</h3>
               <span className="mt-2 block" style={{ color: "var(--fg-dim)" }}>{t(s.line)}</span>
             </span>
           </Link>

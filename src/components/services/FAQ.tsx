@@ -13,20 +13,25 @@ import { thock } from "@/lib/thock";
  * The answers are in the HTML while closed (height 0, not unmounted), so crawlers read them;
  * each page that renders one also declares the same questions as a FAQPage in its JSON-LD.
  */
+const CLOSED_STYLE = { height: 0, opacity: 0 } as const;
+
 export function FAQ({
   items: ITEMS = SERVICES_FAQ,
+  rawItems,
   title = "servicesPage.faq.title",
   sub = "servicesPage.faq.sub",
 }: {
   items?: FaqItem[];
+  rawItems?: { q: string; a: string }[];
   title?: StringKey;
   sub?: StringKey;
 }) {
   const t = useT();
+  const resolved = rawItems ?? ITEMS.map((f) => ({ q: t(f.q), a: t(f.a) }));
   const uid = useId();
   const rootRef = useRef<HTMLElement>(null);
-  const [open, setOpen] = useState<number | null>(null);
-  const openRef = useRef<number | null>(null);
+  const [open, setOpen] = useState<number | null>(0);
+  const openRef = useRef<number | null>(0);
   const panels = useRef<(HTMLDivElement | null)[]>([]);
 
   const toggle = (i: number) => {
@@ -67,7 +72,7 @@ export function FAQ({
       if (tag === "INPUT" || tag === "TEXTAREA") return;
 
       const digit = Number(e.key);
-      if (digit >= 1 && digit <= ITEMS.length) {
+      if (digit >= 1 && digit <= resolved.length) {
         e.preventDefault();
         toggle(digit - 1);
         return;
@@ -75,8 +80,8 @@ export function FAQ({
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault();
         const step = e.key === "ArrowDown" ? 1 : -1;
-        const from = openRef.current ?? (step === 1 ? -1 : ITEMS.length);
-        toggle((from + step + ITEMS.length) % ITEMS.length);
+        const from = openRef.current ?? (step === 1 ? -1 : resolved.length);
+        toggle((from + step + resolved.length) % resolved.length);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -85,7 +90,7 @@ export function FAQ({
       window.removeEventListener("keydown", onKey);
       document.documentElement.dataset.faqFocus = "";
     };
-  }, [ITEMS.length]);
+  }, [resolved.length]);
 
   return (
     <section ref={rootRef} className="page-pad py-[var(--section-gap)]">
@@ -96,7 +101,7 @@ export function FAQ({
           <div className="mt-10 hidden lg:block">
             <p className="text-sm" style={{ color: "var(--fg-dim)" }}>{t("servicesPage.faq.hint")}</p>
             <div className="mt-3 flex gap-2" aria-hidden="true">
-              {ITEMS.map((_, i) => (
+              {resolved.map((_, i) => (
                 <span
                   key={i}
                   className={`key ${open === i ? "is-pressed key--caret" : "key--paper"} w-10 text-sm`}
@@ -111,7 +116,7 @@ export function FAQ({
         </div>
 
         <ul>
-          {ITEMS.map((f, i) => {
+          {resolved.map((f, i) => {
             const isOpen = open === i;
             return (
               <li key={f.q} className="hairline">
@@ -129,7 +134,7 @@ export function FAQ({
                   >
                     {i + 1}
                   </span>
-                  <span className="t-display text-[clamp(1.25rem,2.4vw,2.1rem)]">{t(f.q)}</span>
+                  <span className="t-display text-[clamp(1.25rem,2.4vw,2.1rem)]">{f.q}</span>
                   <span
                     className={`key key--paper w-10 shrink-0 text-base transition-transform duration-500 ease-[var(--ease-out-expo)] lg:w-11 ${isOpen ? "is-pressed rotate-45" : ""}`}
                     style={{ "--key-travel": "2px" } as React.CSSProperties}
@@ -143,15 +148,15 @@ export function FAQ({
                   ref={(el) => {
                     panels.current[i] = el;
                   }}
-                  className="overflow-hidden"
-                  style={{ height: 0, opacity: 0 }}
+                  className="faq-panel overflow-hidden"
+                  style={i === 0 ? undefined : CLOSED_STYLE}
                   aria-hidden={!isOpen}
                 >
                   <p
                     className="max-w-[58ch] pb-9 text-lg lg:pl-[5.25rem] lg:text-xl"
                     style={{ color: "var(--fg-dim)" }}
                   >
-                    {t(f.a)}
+                    {f.a}
                   </p>
                 </div>
               </li>

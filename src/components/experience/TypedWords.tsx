@@ -11,23 +11,24 @@ export function TypedWords({ words, className }: { words: string[]; className?: 
   useGSAP(
     () => {
       const el = ref.current;
-      if (!el) return;
+      if (!el || words.length === 0) return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         el.textContent = words[0] ?? "";
         return;
       }
-      // The first word ships in the HTML so the h1 is not empty for crawlers; the
-      // timeline types it from scratch, so clear it before the first frame paints.
-      el.textContent = "";
-      const tl = gsap.timeline({ repeat: -1, delay: 0.9 });
-      for (const word of words) {
-        const chars = Array.from(word);
-        chars.forEach((_, i) => tl.call(() => (el.textContent = chars.slice(0, i + 1).join("")), [], `+=${i === 0 ? 0 : 0.065}`));
-        tl.to({}, { duration: 1.7 });
-        for (let i = chars.length - 1; i >= 0; i--) {
-          tl.call(() => (el.textContent = chars.slice(0, i).join("")), [], "+=0.035");
+      // Keep the SSR-rendered first word intact for initial paint, LCP and headless crawler
+      // snapshots (Googlebot WRS), then backspace into the remaining words in a loop.
+      el.textContent = words[0] ?? "";
+      const tl = gsap.timeline({ repeat: -1, delay: 1.8 });
+      for (let w = 0; w < words.length; w++) {
+        const current = Array.from(words[w]!);
+        const next = Array.from(words[(w + 1) % words.length]!);
+        for (let i = current.length - 1; i >= 0; i--) {
+          tl.call(() => (el.textContent = current.slice(0, i).join("")), [], `+=${i === current.length - 1 ? 0 : 0.035}`);
         }
-        tl.to({}, { duration: 0.35 });
+        tl.to({}, { duration: 0.25 });
+        next.forEach((_, i) => tl.call(() => (el.textContent = next.slice(0, i + 1).join("")), [], `+=${i === 0 ? 0 : 0.065}`));
+        tl.to({}, { duration: 1.8 });
       }
     },
     { scope: ref, dependencies: [words.join("|")] }

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { TransitionLink as Link } from "@/components/experience/TransitionLink";
 import { useI18n, useT } from "@/components/i18n/I18nProvider";
 import { FAQ } from "@/components/services/FAQ";
+import { GUIDES } from "@/lib/guides";
 import { PROJECTS } from "@/lib/projects";
 import { detailPath, localizedPath } from "@/lib/routes";
 import { SERVICES, type ServiceId } from "@/lib/services";
@@ -14,6 +15,7 @@ export function ServiceDetail({ id }: { id: ServiceId }) {
   const { lang } = useI18n();
   const service = SERVICES.find((s) => s.id === id)!;
   const projects = PROJECTS.filter((p) => p.services.includes(id));
+  const guides = GUIDES.filter((g) => g.serviceId === id);
   const others = SERVICES.filter((s) => s.id !== id);
 
   return (
@@ -29,7 +31,7 @@ export function ServiceDetail({ id }: { id: ServiceId }) {
           </Link>
         </div>
         <div className="relative aspect-[3/2] overflow-hidden rounded-2xl">
-          <Image src={service.img} alt="" fill sizes="(min-width:1024px) 50vw, 100vw" placeholder="blur" className="object-cover" priority />
+          <Image src={service.img} alt={t(service.imgAlt)} fill sizes="(min-width:1024px) 50vw, 100vw" placeholder="blur" className="object-cover" priority />
         </div>
       </section>
 
@@ -53,6 +55,11 @@ export function ServiceDetail({ id }: { id: ServiceId }) {
           <h2 className="t-display mt-10 text-[clamp(1.8rem,3.4vw,2.6rem)]">{t("svcPage.forWho")}</h2>
           <p className="mt-3 max-w-md text-lg" style={{ color: "var(--fg-dim)" }}>
             {t(service.who)}
+          </p>
+          <h2 className="t-display mt-10 text-[clamp(1.8rem,3.4vw,2.6rem)]">{t("svcPage.price")}</h2>
+          <p className="t-display mt-2 text-[clamp(1.6rem,3vw,2.3rem)]">{t(service.price)}</p>
+          <p className="mt-2 max-w-md text-base" style={{ color: "var(--fg-dim)" }}>
+            {t(service.priceNote)}
           </p>
         </div>
       </section>
@@ -82,6 +89,30 @@ export function ServiceDetail({ id }: { id: ServiceId }) {
       )}
 
       <FAQ items={service.faq} title="svcPage.faq" />
+
+      {guides.length > 0 && (
+        <section className="page-pad pb-[var(--section-gap)]">
+          <h2 className="t-display text-[clamp(1.8rem,3.4vw,2.6rem)]">{t("svcPage.guides")}</h2>
+          <ul className="mt-6">
+            {guides.map((g) => (
+              <li key={g.id} className="hairline">
+                <Link
+                  href={detailPath("guides", g.id, lang)}
+                  className="grid gap-2 py-5 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.3fr)] md:items-baseline md:gap-10"
+                  data-cursor="hover"
+                >
+                  <span className="t-display text-[clamp(1.35rem,2.4vw,1.9rem)]">
+                    {g.copy[lang].h1.replace(/\.$/, "")} <KeyLegend ch="→" />
+                  </span>
+                  <span className="text-base" style={{ color: "var(--fg-dim)" }}>
+                    {g.copy[lang].kicker} · {g.readTime[lang]}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="page-pad pb-[var(--section-gap)]">
         <h2 className="t-display text-[clamp(1.8rem,3.4vw,2.6rem)]">{t("svcPage.more")}</h2>

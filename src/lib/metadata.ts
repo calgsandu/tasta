@@ -8,6 +8,13 @@ function absolute(path: string): string {
 
 const OG_LOCALE: Record<Locale, string> = { ro: "ro_RO", en: "en_US" };
 
+const LLM_ALTERNATES = {
+  "text/plain": [
+    { url: `${SITE.url}/llms.txt`, title: `${SITE.name} — LLM summary (llms.txt)` },
+    { url: `${SITE.url}/llms-full.txt`, title: `${SITE.name} — Full LLM context (llms-full.txt)` },
+  ],
+};
+
 /**
  * Shared by both root layouts. Pages replace title, description, alternates and openGraph; the
  * rest is inherited. `robots` lets Google show a large image preview and a snippet of any length,
@@ -53,7 +60,7 @@ export function createPageMetadata(key: RouteKey, locale: Locale): Metadata {
   return {
     title: copy.title,
     description: copy.description,
-    alternates: { canonical: url, languages },
+    alternates: { canonical: url, languages, types: LLM_ALTERNATES },
     openGraph: {
       title: copy.title,
       description: copy.description,
@@ -75,6 +82,8 @@ export function createDetailMetadata(opts: {
   altPath: string;
   locale: Locale;
   type?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
 }): Metadata {
   const url = absolute(opts.path);
   const other = absolute(opts.altPath);
@@ -82,7 +91,7 @@ export function createDetailMetadata(opts: {
   return {
     title: opts.title,
     description: opts.description,
-    alternates: { canonical: url, languages },
+    alternates: { canonical: url, languages, types: LLM_ALTERNATES },
     openGraph: {
       title: opts.title,
       description: opts.description,
@@ -91,6 +100,8 @@ export function createDetailMetadata(opts: {
       locale: OG_LOCALE[opts.locale],
       alternateLocale: [OG_LOCALE[opts.locale === "ro" ? "en" : "ro"]],
       type: opts.type ?? "website",
+      ...(opts.type === "article" && opts.publishedTime ? { publishedTime: opts.publishedTime } : {}),
+      ...(opts.type === "article" && opts.modifiedTime ? { modifiedTime: opts.modifiedTime } : {}),
     },
     twitter: { card: "summary_large_image", title: opts.title, description: opts.description },
   };

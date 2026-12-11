@@ -18,11 +18,13 @@ const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
   subsets: ["latin", "latin-ext"],
   axes: ["opsz", "wdth"],
+  display: "swap",
 });
 
 const inter = Inter_Tight({
   variable: "--font-inter",
   subsets: ["latin", "latin-ext"],
+  display: "swap",
 });
 
 // One pencil hand, used only for the note that points at the key.
@@ -30,6 +32,8 @@ const patrick = Patrick_Hand({
   variable: "--font-patrick",
   weight: "400",
   subsets: ["latin", "latin-ext"],
+  display: "swap",
+  preload: false,
 });
 
 const UMAMI_ID = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
@@ -39,6 +43,9 @@ export function SiteDocument({ children, lang }: { children: ReactNode; lang: La
   return (
     <html lang={lang} className={`${bricolage.variable} ${inter.variable} ${patrick.variable}`}>
       <body>
+        <noscript>
+          <style>{".pre-curtain{display:none!important}.faq-panel{height:auto!important;opacity:1!important}.m-char{opacity:1!important}"}</style>
+        </noscript>
         <JsonLd data={siteJsonLd(lang)} />
         {UMAMI_ID && <Script src={UMAMI_SRC} data-website-id={UMAMI_ID} strategy="lazyOnload" />}
         <I18nProvider lang={lang}>

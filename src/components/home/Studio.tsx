@@ -7,6 +7,7 @@ import studio from "../../../public/img/studio.jpg";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { LazyVideo } from "@/components/chrome/LazyVideo";
 import { useT } from "@/components/i18n/I18nProvider";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -26,13 +27,22 @@ export function Studio() {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       gsap.utils.toArray<HTMLElement>(".stat-n").forEach((el) => {
         const target = Number(el.dataset.n);
-        const obj = { v: 0 };
-        gsap.to(obj, {
-          v: target,
-          duration: 1.4,
-          ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 85%", once: true },
-          onUpdate: () => (el.textContent = String(Math.round(obj.v))),
+        // SSR ships the real value so crawlers and non-scrolled snapshots never read "0 live projects";
+        // animate 0 -> target only when the counter actually enters the viewport.
+        ScrollTrigger.create({
+          trigger: el,
+          start: "top 85%",
+          once: true,
+          onEnter: () => {
+            const obj = { v: 0 };
+            el.textContent = "0";
+            gsap.to(obj, {
+              v: target,
+              duration: 1.4,
+              ease: "power3.out",
+              onUpdate: () => (el.textContent = String(Math.round(obj.v))),
+            });
+          },
         });
       });
     },
@@ -42,16 +52,12 @@ export function Studio() {
   return (
     <section ref={rootRef} className="page-pad grid items-center gap-12 py-[var(--section-gap)] lg:grid-cols-2">
       <div className="relative aspect-[4/3] overflow-hidden rounded-2xl lg:aspect-[4/5]">
-        <video
+        <LazyVideo
           className="absolute inset-0 h-full w-full object-cover"
-          autoPlay
-          muted
-          loop
-          playsInline
           poster={studio.src}
           src="/video/studio.mp4"
         />
-        <Image src={studio} alt="" fill sizes="(min-width:1024px) 50vw, 100vw" placeholder="blur" className="-z-10 object-cover" />
+        <Image src={studio} alt={t("studio.imgAlt")} fill sizes="(min-width:1024px) 50vw, 100vw" placeholder="blur" className="-z-10 object-cover" />
       </div>
       <div>
         <h2 className="t-display text-[clamp(2.4rem,5vw,4.6rem)]">{t("studio.title")}</h2>
@@ -61,7 +67,7 @@ export function Studio() {
             <div key={s.key}>
               <dt className="t-display text-[clamp(2.4rem,5vw,4.4rem)]">
                 {s.prefix}
-                <span className="stat-n" data-n={s.n}>0</span>
+                <span className="stat-n" data-n={s.n}>{s.n}</span>
                 {s.suffix}
               </dt>
               <dd className="mt-1 text-sm" style={{ color: "var(--fg-dim)" }}>{t(s.key)}</dd>

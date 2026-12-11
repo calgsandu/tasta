@@ -153,7 +153,7 @@ export function Preloader() {
   }, [word]);
 
   return (
-    <div ref={rootRef} className="fixed inset-0 z-[200] grid place-items-center" style={{ background: "var(--paper)" }} aria-hidden="true">
+    <div ref={rootRef} className="pre-curtain fixed inset-0 z-[200] grid place-items-center" style={{ background: "var(--paper)" }} aria-hidden="true">
       <div>
         <div className="pre-row flex items-center gap-4 opacity-0 md:gap-5">
           <div className="pre-key key w-14 text-xl md:w-[4.5rem] md:text-2xl" style={{ "--key-travel": "6px" } as React.CSSProperties}>

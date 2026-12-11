@@ -14,8 +14,6 @@ import { thock } from "@/lib/thock";
 const HUD = [
   { k: "w", label: "W" },
   { k: "a", label: "A" },
-  { k: "i", label: "I" },
-  { k: "shift", label: "⇧" },
   { k: "enter", label: "↵" },
   { k: "?", label: "?" },
 ] as const;
@@ -125,7 +123,7 @@ export function Shortcuts() {
           <p id="shortcuts-title" className="t-display text-4xl">{t("sc.title")}</p>
           <ul className="mt-8 flex flex-col gap-4">
             {[
-              { keys: ["W", "A", "I", "⇧"], label: t("sc.services") },
+              { keys: ["W", "A"], label: t("sc.services") },
               { keys: ["1", "2", "3", "4"], label: t("sc.projects") },
               { keys: ["↵"], label: t("sc.contact") },
               { keys: ["Esc"], label: t("sc.home") },
